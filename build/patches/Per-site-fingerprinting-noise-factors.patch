@@ -1,0 +1,215 @@
+From: Tenshi18 <142268664+Tenshi18@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 21:22:15 +0100
+Subject: Per-site fingerprinting noise factors, also in workers
+
+Multiple-fingerprinting-mitigations draws new random noise factors for
+every Document, and applies the canvas measureText factor to an
+OffscreenCanvas only when its context is a LocalDOMWindow. Two
+weaknesses follow:
+
+1. A page can create many same-origin iframes, measure the same text in
+   each and average the results: the factors are independent and
+   centred on 1, so the average converges to the exact value.
+2. measureText() on an OffscreenCanvas in a dedicated, shared or service
+   worker returns exact values.
+
+Move the factors to ExecutionContext::GetNoiseFactorX/Y(). They are
+derived from a random per-process seed and the context's site (scheme
+and registrable domain, or host when there is none; the precursor origin
+for opaque origins), so every window and worker of one site in a
+renderer process gets the same factors and repeated measurements do not
+average out. Different sites get unrelated factors, and the factors
+change when the renderer process restarts. The range is unchanged
+(1 +/- 0.00015). Document::GetNoiseFactorX/Y() now forward to the
+document's execution context, so the SVG text noise follows too.
+
+Use the execution context for every OffscreenCanvas, which covers
+workers and no longer dereferences window->GetFrame(), null for a
+detached window.
+
+License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../blink/renderer/core/dom/document.cc       | 17 ++-----
+ .../blink/renderer/core/dom/document.h        |  3 --
+ .../execution_context/execution_context.cc    | 46 +++++++++++++++++++
+ .../execution_context/execution_context.h     | 10 ++++
+ .../canvas2d/base_rendering_context_2d.cc     |  9 ++--
+ 5 files changed, 65 insertions(+), 20 deletions(-)
+
+diff --git a/third_party/blink/renderer/core/dom/document.cc b/third_party/blink/renderer/core/dom/document.cc
+--- a/third_party/blink/renderer/core/dom/document.cc
++++ b/third_party/blink/renderer/core/dom/document.cc
+@@ -41,7 +41,6 @@
+ #include "base/i18n/time_formatting.h"
+ #include "base/metrics/histogram_functions.h"
+ #include "base/notreached.h"
+-#include "base/rand_util.h"
+ #include "base/strings/stringprintf.h"
+ #include "base/task/single_thread_task_runner.h"
+ #include "base/time/time.h"
+@@ -1058,16 +1057,6 @@ Document::Document(const DocumentInit& initializer,
+       data_(MakeGarbageCollected<DocumentData>(GetExecutionContext())) {
+   TRACE_EVENT("blink", "Document::Document", perfetto::Flow::FromPointer(this));
+   DCHECK(agent_);
+-  if (RuntimeEnabledFeatures::FingerprintingCanvasMeasureTextNoiseEnabled() ||
+-      RuntimeEnabledFeatures::FingerprintingCanvasImageDataNoiseEnabled()) {
+-    // Precompute -0.0003% to 0.0003% noise factor for get*ClientRect*() fingerprinting
+-    noise_factor_x_ = 1.0 + (base::RandDouble() - 0.5) * 0.0003;
+-    noise_factor_y_ = 1.0 + (base::RandDouble() - 0.5) * 0.0003;
+-  } else {
+-    noise_factor_x_ = 1;
+-    noise_factor_y_ = 1;
+-  }
+-
+   if (base::FeatureList::IsEnabled(features::kDelayAsyncScriptExecution) &&
+       features::kDelayAsyncScriptExecutionDelayByDefaultParam.Get()) {
+     script_runner_delayer_->Activate();
+@@ -2811,11 +2800,13 @@ void Document::UpdateStyleAndLayoutTreeForThisDocument() {
+ }
+ 
+ double Document::GetNoiseFactorX() {
+-  return noise_factor_x_;
++  ExecutionContext* context = GetExecutionContext();
++  return context ? context->GetNoiseFactorX() : 1.0;
+ }
+ 
+ double Document::GetNoiseFactorY() {
+-  return noise_factor_y_;
++  ExecutionContext* context = GetExecutionContext();
++  return context ? context->GetNoiseFactorY() : 1.0;
+ }
+ 
+ void Document::InvalidateStyleAndLayoutForFontUpdates() {
+diff --git a/third_party/blink/renderer/core/dom/document.h b/third_party/blink/renderer/core/dom/document.h
+--- a/third_party/blink/renderer/core/dom/document.h
++++ b/third_party/blink/renderer/core/dom/document.h
+@@ -2914,9 +2914,6 @@ class CORE_EXPORT Document : public ContainerNode,
+ 
+   base::ElapsedTimer start_time_;
+ 
+-  double noise_factor_x_;
+-  double noise_factor_y_;
+-
+   // The script runner is used to run scripts of the following scheduling types:
+   // - ScriptSchedulingType::kAsync
+   // - ScriptSchedulingType::kInOrder
+diff --git a/third_party/blink/renderer/core/execution_context/execution_context.cc b/third_party/blink/renderer/core/execution_context/execution_context.cc
+--- a/third_party/blink/renderer/core/execution_context/execution_context.cc
++++ b/third_party/blink/renderer/core/execution_context/execution_context.cc
+@@ -27,7 +27,12 @@
+ 
+ #include "third_party/blink/renderer/core/execution_context/execution_context.h"
+ 
++#include <limits>
++#include <string>
++
++#include "base/hash/hash.h"
+ #include "base/metrics/histogram_functions.h"
++#include "base/rand_util.h"
+ #include "base/tracing/protos/chrome_track_event.pbzero.h"
+ #include "build/build_config.h"
+ #include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-blink.h"
+@@ -63,13 +68,46 @@
+ #include "third_party/blink/renderer/platform/loader/fetch/code_cache_host.h"
+ #include "third_party/blink/renderer/platform/loader/fetch/memory_cache.h"
+ #include "third_party/blink/renderer/platform/runtime_feature_state/runtime_feature_state_override_context.h"
++#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
+ #include "third_party/blink/renderer/platform/scheduler/public/event_loop.h"
+ #include "third_party/blink/renderer/platform/weborigin/scheme_registry.h"
++#include "third_party/blink/renderer/platform/weborigin/security_origin.h"
+ #include "third_party/blink/renderer/platform/weborigin/security_policy.h"
+ #include "third_party/perfetto/include/perfetto/tracing/traced_proto.h"
+ 
+ namespace blink {
+ 
++namespace {
++
++// See ExecutionContext::GetNoiseFactorX().
++double GetNoiseFactorForSite(const SecurityOrigin* security_origin,
++                             uint64_t axis) {
++  if (!RuntimeEnabledFeatures::FingerprintingCanvasMeasureTextNoiseEnabled() &&
++      !RuntimeEnabledFeatures::FingerprintingCanvasImageDataNoiseEnabled()) {
++    return 1.0;
++  }
++  static const uint64_t kSeed = base::RandUint64();
++  std::string site;
++  if (security_origin) {
++    const SecurityOrigin* origin =
++        security_origin->GetOriginOrPrecursorOriginIfOpaque();
++    String domain = origin->RegistrableDomain();
++    if (domain.empty()) {
++      domain = origin->Host();
++    }
++    const String site_string = origin->Protocol() + "://" + domain;
++    site = site_string.Utf8();
++  }
++  const size_t hash =
++      base::HashInts64(base::HashInts64(kSeed, axis), base::FastHash(site));
++  const double unit =
++      static_cast<double>(hash) /
++      (static_cast<double>(std::numeric_limits<size_t>::max()) + 1.0);
++  return 1.0 + (unit - 0.5) * 0.0003;
++}
++
++}  // namespace
++
+ blink::WebContentSettingsClient* GetContentSettingsClientFor(
+     ExecutionContext* context) {
+   blink::WebContentSettingsClient* settings = nullptr;
+@@ -411,6 +449,14 @@ const SecurityOrigin* ExecutionContext::GetSecurityOrigin() const {
+   return security_context_.GetSecurityOrigin();
+ }
+ 
++double ExecutionContext::GetNoiseFactorX() const {
++  return GetNoiseFactorForSite(GetSecurityOrigin(), 0);
++}
++
++double ExecutionContext::GetNoiseFactorY() const {
++  return GetNoiseFactorForSite(GetSecurityOrigin(), 1);
++}
++
+ SecurityOrigin* ExecutionContext::GetMutableSecurityOrigin() {
+   return security_context_.GetMutableSecurityOrigin();
+ }
+diff --git a/third_party/blink/renderer/core/execution_context/execution_context.h b/third_party/blink/renderer/core/execution_context/execution_context.h
+--- a/third_party/blink/renderer/core/execution_context/execution_context.h
++++ b/third_party/blink/renderer/core/execution_context/execution_context.h
+@@ -197,6 +197,16 @@ class CORE_EXPORT ExecutionContext : public Supplementable<ExecutionContext>,
+   const SecurityOrigin* GetSecurityOrigin() const;
+   SecurityOrigin* GetMutableSecurityOrigin();
+ 
++  // Cromite: scale factors for the text metrics, SVG text geometry and client
++  // rects fingerprinting mitigations, in 1 +/- 0.00015. They are derived from
++  // a random per-process seed and this context's site, so every window and
++  // worker of one site in a renderer process sees the same factors. Repeated
++  // measurements in new frames or workers therefore do not give independent
++  // samples that could be averaged. Returns 1 when all of those mitigations
++  // are disabled.
++  double GetNoiseFactorX() const;
++  double GetNoiseFactorY() const;
++
+   ContentSecurityPolicy* GetContentSecurityPolicy() const;
+   void SetContentSecurityPolicy(ContentSecurityPolicy* content_security_policy);
+   void SetRequireTrustedTypes();
+diff --git a/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc b/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
+--- a/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
++++ b/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
+@@ -1205,10 +1205,11 @@ TextMetrics* BaseRenderingContext2D::measureText(const String& text) {
+   if (RuntimeEnabledFeatures::FingerprintingCanvasMeasureTextNoiseEnabled()) {
+     OffscreenCanvas* offscreen_canvas = HostAsOffscreenCanvas();
+     if (offscreen_canvas) {
+-      ExecutionContext* execution_context = GetTopExecutionContext();
+-      if (auto* window = DynamicTo<LocalDOMWindow>(execution_context)) {
+-        Document* document = window->GetFrame()->GetDocument();
+-        text_metrics->Shuffle(document->GetNoiseFactorX());
++      // Covers windows and workers. The previous LocalDOMWindow-only path
++      // returned exact metrics in workers and dereferenced a null frame for a
++      // detached window.
++      if (ExecutionContext* execution_context = GetTopExecutionContext()) {
++        text_metrics->Shuffle(execution_context->GetNoiseFactorX());
+       }
+     }
+     else
+--

@@ -1,0 +1,95 @@
+From: Tenshi18 <142268664+Tenshi18@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 21:19:20 +0100
+Subject: WebView: log dangling raw_ptr instead of crashing
+
+Supporting-Dangling-Ptr-Detection-via-BackupRefPtr enables dangling
+raw_ptr detection in release builds, in crash mode. Upstream release
+builds do not run this detector, because untriaged dangling pointers
+remain in Chromium. In Android WebView it runs inside every app that
+embeds a WebView, so each detection kills the host app (for example
+uazo/cromite#3069, in the app's RenderThread during WebViewFunctor
+destruction).
+
+Add kPartitionAllocDanglingPtrForceLogOnly, which makes
+InstallDanglingRawPtrChecks() use DanglingPtrMode::kLogOnly, and enable
+it in AwFieldTrials::RegisterFeatureOverrides(). Every detection is
+still written to logcat with the free and release stack traces and the
+[DanglingSignature] line, so it can be fixed in the code. BackupRefPtr
+itself stays enabled: freed memory that is still referenced stays
+quarantined and poisoned, so a later use through the dangling pointer
+does not reach reallocated memory. The Cromite browser is unchanged.
+
+On Android, CheckDanglingRawPtrBufferEmpty() only clears its buffer, so
+log-only mode does not crash at exit either.
+
+License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ android_webview/browser/aw_field_trials.cc | 6 ++++++
+ base/allocator/partition_alloc_features.cc | 3 +++
+ base/allocator/partition_alloc_features.h  | 4 ++++
+ base/allocator/partition_alloc_support.cc  | 7 ++++++-
+ 4 files changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/android_webview/browser/aw_field_trials.cc b/android_webview/browser/aw_field_trials.cc
+--- a/android_webview/browser/aw_field_trials.cc
++++ b/android_webview/browser/aw_field_trials.cc
+@@ -47,6 +47,12 @@ void AwFieldTrials::RegisterFeatureOverrides(base::FeatureList* feature_list) {
+   }
+   variations::FeatureOverrides aw_feature_overrides(*feature_list);
+ 
++  // Cromite: report dangling raw_ptr instances to logcat instead of crashing.
++  // In WebView a crash kills the host app. BackupRefPtr protection against
++  // use of the freed memory stays enabled.
++  aw_feature_overrides.EnableFeature(
++      base::features::kPartitionAllocDanglingPtrForceLogOnly);
++
+   // Disable third-party storage partitioning on WebView.
+   aw_feature_overrides.DisableFeature(
+       net::features::kThirdPartyStoragePartitioning);
+diff --git a/base/allocator/partition_alloc_features.cc b/base/allocator/partition_alloc_features.cc
+--- a/base/allocator/partition_alloc_features.cc
++++ b/base/allocator/partition_alloc_features.cc
+@@ -60,6 +60,9 @@ BASE_FEATURE(kPartitionAllocDanglingPtr,
+ #endif
+ );
+ 
++BASE_FEATURE(kPartitionAllocDanglingPtrForceLogOnly,
++             FEATURE_DISABLED_BY_DEFAULT);
++
+ constexpr FeatureParam<DanglingPtrMode>::Option kDanglingPtrModeOption[] = {
+     {DanglingPtrMode::kCrash, "crash"},
+     {DanglingPtrMode::kLogOnly, "log_only"},
+diff --git a/base/allocator/partition_alloc_features.h b/base/allocator/partition_alloc_features.h
+--- a/base/allocator/partition_alloc_features.h
++++ b/base/allocator/partition_alloc_features.h
+@@ -66,6 +66,10 @@ enum class DanglingPtrMode {
+   // Note: This will be extended with a single shot DumpWithoutCrashing.
+ };
+ BASE_EXPORT BASE_DECLARE_FEATURE_PARAM(DanglingPtrMode, kDanglingPtrModeParam);
++// Cromite: when enabled, dangling raw_ptr detection behaves as if
++// kDanglingPtrModeParam were kLogOnly, whatever the param says. Android
++// WebView enables it, because a crash there kills the host app.
++BASE_EXPORT BASE_DECLARE_FEATURE(kPartitionAllocDanglingPtrForceLogOnly);
+ enum class DanglingPtrType {
+   // Act on any dangling raw_ptr released after being freed.
+   kAll,  // (default)
+diff --git a/base/allocator/partition_alloc_support.cc b/base/allocator/partition_alloc_support.cc
+--- a/base/allocator/partition_alloc_support.cc
++++ b/base/allocator/partition_alloc_support.cc
+@@ -791,7 +791,12 @@ void InstallDanglingRawPtrChecks() {
+   }
+ 
+   partition_alloc::SetDanglingRawPtrDetectedFn(&DanglingRawPtrDetected);
+-  switch (features::kDanglingPtrModeParam.Get()) {
++  features::DanglingPtrMode mode = features::kDanglingPtrModeParam.Get();
++  if (FeatureList::IsEnabled(
++          features::kPartitionAllocDanglingPtrForceLogOnly)) {
++    mode = features::DanglingPtrMode::kLogOnly;
++  }
++  switch (mode) {
+     case features::DanglingPtrMode::kCrash:
+       switch (features::kDanglingPtrTypeParam.Get()) {
+         case features::DanglingPtrType::kAll:
+--

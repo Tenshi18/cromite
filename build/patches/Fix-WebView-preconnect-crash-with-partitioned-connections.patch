@@ -1,0 +1,64 @@
+From: Somebody <smbd@example.local>
+Date: Fri, 4 Dec 2026 02:29:27 +0100
+Subject: Fix WebView preconnect crash with partitioned connections
+
+Enable-network-isolation-features force-enables
+kPartitionConnectionsByNetworkIsolationKey in every process, including
+WebView. AwPreconnector::Preconnect() passes an empty
+NetworkAnonymizationKey, and PreconnectManager CHECKs
+!key.IsEmpty() || !IsPartitioningEnabled(), so any app calling
+androidx.webkit Profile#preconnect() crashed with SIGTRAP
+(uazo/cromite#3085, #3109).
+
+Use NetworkAnonymizationKey::CreateSameSite() for the URL's site, the
+key a main-frame navigation to that URL gets. Partitioning stays
+enabled: the preconnected socket is usable only by a later top-level
+load of the same site.
+
+License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ android_webview/browser/aw_preconnector.cc | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/android_webview/browser/aw_preconnector.cc b/android_webview/browser/aw_preconnector.cc
+--- a/android_webview/browser/aw_preconnector.cc
++++ b/android_webview/browser/aw_preconnector.cc
+@@ -19,6 +19,7 @@
+ #include "content/public/browser/storage_partition.h"
+ #include "mojo/public/cpp/bindings/pending_remote.h"
+ #include "net/base/network_anonymization_key.h"
++#include "net/base/schemeful_site.h"
+ #include "net/socket/next_proto.h"
+ #include "services/network/public/cpp/constants.h"
+ #include "url/android/gurl_android.h"
+@@ -101,10 +102,6 @@ AwPreconnector::~AwPreconnector() {
+ }
+ 
+ bool AwPreconnector::Preconnect(JNIEnv* env, const GURL& url) {
+-  // Network anonymization isn't implemented for WebView, so we can use an empty
+-  // key.
+-  net::NetworkAnonymizationKey key = net::NetworkAnonymizationKey();
+-
+   if (!url.is_valid()) {
+     return false;
+   }
+@@ -116,6 +113,16 @@ bool AwPreconnector::Preconnect(JNIEnv* env, const GURL& url) {
+     return false;
+   }
+ 
++  // Cromite enables kPartitionConnectionsByNetworkIsolationKey, and
++  // PreconnectManager CHECKs that the key is not empty while partitioning is
++  // enabled. Profile#preconnect() prepares a top-level load of |url|, so use
++  // the key such a navigation gets: top-frame site == the URL's site, not
++  // cross-site. The socket is then reusable only by a later main-frame load
++  // of that site and stays partitioned from every other top-level site.
++  // Without partitioning the key is ignored by the socket pools.
++  net::NetworkAnonymizationKey key =
++      net::NetworkAnonymizationKey::CreateSameSite(net::SchemefulSite(origin));
++
+   mojo::PendingRemote<network::mojom::ConnectionChangeObserverClient> observer;
+   PreconnectContext context{base::TimeTicks::Now(), url};
+   receivers_.Add(this, observer.InitWithNewPipeAndPassReceiver(),
+--

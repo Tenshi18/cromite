@@ -1,0 +1,155 @@
+From: Tenshi18 <142268664+Tenshi18@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 21:23:24 +0100
+Subject: Add client rects fingerprinting noise
+
+Element and Range getClientRects() and getBoundingClientRect() returned
+exact layout geometry, so text and font rendering could be measured
+precisely even though canvas measureText and SVG text geometry are
+noised.
+
+Add the runtime feature FingerprintingClientRectsNoise, enabled by
+default (disable with --disable-blink-features=FingerprintingClientRectsNoise),
+and scale the rects these four script-facing methods return by the
+per-site noise factors (x and width by the X factor, y and height by
+the Y factor). Internal callers of the geometry, such as
+Element::GetBoundingClientRect(), are unchanged.
+
+Limits: the scale is uniform per site, so a page that measures an
+element of known size can compute and divide out the factor, and other
+geometry sources are not covered (getComputedStyle() used sizes,
+offset*/client*/scroll* values, ResizeObserver, IntersectionObserver,
+getBoxQuads(), CSS layout side channels). This raises the cost of
+measuring text through client rects; it does not prevent it.
+
+License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../blink/renderer/core/dom/element.cc        | 16 +++++++++-
+ third_party/blink/renderer/core/dom/range.cc  | 29 +++++++++++++++++--
+ .../execution_context/execution_context.cc    |  3 +-
+ .../platform/runtime_enabled_features.json5   |  6 ++++
+ 4 files changed, 50 insertions(+), 4 deletions(-)
+
+diff --git a/third_party/blink/renderer/core/dom/element.cc b/third_party/blink/renderer/core/dom/element.cc
+--- a/third_party/blink/renderer/core/dom/element.cc
++++ b/third_party/blink/renderer/core/dom/element.cc
+@@ -333,6 +333,15 @@ namespace blink {
+ 
+ namespace {
+ 
++// Cromite: client rects fingerprinting mitigation. Only the script-facing
++// methods apply it; internal layout queries keep exact geometry.
++void ApplyClientRectsNoise(Document& document, gfx::RectF& rect) {
++  if (!RuntimeEnabledFeatures::FingerprintingClientRectsNoiseEnabled()) {
++    return;
++  }
++  rect.Scale(document.GetNoiseFactorX(), document.GetNoiseFactorY());
++}
++
+ class DisplayLockStyleScope {
+   STACK_ALLOCATED();
+ 
+@@ -3368,6 +3377,7 @@ DOMRectList* Element::getClientRects() {
+   for (auto& rect : rects) {
+     GetDocument().AdjustRectForScrollAndAbsoluteZoom(rect,
+                                                      *element_layout_object);
++    ApplyClientRectsNoise(GetDocument(), rect);
+   }
+   return MakeGarbageCollected<DOMRectList>(rects);
+ }
+@@ -3465,7 +3475,11 @@ DOMRect* Element::GetBoundingClientRectForBinding() {
+   // TODO(crbug.com/1499981): This should be removed once synchronized scrolling
+   // impact is understood.
+   SyncScrollAttemptHeuristic::DidAccessScrollOffset();
+-  return GetBoundingClientRect();
++  GetDocument().UpdateStyleAndLayoutForNode(this,
++                                            DocumentUpdateReason::kJavaScript);
++  gfx::RectF rect = GetBoundingClientRectNoLifecycleUpdate();
++  ApplyClientRectsNoise(GetDocument(), rect);
++  return DOMRect::FromRectF(rect);
+ }
+ 
+ ContainerQueryList* Element::matchContainer(const String& query) {
+diff --git a/third_party/blink/renderer/core/dom/range.cc b/third_party/blink/renderer/core/dom/range.cc
+--- a/third_party/blink/renderer/core/dom/range.cc
++++ b/third_party/blink/renderer/core/dom/range.cc
+@@ -73,6 +73,19 @@
+ 
+ namespace blink {
+ 
++namespace {
++
++// Cromite: client rects fingerprinting mitigation. Only the script-facing
++// methods apply it; internal layout queries keep exact geometry.
++void ApplyClientRectsNoise(Document& document, gfx::RectF& rect) {
++  if (!RuntimeEnabledFeatures::FingerprintingClientRectsNoiseEnabled()) {
++    return;
++  }
++  rect.Scale(document.GetNoiseFactorX(), document.GetNoiseFactorY());
++}
++
++}  // namespace
++
+ class RangeUpdateScope {
+   STACK_ALLOCATED();
+ 
+@@ -1689,14 +1702,26 @@ DOMRectList* Range::getClientRects() const {
+   Vector<gfx::QuadF> quads;
+   GetBorderAndTextQuads(quads);
+ 
+-  return MakeGarbageCollected<DOMRectList>(quads);
++  if (!RuntimeEnabledFeatures::FingerprintingClientRectsNoiseEnabled()) {
++    return MakeGarbageCollected<DOMRectList>(quads);
++  }
++  Vector<gfx::RectF> rects;
++  rects.reserve(quads.size());
++  for (const gfx::QuadF& quad : quads) {
++    gfx::RectF rect = quad.BoundingBox();
++    ApplyClientRectsNoise(*owner_document_, rect);
++    rects.push_back(rect);
++  }
++  return MakeGarbageCollected<DOMRectList>(rects);
+ }
+ 
+ DOMRect* Range::getBoundingClientRect() const {
+   // TODO(crbug.com/1499981): This should be removed once synchronized scrolling
+   // impact is understood.
+   SyncScrollAttemptHeuristic::DidAccessScrollOffset();
+-  return DOMRect::FromRectF(BoundingRect());
++  gfx::RectF rect = BoundingRect();
++  ApplyClientRectsNoise(*owner_document_, rect);
++  return DOMRect::FromRectF(rect);
+ }
+ 
+ // TODO(editing-dev): We should make
+diff --git a/third_party/blink/renderer/core/execution_context/execution_context.cc b/third_party/blink/renderer/core/execution_context/execution_context.cc
+--- a/third_party/blink/renderer/core/execution_context/execution_context.cc
++++ b/third_party/blink/renderer/core/execution_context/execution_context.cc
+@@ -83,7 +83,8 @@ namespace {
+ double GetNoiseFactorForSite(const SecurityOrigin* security_origin,
+                              uint64_t axis) {
+   if (!RuntimeEnabledFeatures::FingerprintingCanvasMeasureTextNoiseEnabled() &&
+-      !RuntimeEnabledFeatures::FingerprintingCanvasImageDataNoiseEnabled()) {
++      !RuntimeEnabledFeatures::FingerprintingCanvasImageDataNoiseEnabled() &&
++      !RuntimeEnabledFeatures::FingerprintingClientRectsNoiseEnabled()) {
+     return 1.0;
+   }
+   static const uint64_t kSeed = base::RandUint64();
+diff --git a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/third_party/blink/renderer/platform/runtime_enabled_features.json5
+--- a/third_party/blink/renderer/platform/runtime_enabled_features.json5
++++ b/third_party/blink/renderer/platform/runtime_enabled_features.json5
+@@ -4386,6 +4386,12 @@
+     {
+       name: "FingerprintingCanvasImageDataNoise",
+     },
++    {
++      // Cromite: scale the results of Element and Range getClientRects()
++      // and getBoundingClientRect() by the per-site noise factors.
++      name: "FingerprintingClientRectsNoise",
++      status: "stable",
++    },
+     {
+       name: "Notifications",
+       public: true,
+--
