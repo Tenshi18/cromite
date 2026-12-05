@@ -35,7 +35,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 diff --git a/android_webview/browser/aw_field_trials.cc b/android_webview/browser/aw_field_trials.cc
 --- a/android_webview/browser/aw_field_trials.cc
 +++ b/android_webview/browser/aw_field_trials.cc
-@@ -47,6 +47,12 @@ void AwFieldTrials::RegisterFeatureOverrides(base::FeatureList* feature_list) {
+@@ -50,6 +50,12 @@ void AwFieldTrials::RegisterFeatureOverrides(base::FeatureList* feature_list) {
    }
    variations::FeatureOverrides aw_feature_overrides(*feature_list);
  
@@ -78,7 +78,7 @@ diff --git a/base/allocator/partition_alloc_features.h b/base/allocator/partitio
 diff --git a/base/allocator/partition_alloc_support.cc b/base/allocator/partition_alloc_support.cc
 --- a/base/allocator/partition_alloc_support.cc
 +++ b/base/allocator/partition_alloc_support.cc
-@@ -791,7 +791,12 @@ void InstallDanglingRawPtrChecks() {
+@@ -805,7 +805,12 @@ void InstallDanglingRawPtrChecks() {
    }
  
    partition_alloc::SetDanglingRawPtrDetectedFn(&DanglingRawPtrDetected);

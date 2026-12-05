@@ -5,130 +5,121 @@ Subject: Disable all predictors code
 Original License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
 License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
 ---
- chrome/browser/BUILD.gn                       |   1 -
- chrome/browser/about_flags.cc                 |   2 +
- .../chrome_autocomplete_provider_client.cc    |   4 +-
- chrome/browser/autofill/BUILD.gn              |   4 +-
- ...ld_classification_model_service_factory.cc |  19 +--
- .../ai_embeddings_component_installer.cc      |  37 +-----
- .../background_download_service_factory.cc    |   2 +-
- .../history_embeddings_utils.cc               |   5 +
- .../preloading_model_keyed_service.cc         |   2 +
- .../preloading_model_keyed_service_factory.cc |   9 +-
- chrome/browser/optimization_guide/BUILD.gn    |   4 +-
- .../chrome_hints_manager.cc                   |   1 +
- .../optimization_guide_global_state.cc        |   2 +-
- .../model_validator_keyed_service.cc          |   8 ++
- .../optimization_guide_keyed_service.cc       | 113 ++----------------
- .../optimization_guide_keyed_service.h        |   8 +-
- .../password_change_delegate_impl.cc          |   2 +
- ...ld_classification_model_handler_factory.cc |  16 +--
- chrome/browser/permissions/BUILD.gn           |  24 ++--
- .../permissions/chrome_permissions_client.cc  |   2 -
- .../passage_embedder_delegate.cc              |   2 +
- .../permissions_ai_ui_selector.cc             |   5 +
- .../permissions_ai_ui_selector.h              |   5 +-
- .../prediction_model_handler_provider.cc      |  15 ++-
- .../prediction_model_handler_provider.h       |   2 +
- .../quiet_notification_permission_ui_state.cc |   4 +-
- .../autocomplete_action_predictor.cc          |   2 +
- .../predictors/loading_predictor_config.cc    |   4 +-
- .../browser/predictors/predictors_features.cc |   3 +-
- .../search_prefetch/field_trial_settings.cc   |   4 +
- .../search_prefetch_url_loader_interceptor.cc |   1 +
- ...hrome_browser_main_extra_parts_profiles.cc |   3 +-
- chrome/browser/safe_browsing/BUILD.gn         |   1 -
- ...ction_intelligent_scan_delegate_factory.cc |   3 +-
- ...ation_content_detection_service_factory.cc |  13 +-
- .../preloading/AndroidPrerenderManager.java   |   1 +
- .../ui/autofill/chrome_autofill_client.cc     |  11 --
- chrome/browser/ui/tab_helpers.cc              |   1 -
- .../autofill_ml_internals_page_handler.cc     |   2 +
- .../autofill_ml_internals_page_handler.h      |   3 +
- .../autofill_ml_internals_ui.cc               |   4 +-
- .../new_tab_page/new_tab_page_handler.cc      |  10 +-
- .../webui/new_tab_page/new_tab_page_handler.h |   4 +-
- .../ui/webui/omnibox/omnibox_page_handler.cc  |   5 +-
- .../ui/webui/on_device_internals/BUILD.gn     |   5 +-
- .../on_device_internals_page_handler.h        |   2 +
- .../read_anything/read_aloud_app_model.cc     |  16 ++-
- .../read_anything/read_aloud_app_model.h      |   9 +-
- .../read_anything_app_controller.cc           |  12 ++
- .../read_anything_app_controller.h            |   2 +
- chrome/test/BUILD.gn                          |   4 +-
- chrome/utility/BUILD.gn                       |   2 +-
- chrome/utility/services.cc                    |   8 --
- components/BUILD.gn                           |   2 +-
- components/autofill/core/browser/BUILD.gn     |  30 ++---
- .../browser/foundations/autofill_manager.cc   |  14 ++-
- .../browser/foundations/autofill_manager.h    |   3 +
- .../autofill_optimization_guide_decider.cc    |   5 +-
- .../field_classification_model_handler.cc     |  12 +-
- .../field_classification_model_handler.h      |   9 +-
- .../core/history_embeddings_features.cc       |   1 +
- .../aim_eligibility_service_features.cc       |   1 +
- .../browser/autocomplete_controller.cc        |   6 +
- .../omnibox/browser/base_search_provider.cc   |   4 +-
- .../omnibox/browser/omnibox_field_trial.cc    |   2 +-
- .../prediction_model_download_manager.cc      |   6 +-
- .../delivery/prediction_model_fetcher_impl.cc |   1 +
- .../core/hints/hints_fetcher.cc               |   1 +
- .../core/hints/hints_manager.cc               |   2 +
- .../private_ai_model_execution_fetcher.cc     |   4 +
- .../core/optimization_guide_features.cc       |  13 +-
- components/optimization_guide/features.gni    |   2 +-
- .../page_category_classifier_bridge_impl.cc   |   4 +
- .../page_category_classifier_bridge_impl.h    |   3 +
- .../core/page_content_annotations_features.cc |   6 +
- .../page_content_annotations_model_manager.cc |   1 +
- .../core/page_content_annotations_service.cc  |   6 +
- .../core/page_content_annotations_service.h   |   9 +-
- .../permissions/prediction_service/BUILD.gn   |  34 +++---
- .../notification_content_detection/BUILD.gn   |   4 -
- .../browser/client_side_phishing_model.cc     |   5 +-
- .../core/language_detection/BUILD.gn          |   2 -
- components/viz/service/BUILD.gn               |   4 +-
- components/viz/service/gl/gpu_service_impl.cc |  18 +--
- content/browser/BUILD.gn                      |   6 +-
- content/browser/gpu/gpu_process_host.cc       |   6 +-
- .../service_worker_main_resource_loader.cc    |   1 +
- content/utility/services.cc                   |  16 +--
- content/utility/webnn/webnn_sandbox_init.cc   |   7 ++
- .../Disable-all-predictors-code.inc           |   2 +
- .../Disable-all-predictors-code.inc           |   1 +
- .../Disable-all-predictors-code.inc           |   2 +
- .../Disable-all-predictors-code.inc           |   1 +
- .../Disable-all-predictors-code.inc           |   5 +
- .../Disable-all-predictors-code.inc           |   1 +
- .../Disable-all-predictors-code.inc           |   1 +
- .../Disable-all-predictors-code.inc           |   2 +
- media/webrtc/BUILD.gn                         |   1 +
- media/webrtc/helpers.cc                       |   1 +
- services/on_device_model/BUILD.gn             |   8 +-
- services/on_device_model/android/BUILD.gn     |  10 +-
- services/on_device_model/fake/BUILD.gn        |  10 +-
- .../fake/fake_chrome_ml_api.cc                |   4 +
- .../fake/on_device_model_fake.cc              |   4 +-
- services/on_device_model/ml/BUILD.gn          |   2 +
- services/on_device_model/ml/chrome_ml.cc      |   2 +-
- services/on_device_model/ml/chrome_ml.h       |   2 +
- services/on_device_model/ml/chrome_ml_api.h   |   6 +
- services/on_device_model/on_device_model.gni  |   4 +-
- .../on_device_model_service.cc                |   9 +-
- .../on_device_model/public/cpp/features.cc    |   2 +
- .../public/cpp/test_support/BUILD.gn          |   2 +-
- .../on_device_model/public/mojom/BUILD.gn     |   2 +-
- services/on_device_model/safety/BUILD.gn      |   2 +-
- .../safety/safety_model_holder.cc             |   1 +
- .../passage_embeddings_service.cc             |   4 +
- services/webnn/BUILD.gn                       |  14 +--
- services/webnn/features.gni                   |   2 +-
- services/webnn/webnn_context_impl.cc          |  16 +--
- services/webnn/webnn_context_provider_impl.cc |  25 +---
- .../core/html/parser/html_document_parser.cc  |   1 +
- .../document_speculation_rules.cc             |   1 +
- .../platform/runtime_enabled_features.json5   |   2 +-
- 123 files changed, 393 insertions(+), 442 deletions(-)
+ chrome/browser/about_flags.cc                 |  2 +
+ .../chrome_autocomplete_provider_client.cc    |  4 +-
+ chrome/browser/autofill/BUILD.gn              |  4 +-
+ ...ld_classification_model_service_factory.cc | 19 +------
+ .../ai_embeddings_component_installer.cc      | 22 --------
+ .../background_download_service_factory.cc    |  2 +-
+ .../history_embeddings_utils.cc               |  3 ++
+ chrome/browser/optimization_guide/BUILD.gn    |  4 +-
+ .../chrome_hints_manager.cc                   |  1 +
+ .../optimization_guide_global_state.cc        |  2 +-
+ .../model_validator_keyed_service.cc          |  7 +++
+ .../optimization_guide_keyed_service.cc       | 54 ++-----------------
+ .../optimization_guide_keyed_service.h        |  8 ++-
+ .../password_change_delegate_impl.cc          |  2 +
+ ...ld_classification_model_handler_factory.cc | 16 +-----
+ chrome/browser/permissions/BUILD.gn           | 24 ++++-----
+ .../permissions/chrome_permissions_client.cc  |  2 -
+ .../passage_embedder_delegate.cc              |  2 +
+ .../permissions_ai_ui_selector.cc             |  5 ++
+ .../permissions_ai_ui_selector.h              |  5 +-
+ .../prediction_model_handler_provider.cc      | 15 +++++-
+ .../prediction_model_handler_provider.h       |  2 +
+ .../quiet_notification_permission_ui_state.cc |  4 +-
+ .../autocomplete_action_predictor.cc          |  2 +
+ .../predictors/loading_predictor_config.cc    |  4 +-
+ .../browser/predictors/predictors_features.cc |  3 +-
+ .../search_prefetch/field_trial_settings.cc   |  4 ++
+ .../search_prefetch_url_loader_interceptor.cc |  1 +
+ ...hrome_browser_main_extra_parts_profiles.cc |  1 -
+ chrome/browser/safe_browsing/BUILD.gn         |  1 -
+ ...ation_content_detection_service_factory.cc | 13 ++---
+ .../ui/autofill/chrome_autofill_client.cc     |  1 -
+ .../autofill_ml_internals_page_handler.cc     |  2 +
+ .../autofill_ml_internals_page_handler.h      |  3 ++
+ .../autofill_ml_internals_ui.cc               |  4 +-
+ .../new_tab_page/new_tab_page_handler.cc      |  8 ++-
+ .../webui/new_tab_page/new_tab_page_handler.h |  2 +
+ .../ui/webui/on_device_internals/BUILD.gn     |  3 ++
+ .../read_anything/read_aloud_app_model.cc     | 16 +++++-
+ .../read_anything/read_aloud_app_model.h      |  9 +++-
+ .../read_anything_app_controller.cc           | 11 ++++
+ .../read_anything_app_controller.h            |  2 +
+ chrome/utility/BUILD.gn                       |  2 +-
+ chrome/utility/services.cc                    |  8 ---
+ components/BUILD.gn                           |  2 +-
+ components/autofill/core/browser/BUILD.gn     | 34 ++++++------
+ .../browser/foundations/autofill_manager.cc   | 14 ++++-
+ .../browser/foundations/autofill_manager.h    |  3 ++
+ .../autofill_optimization_guide_decider.cc    |  5 +-
+ .../field_classification_model_handler.cc     | 12 +++--
+ .../field_classification_model_handler.h      |  9 +++-
+ .../core/history_embeddings_features.cc       |  1 +
+ .../aim_eligibility_service_features.cc       |  1 +
+ .../browser/autocomplete_controller.cc        |  6 +++
+ .../omnibox/browser/base_search_provider.cc   |  4 +-
+ .../omnibox/browser/omnibox_field_trial.cc    |  2 +-
+ .../prediction_model_download_manager.cc      |  6 ++-
+ .../delivery/prediction_model_fetcher_impl.cc |  1 +
+ .../core/hints/hints_fetcher.cc               |  1 +
+ .../core/hints/hints_manager.cc               |  2 +
+ .../private_ai_model_execution_fetcher.cc     |  4 ++
+ .../core/optimization_guide_features.cc       | 13 ++---
+ components/optimization_guide/features.gni    |  2 +-
+ .../page_category_classifier_bridge_impl.cc   |  2 +
+ .../page_category_classifier_bridge_impl.h    |  1 +
+ .../core/page_content_annotations_features.cc |  6 +++
+ .../page_content_annotations_model_manager.cc |  1 +
+ .../core/page_content_annotations_service.cc  |  6 +++
+ .../core/page_content_annotations_service.h   |  9 +++-
+ .../permissions/prediction_service/BUILD.gn   | 34 ++++++------
+ .../notification_content_detection/BUILD.gn   |  4 --
+ .../browser/client_side_phishing_model.cc     |  5 +-
+ .../core/language_detection/BUILD.gn          |  2 -
+ components/viz/service/BUILD.gn               |  4 +-
+ components/viz/service/gl/gpu_service_impl.cc | 23 +-------
+ content/browser/BUILD.gn                      |  6 +--
+ content/browser/gpu/gpu_process_host.cc       |  6 +--
+ .../service_worker_main_resource_loader.cc    |  1 +
+ content/utility/services.cc                   | 18 -------
+ content/utility/webnn/webnn_sandbox_init.cc   |  7 +++
+ .../Disable-all-predictors-code.inc           |  2 +
+ .../Disable-all-predictors-code.inc           |  1 +
+ .../Disable-all-predictors-code.inc           |  2 +
+ .../Disable-all-predictors-code.inc           |  1 +
+ .../Disable-all-predictors-code.inc           |  5 ++
+ .../Disable-all-predictors-code.inc           |  1 +
+ .../Disable-all-predictors-code.inc           |  1 +
+ .../Disable-all-predictors-code.inc           |  2 +
+ media/webrtc/BUILD.gn                         |  1 +
+ media/webrtc/helpers.cc                       |  1 +
+ services/on_device_model/BUILD.gn             |  8 +--
+ services/on_device_model/android/BUILD.gn     | 10 ++--
+ services/on_device_model/fake/BUILD.gn        | 10 ++--
+ .../fake/fake_chrome_ml_api.cc                |  4 ++
+ .../fake/on_device_model_fake.cc              |  4 +-
+ services/on_device_model/ml/BUILD.gn          |  2 +
+ services/on_device_model/ml/chrome_ml.cc      |  2 +-
+ services/on_device_model/ml/chrome_ml.h       |  2 +
+ services/on_device_model/ml/chrome_ml_api.h   |  6 +++
+ services/on_device_model/on_device_model.gni  |  4 +-
+ .../on_device_model_service.cc                |  9 +---
+ .../on_device_model/public/cpp/features.cc    |  2 +
+ .../public/cpp/test_support/BUILD.gn          |  2 +-
+ .../on_device_model/public/mojom/BUILD.gn     |  2 +-
+ services/on_device_model/safety/BUILD.gn      |  2 +-
+ .../safety/safety_model_holder.cc             |  1 +
+ .../passage_embeddings_service.cc             |  4 ++
+ services/webnn/BUILD.gn                       | 14 ++---
+ services/webnn/features.gni                   |  2 +-
+ services/webnn/webnn_context_impl.cc          | 16 ++----
+ services/webnn/webnn_context_provider_impl.cc | 25 ++-------
+ .../core/html/parser/html_document_parser.cc  |  1 +
+ .../document_speculation_rules.cc             |  1 +
+ .../platform/runtime_enabled_features.json5   |  2 +-
+ 114 files changed, 368 insertions(+), 350 deletions(-)
  create mode 100644 cromite_flags/chrome/browser/browser_features_cc/Disable-all-predictors-code.inc
  create mode 100644 cromite_flags/chrome/browser/flags/android/chrome_feature_list_cc/Disable-all-predictors-code.inc
  create mode 100644 cromite_flags/chrome/common/chrome_features_cc/Disable-all-predictors-code.inc
@@ -138,21 +129,10 @@ License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
  create mode 100644 cromite_flags/services/network/public/cpp/features_cc/Disable-all-predictors-code.inc
  create mode 100644 cromite_flags/third_party/blink/common/features_cc/Disable-all-predictors-code.inc
 
-diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
---- a/chrome/browser/BUILD.gn
-+++ b/chrome/browser/BUILD.gn
-@@ -2512,7 +2512,6 @@ source_set("browser") {
-     "//components/resources",
-     "//components/safe_browsing/content/browser",
-     "//components/safe_browsing/content/browser:safe_browsing_service",
--    "//components/safe_browsing/content/browser/notification_content_detection",
-     "//components/safe_browsing/content/browser/password_protection",
-     "//components/safe_browsing/content/browser/web_ui",
-     "//components/safe_browsing/content/common/proto:download_file_types_proto",
 diff --git a/chrome/browser/about_flags.cc b/chrome/browser/about_flags.cc
 --- a/chrome/browser/about_flags.cc
 +++ b/chrome/browser/about_flags.cc
-@@ -9238,6 +9238,7 @@ const FeatureEntry kFeatureEntries[] = {
+@@ -9431,6 +9431,7 @@ const FeatureEntry kFeatureEntries[] = {
       FEATURE_VALUE_TYPE(
           ntp_features::kCustomizeChromeWallpaperSearchInspirationCard)},
  
@@ -160,7 +140,7 @@ diff --git a/chrome/browser/about_flags.cc b/chrome/browser/about_flags.cc
      {"wallpaper-search-settings-visibility",
       flag_descriptions::kWallpaperSearchSettingsVisibilityName,
       flag_descriptions::kWallpaperSearchSettingsVisibilityDescription,
-@@ -9245,6 +9246,7 @@ const FeatureEntry kFeatureEntries[] = {
+@@ -9438,6 +9439,7 @@ const FeatureEntry kFeatureEntries[] = {
       FEATURE_VALUE_TYPE(optimization_guide::features::internal::
                              kWallpaperSearchSettingsVisibility)},
  #endif
@@ -171,7 +151,7 @@ diff --git a/chrome/browser/about_flags.cc b/chrome/browser/about_flags.cc
 diff --git a/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc b/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc
 --- a/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc
 +++ b/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc
-@@ -475,12 +475,12 @@ signin::IdentityManager* ChromeAutocompleteProviderClient::GetIdentityManager()
+@@ -489,12 +489,12 @@ signin::IdentityManager* ChromeAutocompleteProviderClient::GetIdentityManager()
  
  AutocompleteScoringModelService*
  ChromeAutocompleteProviderClient::GetAutocompleteScoringModelService() const {
@@ -189,17 +169,17 @@ diff --git a/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc 
 diff --git a/chrome/browser/autofill/BUILD.gn b/chrome/browser/autofill/BUILD.gn
 --- a/chrome/browser/autofill/BUILD.gn
 +++ b/chrome/browser/autofill/BUILD.gn
-@@ -42,8 +42,8 @@ static_library("autofill") {
+@@ -40,8 +40,8 @@ static_library("autofill") {
+     "entity_suppression_manager_factory.h",
+     "gmail_otp_backend_factory.cc",
      "gmail_otp_backend_factory.h",
-     "merchant_promo_code_manager_factory.cc",
-     "merchant_promo_code_manager_factory.h",
 -    "ml_log_router_factory.cc",
 -    "ml_log_router_factory.h",
 +    # "ml_log_router_factory.cc",
 +    # "ml_log_router_factory.h",
-     "one_time_token_service_factory.cc",
-     "one_time_token_service_factory.h",
      "otp_filling_safe_browsing_checker_client.cc",
+     "otp_filling_safe_browsing_checker_client.h",
+     "personal_data_manager_factory.cc",
 diff --git a/chrome/browser/autofill/autofill_field_classification_model_service_factory.cc b/chrome/browser/autofill/autofill_field_classification_model_service_factory.cc
 --- a/chrome/browser/autofill/autofill_field_classification_model_service_factory.cc
 +++ b/chrome/browser/autofill/autofill_field_classification_model_service_factory.cc
@@ -239,7 +219,7 @@ diff --git a/chrome/browser/autofill/autofill_field_classification_model_service
 diff --git a/chrome/browser/component_updater/ai_embeddings_component_installer.cc b/chrome/browser/component_updater/ai_embeddings_component_installer.cc
 --- a/chrome/browser/component_updater/ai_embeddings_component_installer.cc
 +++ b/chrome/browser/component_updater/ai_embeddings_component_installer.cc
-@@ -106,28 +106,6 @@ class AIEmbeddingsComponentInstallerPolicy
+@@ -105,28 +105,6 @@ class AIEmbeddingsComponentInstallerPolicy
    void ComponentReady(const base::Version& version,
                        const base::FilePath& install_dir,
                        base::DictValue manifest) override {
@@ -268,35 +248,6 @@ diff --git a/chrome/browser/component_updater/ai_embeddings_component_installer.
    }
  
    base::FilePath GetRelativeInstallDir() const override {
-@@ -173,10 +151,7 @@ void RegisterAIEmbeddingsComponent(
-     return;
-   }
- 
--  if (optimization_guide::
--          GetGenAILocalFoundationalModelEnterprisePolicySettings(local_state) ==
--      optimization_guide::model_execution::prefs::
--          GenAILocalFoundationalModelEnterprisePolicySettings::kDisallowed) {
-+  if ((true)) {
-     base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
-         FROM_HERE, base::BindOnce(std::move(callback), false));
-     return;
-@@ -189,15 +164,7 @@ void RegisterAIEmbeddingsComponent(
- 
- void ManageAIEmbeddingsComponentRegistration(ComponentUpdateService* cus,
-                                              PrefService* local_state) {
--  if (!local_state->GetBoolean(
--          optimization_guide::model_execution::prefs::localstate::
--              kOnDeviceAiUserSettingsEnabled) ||
--      optimization_guide::
--              GetGenAILocalFoundationalModelEnterprisePolicySettings(
--                  local_state) ==
--          optimization_guide::model_execution::prefs::
--              GenAILocalFoundationalModelEnterprisePolicySettings::
--                  kDisallowed) {
-+  if ((true)) {
-     local_state->SetBoolean(optimization_guide::model_execution::prefs::
-                                 localstate::kEmbeddingApiModelDownloadEligible,
-                             false);
 diff --git a/chrome/browser/download/background_download_service_factory.cc b/chrome/browser/download/background_download_service_factory.cc
 --- a/chrome/browser/download/background_download_service_factory.cc
 +++ b/chrome/browser/download/background_download_service_factory.cc
@@ -312,23 +263,7 @@ diff --git a/chrome/browser/download/background_download_service_factory.cc b/ch
 diff --git a/chrome/browser/history_embeddings/history_embeddings_utils.cc b/chrome/browser/history_embeddings/history_embeddings_utils.cc
 --- a/chrome/browser/history_embeddings/history_embeddings_utils.cc
 +++ b/chrome/browser/history_embeddings/history_embeddings_utils.cc
-@@ -58,6 +58,7 @@ constexpr auto kEnabledByDefaultForDesktopOnly =
- 
- // These are the kill switches for the launched history embeddings features.
- BASE_FEATURE(kLaunchedHistoryEmbeddings, kEnabledByDefaultForDesktopOnly);
-+SET_CROMITE_FEATURE_DISABLED(kLaunchedHistoryEmbeddings);
- 
- bool IsHistoryEmbeddingsEnabledForProfile(Profile* profile) {
-   if (!IsHistoryEmbeddingsFeatureEnabled()) {
-@@ -77,6 +78,7 @@ bool IsHistoryEmbeddingsAnswersEnabledForProfile(Profile* profile) {
-     return false;
-   }
- 
-+#if false /*BUILDFLAG(BUILD_WITH_TFLITE_LIB)*/
-   if (optimization_guide::
-           GetGenAILocalFoundationalModelEnterprisePolicySettings(
-               g_browser_process->local_state()) ==
-@@ -91,6 +93,9 @@ bool IsHistoryEmbeddingsAnswersEnabledForProfile(Profile* profile) {
+@@ -84,6 +84,9 @@ bool IsHistoryEmbeddingsAnswersEnabledForProfile(Profile* profile) {
           optimization_guide_keyed_service
               ->ShouldFeatureAllowModelExecutionForSignedInUser(
                   optimization_guide::UserVisibleFeatureKey::kHistorySearch);
@@ -338,39 +273,6 @@ diff --git a/chrome/browser/history_embeddings/history_embeddings_utils.cc b/chr
  }
  
  bool IsHistoryEmbeddingsSettingVisible(Profile* profile) {
-diff --git a/chrome/browser/navigation_predictor/preloading_model_keyed_service.cc b/chrome/browser/navigation_predictor/preloading_model_keyed_service.cc
---- a/chrome/browser/navigation_predictor/preloading_model_keyed_service.cc
-+++ b/chrome/browser/navigation_predictor/preloading_model_keyed_service.cc
-@@ -32,10 +32,12 @@ PreloadingModelKeyedService::Inputs::operator=(const Inputs& other) = default;
- 
- PreloadingModelKeyedService::PreloadingModelKeyedService(
-     optimization_guide::OptimizationGuideModelProvider* model_provider) {
-+#if false /*BUILDFLAG(BUILD_WITH_TFLITE_LIB)*/
-   if (model_provider) {
-     preloading_model_handler_ =
-         std::make_unique<PreloadingModelHandler>(model_provider);
-   }
-+#endif
- }
- 
- PreloadingModelKeyedService::~PreloadingModelKeyedService() = default;
-diff --git a/chrome/browser/navigation_predictor/preloading_model_keyed_service_factory.cc b/chrome/browser/navigation_predictor/preloading_model_keyed_service_factory.cc
---- a/chrome/browser/navigation_predictor/preloading_model_keyed_service_factory.cc
-+++ b/chrome/browser/navigation_predictor/preloading_model_keyed_service_factory.cc
-@@ -45,12 +45,5 @@ std::unique_ptr<KeyedService>
-           blink::features::kPreloadingHeuristicsMLModel)) {
-     return nullptr;
-   }
--  auto* profile = Profile::FromBrowserContext(context);
--  auto* global_state_holder =
--      OptimizationGuideGlobalStateHolderKeyedServiceFactory::GetForProfile(
--          profile);
--  return std::make_unique<PreloadingModelKeyedService>(
--      global_state_holder
--          ? &global_state_holder->GetGlobalState().model_provider()
--          : nullptr);
-+  return nullptr;
- }
 diff --git a/chrome/browser/optimization_guide/BUILD.gn b/chrome/browser/optimization_guide/BUILD.gn
 --- a/chrome/browser/optimization_guide/BUILD.gn
 +++ b/chrome/browser/optimization_guide/BUILD.gn
@@ -395,7 +297,7 @@ diff --git a/chrome/browser/optimization_guide/BUILD.gn b/chrome/browser/optimiz
 diff --git a/chrome/browser/optimization_guide/chrome_hints_manager.cc b/chrome/browser/optimization_guide/chrome_hints_manager.cc
 --- a/chrome/browser/optimization_guide/chrome_hints_manager.cc
 +++ b/chrome/browser/optimization_guide/chrome_hints_manager.cc
-@@ -25,6 +25,7 @@ namespace {
+@@ -24,6 +24,7 @@ namespace {
  // Returns true if we can make a request for hints for |prediction|.
  bool IsAllowedToFetchForNavigationPrediction(
      const NavigationPredictorKeyedService::Prediction& prediction) {
@@ -406,7 +308,7 @@ diff --git a/chrome/browser/optimization_guide/chrome_hints_manager.cc b/chrome/
 diff --git a/chrome/browser/optimization_guide/model_execution/optimization_guide_global_state.cc b/chrome/browser/optimization_guide/model_execution/optimization_guide_global_state.cc
 --- a/chrome/browser/optimization_guide/model_execution/optimization_guide_global_state.cc
 +++ b/chrome/browser/optimization_guide/model_execution/optimization_guide_global_state.cc
-@@ -208,7 +208,7 @@ ModelBrokerState* OptimizationGuideGlobalState::model_broker_state() {
+@@ -183,7 +183,7 @@ OptimizationGuideGlobalState::OptimizationGuideGlobalState(
  #else  // !BUILDFLAG(USE_ON_DEVICE_MODEL_SERVICE)
  OptimizationGuideGlobalState::OptimizationGuideGlobalState() {
  
@@ -418,7 +320,7 @@ diff --git a/chrome/browser/optimization_guide/model_execution/optimization_guid
 diff --git a/chrome/browser/optimization_guide/model_validator_keyed_service.cc b/chrome/browser/optimization_guide/model_validator_keyed_service.cc
 --- a/chrome/browser/optimization_guide/model_validator_keyed_service.cc
 +++ b/chrome/browser/optimization_guide/model_validator_keyed_service.cc
-@@ -31,6 +31,7 @@
+@@ -29,6 +29,7 @@
  
  namespace {
  
@@ -426,7 +328,7 @@ diff --git a/chrome/browser/optimization_guide/model_validator_keyed_service.cc 
  std::unique_ptr<optimization_guide::proto::ModelValidationInput>
  ParseRequestFromFile(base::FilePath path) {
    std::string serialized_request;
-@@ -44,6 +45,7 @@ ParseRequestFromFile(base::FilePath path) {
+@@ -42,6 +43,7 @@ ParseRequestFromFile(base::FilePath path) {
    }
    return request;
  }
@@ -434,15 +336,7 @@ diff --git a/chrome/browser/optimization_guide/model_validator_keyed_service.cc 
  
  void WriteResponseToFile(
      base::FilePath path,
-@@ -63,6 +65,7 @@ namespace optimization_guide {
- ModelValidatorKeyedService::ModelValidatorKeyedService(Profile* profile)
-     : profile_(profile) {
-   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
-+#if false /*BUILDFLAG(BUILD_WITH_TFLITE_LIB)*/
-   DCHECK(ShouldStartModelValidator());
-   auto* opt_guide_service =
-       OptimizationGuideKeyedServiceFactory::GetForProfile(profile);
-@@ -102,6 +105,7 @@ ModelValidatorKeyedService::ModelValidatorKeyedService(Profile* profile)
+@@ -131,6 +133,7 @@ ModelValidatorKeyedService::ModelValidatorKeyedService(Profile* profile)
              &ModelValidatorKeyedService::StartOnDeviceModelExecutionValidation,
              weak_ptr_factory_.GetWeakPtr()));
    }
@@ -450,7 +344,7 @@ diff --git a/chrome/browser/optimization_guide/model_validator_keyed_service.cc 
  }
  
  ModelValidatorKeyedService::~ModelValidatorKeyedService() = default;
-@@ -128,6 +132,7 @@ void ModelValidatorKeyedService::OnPrimaryAccountChanged(
+@@ -157,6 +160,7 @@ void ModelValidatorKeyedService::OnPrimaryAccountChanged(
  
  void ModelValidatorKeyedService::StartModelExecutionValidation() {
    DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
@@ -458,7 +352,7 @@ diff --git a/chrome/browser/optimization_guide/model_validator_keyed_service.cc 
    auto* opt_guide_service =
        OptimizationGuideKeyedServiceFactory::GetForProfile(profile_);
    if (!opt_guide_service) {
-@@ -146,6 +151,7 @@ void ModelValidatorKeyedService::StartModelExecutionValidation() {
+@@ -175,6 +179,7 @@ void ModelValidatorKeyedService::StartModelExecutionValidation() {
        /*options=*/{},
        base::BindOnce(&ModelValidatorKeyedService::OnModelExecuteResponse,
                       weak_ptr_factory_.GetWeakPtr()));
@@ -466,7 +360,7 @@ diff --git a/chrome/browser/optimization_guide/model_validator_keyed_service.cc 
  }
  
  void ModelValidatorKeyedService::StartOnDeviceModelExecutionValidation(
-@@ -163,6 +169,7 @@ void ModelValidatorKeyedService::StartOnDeviceModelExecutionValidation(
+@@ -192,6 +197,7 @@ void ModelValidatorKeyedService::StartOnDeviceModelExecutionValidation(
  
  void ModelValidatorKeyedService::PerformOnDeviceModelExecutionValidation(
      std::unique_ptr<optimization_guide::proto::ModelValidationInput> input) {
@@ -474,7 +368,7 @@ diff --git a/chrome/browser/optimization_guide/model_validator_keyed_service.cc 
    DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
    auto* opt_guide_service =
        OptimizationGuideKeyedServiceFactory::GetForProfile(profile_);
-@@ -210,6 +217,7 @@ void ModelValidatorKeyedService::ExecuteModel(
+@@ -239,6 +245,7 @@ void ModelValidatorKeyedService::ExecuteModel(
        *metadata, base::BindRepeating(
                       &ModelValidatorKeyedService::OnDeviceModelExecuteResponse,
                       weak_ptr_factory_.GetWeakPtr(), std::move(request)));
@@ -485,7 +379,7 @@ diff --git a/chrome/browser/optimization_guide/model_validator_keyed_service.cc 
 diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.cc b/chrome/browser/optimization_guide/optimization_guide_keyed_service.cc
 --- a/chrome/browser/optimization_guide/optimization_guide_keyed_service.cc
 +++ b/chrome/browser/optimization_guide/optimization_guide_keyed_service.cc
-@@ -171,7 +171,7 @@ class FetcherDelegate : public ModelExecutionManager::Delegate {
+@@ -170,7 +170,7 @@ class ModelExecutionDelegate : public ModelExecutionManager::Delegate {
    raw_ptr<content::BrowserContext> browser_context_;
  };
  
@@ -494,7 +388,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
  ShouldHideHistorySearch(PrefService* local_state) {
    using SettingsVisibilityResult =
        ModelExecutionFeaturesController::SettingsVisibilityResult;
-@@ -251,11 +251,7 @@ void OptimizationGuideKeyedService::BindModelBroker(
+@@ -246,11 +246,7 @@ void OptimizationGuideKeyedService::BindModelBroker(
  
  std::unique_ptr<optimization_guide::ModelBrokerClient>
  OptimizationGuideKeyedService::CreateModelBrokerClient() {
@@ -507,7 +401,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
  }
  
  #if BUILDFLAG(IS_ANDROID)
-@@ -365,32 +361,11 @@ void OptimizationGuideKeyedService::InitializeModelExecution(Profile* profile) {
+@@ -363,32 +359,11 @@ void OptimizationGuideKeyedService::InitializeModelExecution(Profile* profile) {
                                  ->GetURLLoaderFactoryForBrowserProcess();
  
    if (!profile->IsOffTheRecord() && !profile->IsGuestSession()) {
@@ -540,20 +434,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
      }
      RecordModelExecutionFeatureSyntheticFieldTrial(
          optimization_guide::UserVisibleFeatureKey::kHistorySearch,
-@@ -403,12 +378,6 @@ void OptimizationGuideKeyedService::InitializeModelExecution(Profile* profile) {
-     delegate = std::make_unique<FetcherDelegate>(browser_context_);
-   }
- 
--  model_execution_manager_ = std::make_unique<ModelExecutionManager>(
--      url_loader_factory, IdentityManagerFactory::GetForProfile(profile),
--      std::move(delegate), optimization_guide_logger_.get(),
--      model_quality_logs_uploader_service_
--          ? model_quality_logs_uploader_service_->GetWeakPtr()
--          : nullptr);
- }
- 
- optimization_guide::ChromeHintsManager*
-@@ -460,7 +429,6 @@ void OptimizationGuideKeyedService::RemoveObserverForOptimizationTargetModel(
+@@ -453,7 +428,6 @@ void OptimizationGuideKeyedService::RemoveObserverForOptimizationTargetModel(
  void OptimizationGuideKeyedService::RegisterOptimizationTypes(
      const std::vector<optimization_guide::proto::OptimizationType>&
          optimization_types) {
@@ -561,15 +442,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
  }
  
  optimization_guide::OptimizationGuideDecision
-@@ -525,7 +493,6 @@ void OptimizationGuideKeyedService::ExecuteModel(
-     optimization_guide::OptimizationGuideModelExecutionResultCallback
-         callback) {
-   DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
--  if (!model_execution_manager_) {
-     std::move(callback).Run(
-         optimization_guide::OptimizationGuideModelExecutionResult(
-             base::unexpected(
-@@ -536,12 +503,6 @@ void OptimizationGuideKeyedService::ExecuteModel(
+@@ -530,12 +504,6 @@ void OptimizationGuideKeyedService::ExecuteModel(
                                  ModelExecutionError::kGenericFailure)),
              nullptr),
          nullptr);
@@ -581,8 +454,8 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
 -      std::move(callback));
  }
  
- void OptimizationGuideKeyedService::AddOnDeviceModelAvailabilityChangeObserver(
-@@ -603,8 +564,6 @@ void OptimizationGuideKeyedService::AddOnDemandHintForTesting(
+ std::unique_ptr<optimization_guide::RemoteModelExecutionSession>
+@@ -620,8 +588,6 @@ void OptimizationGuideKeyedService::AddOnDemandHintForTesting(
  void OptimizationGuideKeyedService::AddExecutionResultForTesting(
      optimization_guide::ModelBasedCapabilityKey feature,
      optimization_guide::OptimizationGuideModelExecutionResult result) {
@@ -591,7 +464,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
  }
  
  void OptimizationGuideKeyedService::ClearData() {
-@@ -613,9 +572,6 @@ void OptimizationGuideKeyedService::ClearData() {
+@@ -630,9 +596,6 @@ void OptimizationGuideKeyedService::ClearData() {
  
  void OptimizationGuideKeyedService::Shutdown() {
    hints_manager_->Shutdown();
@@ -601,7 +474,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
  }
  
  void OptimizationGuideKeyedService::OverrideTargetModelForTesting(
-@@ -629,7 +585,6 @@ void OptimizationGuideKeyedService::
+@@ -646,7 +609,6 @@ void OptimizationGuideKeyedService::
      SetModelQualityLogsUploaderServiceForTesting(
          std::unique_ptr<optimization_guide::ModelQualityLogsUploaderService>
              uploader) {
@@ -609,7 +482,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
  }
  
  optimization_guide::ModelExecutionFeaturesController*
-@@ -639,8 +594,6 @@ OptimizationGuideKeyedService::GetModelExecutionFeaturesController() {
+@@ -656,8 +618,6 @@ OptimizationGuideKeyedService::GetModelExecutionFeaturesController() {
  
  void OptimizationGuideKeyedService::AllowUnsignedUserForTesting(
      optimization_guide::UserVisibleFeatureKey feature) {
@@ -618,7 +491,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
  }
  
  bool OptimizationGuideKeyedService::ShouldFeatureBeCurrentlyEnabledForUser(
-@@ -649,8 +602,7 @@ bool OptimizationGuideKeyedService::ShouldFeatureBeCurrentlyEnabledForUser(
+@@ -666,8 +626,7 @@ bool OptimizationGuideKeyedService::ShouldFeatureBeCurrentlyEnabledForUser(
    if (!model_execution_features_controller_) {
      return false;
    }
@@ -628,7 +501,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
  }
  
  bool OptimizationGuideKeyedService::
-@@ -659,84 +611,33 @@ bool OptimizationGuideKeyedService::
+@@ -676,8 +635,7 @@ bool OptimizationGuideKeyedService::
    if (!model_execution_features_controller_) {
      return false;
    }
@@ -638,26 +511,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
  }
  
  bool OptimizationGuideKeyedService::ShouldFeatureBeCurrentlyAllowedForFeedback(
-     optimization_guide::proto::LogAiDataRequest::FeatureCase feature) const {
--  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
--
--  // If logging is enabled, feedback is always also enabled.
--  const optimization_guide::MqlsFeatureMetadata* metadata =
--      optimization_guide::MqlsFeatureRegistry::GetInstance().GetFeature(
--          feature);
--  DCHECK(metadata);
--  if (model_execution_features_controller_ &&
--      model_execution_features_controller_
--          ->ShouldFeatureBeCurrentlyAllowedForLogging(metadata)) {
--    return true;
--  }
--
--  // Otherwise, feedback is disabled, with one exception: On dogfood clients,
--  // feedback is always enabled (as long as the feature is enabled).
--  auto* variations_service = g_browser_process->variations_service();
--  return !!variations_service && variations_service->IsLikelyDogfoodClient();
-+  return false;
- }
+@@ -703,9 +661,7 @@ bool OptimizationGuideKeyedService::ShouldFeatureBeCurrentlyAllowedForFeedback(
  
  bool OptimizationGuideKeyedService::ShouldModelExecutionBeAllowedForUser()
      const {
@@ -668,59 +522,10 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
  }
  
  bool OptimizationGuideKeyedService::IsSettingVisible(
-     optimization_guide::UserVisibleFeatureKey feature) const {
-   DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
--  if (!model_execution_features_controller_) {
--    return false;
--  }
--
--#if !BUILDFLAG(IS_ANDROID)
--  if (base::FeatureList::IsEnabled(
--          optimization_guide::features::kAiSettingsPageForceAvailable)) {
--    return true;
--  }
--#endif
--
--  using SettingsVisibilityResult =
--      ModelExecutionFeaturesController::SettingsVisibilityResult;
--  const SettingsVisibilityResult visibility =
--      model_execution_features_controller_->GetSettingsVisibility(feature);
--
--  base::UmaHistogramEnumeration(
--      base::StrCat(
--          {"OptimizationGuide.ModelExecution.SettingsVisibilityResult.",
--           GetStringNameForModelExecutionFeature(feature)}),
--      visibility);
--
--  return visibility ==
--             SettingsVisibilityResult::kVisibleFeatureAlreadyEnabled ||
--         visibility == SettingsVisibilityResult::kVisibleFieldTrialEnabled;
-+  return true;
- }
- 
- void OptimizationGuideKeyedService::AddModelExecutionSettingsEnabledObserver(
-     optimization_guide::SettingsEnabledObserver* observer) {
-   DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
--  if (!model_execution_features_controller_) {
--    return;
--  }
--  model_execution_features_controller_->AddObserver(observer);
- }
- 
- void OptimizationGuideKeyedService::RemoveModelExecutionSettingsEnabledObserver(
-     optimization_guide::SettingsEnabledObserver* observer) {
-   DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
--  if (!model_execution_features_controller_) {
--    return;
--  }
--  model_execution_features_controller_->RemoveObserver(observer);
- }
- 
- void OptimizationGuideKeyedService::
 diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.h b/chrome/browser/optimization_guide/optimization_guide_keyed_service.h
 --- a/chrome/browser/optimization_guide/optimization_guide_keyed_service.h
 +++ b/chrome/browser/optimization_guide/optimization_guide_keyed_service.h
-@@ -276,7 +276,7 @@ class OptimizationGuideKeyedService
+@@ -282,7 +282,7 @@ class OptimizationGuideKeyedService
  
    optimization_guide::ModelQualityLogsUploaderService*
    GetModelQualityLogsUploaderService() {
@@ -729,7 +534,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
    }
  
    virtual optimization_guide::ModelExecutionFeaturesController*
-@@ -333,7 +333,7 @@ class OptimizationGuideKeyedService
+@@ -339,7 +339,7 @@ class OptimizationGuideKeyedService
    }
  
    optimization_guide::ModelExecutionManager* GetModelExecutionManager() {
@@ -738,7 +543,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
    }
  
    // Notifies |hints_manager_| that the navigation associated with
-@@ -402,17 +402,21 @@ class OptimizationGuideKeyedService
+@@ -408,17 +408,21 @@ class OptimizationGuideKeyedService
    // Manages the storing, loading, and fetching of hints.
    std::unique_ptr<optimization_guide::ChromeHintsManager> hints_manager_;
  
@@ -763,7 +568,7 @@ diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.
 diff --git a/chrome/browser/password_manager/password_change_delegate_impl.cc b/chrome/browser/password_manager/password_change_delegate_impl.cc
 --- a/chrome/browser/password_manager/password_change_delegate_impl.cc
 +++ b/chrome/browser/password_manager/password_change_delegate_impl.cc
-@@ -348,8 +348,10 @@ void PasswordChangeDelegateImpl::StartPasswordChangeFlow() {
+@@ -346,8 +346,10 @@ void PasswordChangeDelegateImpl::StartPasswordChangeFlow() {
    // download of a local ML model for field classification.
    // TODO(452883239): Clean this up when model is downloaded on start-up for
    // everybody.
@@ -777,7 +582,7 @@ diff --git a/chrome/browser/password_manager/password_change_delegate_impl.cc b/
 diff --git a/chrome/browser/password_manager/password_field_classification_model_handler_factory.cc b/chrome/browser/password_manager/password_field_classification_model_handler_factory.cc
 --- a/chrome/browser/password_manager/password_field_classification_model_handler_factory.cc
 +++ b/chrome/browser/password_manager/password_field_classification_model_handler_factory.cc
-@@ -131,19 +131,5 @@ PasswordFieldClassificationModelHandlerFactory::GetBrowserContextToUse(
+@@ -134,19 +134,5 @@ PasswordFieldClassificationModelHandlerFactory::GetBrowserContextToUse(
  std::unique_ptr<KeyedService> PasswordFieldClassificationModelHandlerFactory::
      BuildServiceInstanceForBrowserContext(
          content::BrowserContext* context) const {
@@ -801,7 +606,7 @@ diff --git a/chrome/browser/password_manager/password_field_classification_model
 diff --git a/chrome/browser/permissions/BUILD.gn b/chrome/browser/permissions/BUILD.gn
 --- a/chrome/browser/permissions/BUILD.gn
 +++ b/chrome/browser/permissions/BUILD.gn
-@@ -43,12 +43,10 @@ source_set("permissions") {
+@@ -45,12 +45,10 @@ source_set("permissions") {
      "prediction_service/language_detection_observer.h",
      "prediction_service/passage_embedder_delegate.cc",
      "prediction_service/passage_embedder_delegate.h",
@@ -816,7 +621,7 @@ diff --git a/chrome/browser/permissions/BUILD.gn b/chrome/browser/permissions/BU
      "prediction_service/prediction_service_factory.cc",
      "prediction_service/prediction_service_factory.h",
      "prediction_service/prediction_service_request.cc",
-@@ -87,7 +85,7 @@ source_set("permissions") {
+@@ -89,7 +87,7 @@ source_set("permissions") {
      "//chrome/browser/metrics",
      "//chrome/browser/nfc",
      "//chrome/browser/optimization_guide",
@@ -824,8 +629,8 @@ diff --git a/chrome/browser/permissions/BUILD.gn b/chrome/browser/permissions/BU
 +    # "//chrome/browser/passage_embeddings",
      "//chrome/browser/profiles",
      "//chrome/browser/profiles:profile",
-     "//chrome/browser/resource_coordinator",
-@@ -119,7 +117,7 @@ source_set("permissions") {
+     "//chrome/browser/pwc",
+@@ -123,7 +121,7 @@ source_set("permissions") {
      "//components/language_detection/core",
      "//components/optimization_guide/core",
      "//components/optimization_guide/proto:optimization_guide_proto",
@@ -834,7 +639,7 @@ diff --git a/chrome/browser/permissions/BUILD.gn b/chrome/browser/permissions/BU
      "//components/permissions",
      "//components/permissions/prediction_service",
      "//components/pref_registry",
-@@ -129,7 +127,7 @@ source_set("permissions") {
+@@ -133,7 +131,7 @@ source_set("permissions") {
      "//components/safe_browsing/core/browser/db:v5_get_hash_protocol_manager",
      "//components/safe_browsing/core/common",
      "//components/safe_browsing/core/common:safe_browsing_prefs",
@@ -843,7 +648,7 @@ diff --git a/chrome/browser/permissions/BUILD.gn b/chrome/browser/permissions/BU
      "//components/site_engagement/content",
      "//components/subresource_filter/content/browser",
      "//components/supervised_user/core/common:features",
-@@ -192,12 +190,12 @@ source_set("permissions") {
+@@ -200,12 +198,12 @@ source_set("permissions") {
      }
    }
  
@@ -865,7 +670,7 @@ diff --git a/chrome/browser/permissions/BUILD.gn b/chrome/browser/permissions/BU
 diff --git a/chrome/browser/permissions/chrome_permissions_client.cc b/chrome/browser/permissions/chrome_permissions_client.cc
 --- a/chrome/browser/permissions/chrome_permissions_client.cc
 +++ b/chrome/browser/permissions/chrome_permissions_client.cc
-@@ -545,8 +545,6 @@ ChromePermissionsClient::CreatePermissionUiSelectors(
+@@ -556,8 +556,6 @@ ChromePermissionsClient::CreatePermissionUiSelectors(
  #endif
    selectors.emplace_back(std::make_unique<PrefBasedQuietPermissionUiSelector>(
        Profile::FromBrowserContext(browser_context)));
@@ -896,7 +701,7 @@ diff --git a/chrome/browser/permissions/prediction_service/passage_embedder_dele
 diff --git a/chrome/browser/permissions/prediction_service/permissions_ai_ui_selector.cc b/chrome/browser/permissions/prediction_service/permissions_ai_ui_selector.cc
 --- a/chrome/browser/permissions/prediction_service/permissions_ai_ui_selector.cc
 +++ b/chrome/browser/permissions/prediction_service/permissions_ai_ui_selector.cc
-@@ -393,6 +393,7 @@ void PermissionsAiUiSelector::SelectUiToUse(
+@@ -391,6 +391,7 @@ void PermissionsAiUiSelector::SelectUiToUse(
    }
  }
  
@@ -904,7 +709,7 @@ diff --git a/chrome/browser/permissions/prediction_service/permissions_ai_ui_sel
  void PermissionsAiUiSelector::OnGetInnerTextForOnDeviceModel(
      ModelExecutionData model_data,
      ModelExecutionCallback model_execution_callback,
-@@ -447,6 +448,7 @@ void PermissionsAiUiSelector::OnGetInnerTextForOnDeviceModel(
+@@ -445,6 +446,7 @@ void PermissionsAiUiSelector::OnGetInnerTextForOnDeviceModel(
    InquireServerModel(model_data.features,
                       std::move(model_data.request_metadata));
  }
@@ -1097,7 +902,7 @@ diff --git a/chrome/browser/predictors/autocomplete_action_predictor.cc b/chrome
 diff --git a/chrome/browser/predictors/loading_predictor_config.cc b/chrome/browser/predictors/loading_predictor_config.cc
 --- a/chrome/browser/predictors/loading_predictor_config.cc
 +++ b/chrome/browser/predictors/loading_predictor_config.cc
-@@ -13,8 +13,8 @@
+@@ -11,8 +11,8 @@
  namespace predictors {
  
  bool IsLoadingPredictorEnabled(Profile* profile) {
@@ -1124,9 +929,9 @@ diff --git a/chrome/browser/predictors/predictors_features.cc b/chrome/browser/p
 diff --git a/chrome/browser/preloading/prefetch/search_prefetch/field_trial_settings.cc b/chrome/browser/preloading/prefetch/search_prefetch/field_trial_settings.cc
 --- a/chrome/browser/preloading/prefetch/search_prefetch/field_trial_settings.cc
 +++ b/chrome/browser/preloading/prefetch/search_prefetch/field_trial_settings.cc
-@@ -263,3 +263,7 @@ bool ShouldSuppressPrefetchForUnsupportedMode(const AutocompleteMatch& match) {
-   }
-   return ShouldSuppressPrefetchForUnsupportedMode(match.destination_url);
+@@ -272,3 +272,7 @@ bool ShouldSuppressPrefetchForUnsupportedMode(const AutocompleteMatch& match) {
+   return ShouldSuppressPreloadForUnsupportedModeInternal(
+       match, kUnsupportedSearchPrefetchModes.Get());
  }
 +
 +SET_CROMITE_FEATURE_DISABLED(kSearchPrefetchServicePrefetching);
@@ -1146,16 +951,7 @@ diff --git a/chrome/browser/preloading/prefetch/search_prefetch/search_prefetch_
 diff --git a/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc b/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc
 --- a/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc
 +++ b/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc
-@@ -814,7 +814,7 @@ void ChromeBrowserMainExtraPartsProfiles::
-   autofill::AutofillOptimizationGuideDeciderFactory::GetInstance();
-   autofill::EntitySuppressionManagerFactory::GetInstance();
-   autofill::MerchantPromoCodeManagerFactory::GetInstance();
--  autofill::MlLogRouterFactory::GetInstance();
-+  // autofill::MlLogRouterFactory::GetInstance();
-   autofill::OneTimeTokenServiceFactory::GetInstance();
-   autofill::PersonalDataManagerFactory::GetInstance();
-   autofill::ValuablesDataManagerFactory::GetInstance();
-@@ -1366,7 +1366,6 @@ void ChromeBrowserMainExtraPartsProfiles::
+@@ -1331,7 +1331,6 @@ void ChromeBrowserMainExtraPartsProfiles::
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
    policy::UserPolicyOidcSigninServiceFactory::GetInstance();
  #endif
@@ -1166,7 +962,7 @@ diff --git a/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc
 diff --git a/chrome/browser/safe_browsing/BUILD.gn b/chrome/browser/safe_browsing/BUILD.gn
 --- a/chrome/browser/safe_browsing/BUILD.gn
 +++ b/chrome/browser/safe_browsing/BUILD.gn
-@@ -77,7 +77,6 @@ static_library("safe_browsing") {
+@@ -74,7 +74,6 @@ static_library("safe_browsing") {
      "//components/resources:components_resources_grit",
      "//components/safe_browsing:buildflags",
      "//components/safe_browsing/content/browser",
@@ -1174,19 +970,6 @@ diff --git a/chrome/browser/safe_browsing/BUILD.gn b/chrome/browser/safe_browsin
      "//components/safe_browsing/content/browser/triggers:suspicious_site_trigger",
      "//components/safe_browsing/content/browser/web_ui",
      "//components/safe_browsing/core/browser",
-diff --git a/chrome/browser/safe_browsing/client_side_detection_intelligent_scan_delegate_factory.cc b/chrome/browser/safe_browsing/client_side_detection_intelligent_scan_delegate_factory.cc
---- a/chrome/browser/safe_browsing/client_side_detection_intelligent_scan_delegate_factory.cc
-+++ b/chrome/browser/safe_browsing/client_side_detection_intelligent_scan_delegate_factory.cc
-@@ -60,8 +60,7 @@ ClientSideDetectionIntelligentScanDelegateFactory::
-     return nullptr;
-   }
- #if BUILDFLAG(IS_ANDROID)
--  return std::make_unique<ClientSideDetectionIntelligentScanDelegateAndroid>(
--      *profile->GetPrefs(), opt_guide->CreateModelBrokerClient(), opt_guide);
-+  return nullptr;
- #else
-   return std::make_unique<ClientSideDetectionIntelligentScanDelegateDesktop>(
-       *profile->GetPrefs(), opt_guide,
 diff --git a/chrome/browser/safe_browsing/notification_content_detection/notification_content_detection_service_factory.cc b/chrome/browser/safe_browsing/notification_content_detection/notification_content_detection_service_factory.cc
 --- a/chrome/browser/safe_browsing/notification_content_detection/notification_content_detection_service_factory.cc
 +++ b/chrome/browser/safe_browsing/notification_content_detection/notification_content_detection_service_factory.cc
@@ -1224,50 +1007,17 @@ diff --git a/chrome/browser/safe_browsing/notification_content_detection/notific
  }
  
  }  // namespace safe_browsing
-diff --git a/chrome/browser/ui/android/preloading/java/src/org/chromium/chrome/browser/preloading/AndroidPrerenderManager.java b/chrome/browser/ui/android/preloading/java/src/org/chromium/chrome/browser/preloading/AndroidPrerenderManager.java
---- a/chrome/browser/ui/android/preloading/java/src/org/chromium/chrome/browser/preloading/AndroidPrerenderManager.java
-+++ b/chrome/browser/ui/android/preloading/java/src/org/chromium/chrome/browser/preloading/AndroidPrerenderManager.java
-@@ -91,6 +91,7 @@ public class AndroidPrerenderManager {
-      * @param prerenderUrl The url to be prerendered.
-      */
-     public void startPrerendering(GURL prerenderUrl) {
-+        if ((true)) return;
-         if (mNativeAndroidPrerenderManager == 0 || mTab == null) return;
-         AndroidPrerenderManagerJni.get()
-                 .startPrerendering(mNativeAndroidPrerenderManager, prerenderUrl, mTab);
 diff --git a/chrome/browser/ui/autofill/chrome_autofill_client.cc b/chrome/browser/ui/autofill/chrome_autofill_client.cc
 --- a/chrome/browser/ui/autofill/chrome_autofill_client.cc
 +++ b/chrome/browser/ui/autofill/chrome_autofill_client.cc
-@@ -1475,18 +1475,7 @@ PasswordFormClassification ChromeAutofillClient::ClassifyAsPasswordForm(
- 
- optimization_guide::ModelQualityLogsUploaderService*
- ChromeAutofillClient::GetMqlsUploadService() {
--#if !BUILDFLAG(IS_ANDROID)
--  Profile* profile =
--      Profile::FromBrowserContext(web_contents()->GetBrowserContext());
--  OptimizationGuideKeyedService* optimization_guide_keyed_service =
--      OptimizationGuideKeyedServiceFactory::GetForProfile(profile);
--  if (!optimization_guide_keyed_service) {
--    return nullptr;
--  }
--  return optimization_guide_keyed_service->GetModelQualityLogsUploaderService();
--#else
+@@ -1603,7 +1603,6 @@ ChromeAutofillClient::GetMqlsUploadService() {
+   return optimization_guide_keyed_service->GetModelQualityLogsUploaderService();
+ #else
    return nullptr;
 -#endif
  }
  
  void ChromeAutofillClient::ShowEntityImportBubble(
-diff --git a/chrome/browser/ui/tab_helpers.cc b/chrome/browser/ui/tab_helpers.cc
---- a/chrome/browser/ui/tab_helpers.cc
-+++ b/chrome/browser/ui/tab_helpers.cc
-@@ -495,7 +495,6 @@ void TabHelpers::AttachTabHelpers(WebContents* web_contents,
-   }
-   MixedContentSettingsTabHelper::CreateForWebContents(web_contents);
-   NavigationMetricsRecorder::CreateForWebContents(web_contents);
--  NavigationPredictorPreconnectClient::CreateForWebContents(web_contents);
-   if (optimization_guide::features::IsOptimizationHintsEnabled()) {
-     OptimizationGuideWebContentsObserver::CreateForWebContents(web_contents);
-   }
 diff --git a/chrome/browser/ui/webui/autofill_ml_internals/autofill_ml_internals_page_handler.cc b/chrome/browser/ui/webui/autofill_ml_internals/autofill_ml_internals_page_handler.cc
 --- a/chrome/browser/ui/webui/autofill_ml_internals/autofill_ml_internals_page_handler.cc
 +++ b/chrome/browser/ui/webui/autofill_ml_internals/autofill_ml_internals_page_handler.cc
@@ -1329,7 +1079,7 @@ diff --git a/chrome/browser/ui/webui/autofill_ml_internals/autofill_ml_internals
 diff --git a/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.cc b/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.cc
 --- a/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.cc
 +++ b/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.cc
-@@ -517,8 +517,8 @@ NewTabPageHandler::NewTabPageHandler(
+@@ -436,8 +436,8 @@ NewTabPageHandler::NewTabPageHandler(
      const base::Time& ntp_navigation_start_time,
      base::TimeTicks ntp_navigation_start_time_ticks,
      const std::vector<ntp::ModuleIdDetail>* module_id_details)
@@ -1340,15 +1090,7 @@ diff --git a/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.cc b/chro
        logger_(profile,
                chrome::ChromeUINewTabPageURLAsGURL(),
                ntp_navigation_start_time_ticks),
-@@ -573,6 +573,7 @@ NewTabPageHandler::NewTabPageHandler(
-     microsoft_auth_service_->AddObserver(this);
-   }
- #if !BUILDFLAG(IS_ANDROID)
-+#if false /*BUILDFLAG(BUILD_WITH_TFLITE_LIB)*/
-   if (customize_chrome::IsWallpaperSearchEnabledForProfile(profile_)) {
-     optimization_guide_keyed_service_ =
-         OptimizationGuideKeyedServiceFactory::GetForProfile(profile_);
-@@ -581,6 +582,7 @@ NewTabPageHandler::NewTabPageHandler(
+@@ -495,6 +495,7 @@ NewTabPageHandler::NewTabPageHandler(
            ->AddModelExecutionSettingsEnabledObserver(this);
      }
    }
@@ -1356,7 +1098,7 @@ diff --git a/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.cc b/chro
  #endif  // !BUILDFLAG(IS_ANDROID)
  
    OnBrowserWindowInterfaceChanged();
-@@ -632,11 +634,13 @@ NewTabPageHandler::NewTabPageHandler(
+@@ -551,11 +552,13 @@ NewTabPageHandler::NewTabPageHandler(
  }
  
  NewTabPageHandler::~NewTabPageHandler() {
@@ -1370,12 +1112,7 @@ diff --git a/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.cc b/chro
  // TODO(b/502297163): Implement for Android.
  #if !BUILDFLAG(IS_ANDROID)
    if (microsoft_auth_service_) {
-@@ -1301,10 +1305,12 @@ void NewTabPageHandler::OnPromoServiceShuttingDown() {
-   promo_service_ = nullptr;
- }
- 
-+#if false /*BUILDFLAG(BUILD_WITH_TFLITE_LIB)*/
- void NewTabPageHandler::OnChangeInFeatureCurrentlyEnabledState(
+@@ -1137,6 +1140,7 @@ void NewTabPageHandler::OnChangeInFeatureCurrentlyEnabledState(
      bool is_now_enabled) {
    page_->SetWallpaperSearchButtonVisibility(is_now_enabled);
  }
@@ -1386,17 +1123,8 @@ diff --git a/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.cc b/chro
 diff --git a/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.h b/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.h
 --- a/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.h
 +++ b/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.h
-@@ -82,7 +82,7 @@ class NewTabPageHandler
-       public ThemeServiceObserver,
-       public NtpCustomBackgroundServiceObserver,
-       public PromoServiceObserver,
--      public optimization_guide::SettingsEnabledObserver,
-+      // public optimization_guide::SettingsEnabledObserver,
-       public MicrosoftAuthServiceObserver,
-       public new_tab_footer::NewTabFooterControllerObserver {
-  public:
-@@ -190,7 +190,9 @@ class NewTabPageHandler
-   void OnPromoServiceShuttingDown() override;
+@@ -175,7 +175,9 @@ class NewTabPageHandler
+   void OnCustomBackgroundImageUpdated() override;
  
    // SettingsEnabledObserver:
 +#if false /*BUILDFLAG(BUILD_WITH_TFLITE_LIB)*/
@@ -1405,32 +1133,10 @@ diff --git a/chrome/browser/ui/webui/new_tab_page/new_tab_page_handler.h b/chrom
  
    // MicrosoftAuthServiceObserver:
    void OnAuthStateUpdated() override;
-diff --git a/chrome/browser/ui/webui/omnibox/omnibox_page_handler.cc b/chrome/browser/ui/webui/omnibox/omnibox_page_handler.cc
---- a/chrome/browser/ui/webui/omnibox/omnibox_page_handler.cc
-+++ b/chrome/browser/ui/webui/omnibox/omnibox_page_handler.cc
-@@ -287,8 +287,5 @@ OmniboxPageHandler::GetAutocompleteControllerType(
- }
- 
- AutocompleteScoringModelService* OmniboxPageHandler::GetMlService() {
--  return OmniboxFieldTrial::IsMlUrlScoringEnabled()
--             ? AutocompleteScoringModelServiceFactory::GetInstance()
--                   ->GetForProfile(profile_)
--             : nullptr;
-+  return nullptr;
- }
 diff --git a/chrome/browser/ui/webui/on_device_internals/BUILD.gn b/chrome/browser/ui/webui/on_device_internals/BUILD.gn
 --- a/chrome/browser/ui/webui/on_device_internals/BUILD.gn
 +++ b/chrome/browser/ui/webui/on_device_internals/BUILD.gn
-@@ -20,7 +20,7 @@ mojom("mojom") {
- source_set("on_device_internals") {
-   public = [ "on_device_internals_ui.h" ]
-   sources = [
--    "on_device_internals_crx_component.cc",
-+    # "on_device_internals_crx_component.cc",
-     "on_device_internals_crx_component.h",
-     "on_device_internals_page_handler.cc",
-     "on_device_internals_page_handler.h",
-@@ -44,6 +44,9 @@ source_set("on_device_internals") {
+@@ -37,6 +37,9 @@ source_set("on_device_internals") {
      "//ui/base",
      "//ui/webui",
    ]
@@ -1440,23 +1146,10 @@ diff --git a/chrome/browser/ui/webui/on_device_internals/BUILD.gn b/chrome/brows
    if (is_chromeos) {
      deps += [ "//chromeos/ash/components/mojo_service_manager" ]
    }
-diff --git a/chrome/browser/ui/webui/on_device_internals/on_device_internals_page_handler.h b/chrome/browser/ui/webui/on_device_internals/on_device_internals_page_handler.h
---- a/chrome/browser/ui/webui/on_device_internals/on_device_internals_page_handler.h
-+++ b/chrome/browser/ui/webui/on_device_internals/on_device_internals_page_handler.h
-@@ -114,7 +114,9 @@ class PageHandler : public mojom::PageHandler,
-   on_device_model::mojom::DevicePerformanceInfoPtr perf_info_;
-   on_device_model::mojom::DeviceInfoPtr device_info_;
- 
-+#if false /*BUILDFLAG(BUILD_WITH_TFLITE_LIB)*/
-   OnDeviceInternalsCrxObserver download_observer_{*this};
-+#endif
- 
- #if BUILDFLAG(USE_CHROMEOS_MODEL_SERVICE)
-   mojo::Remote<PlatformService> platform_service_;
 diff --git a/chrome/renderer/accessibility/read_anything/read_aloud_app_model.cc b/chrome/renderer/accessibility/read_anything/read_aloud_app_model.cc
 --- a/chrome/renderer/accessibility/read_anything/read_aloud_app_model.cc
 +++ b/chrome/renderer/accessibility/read_anything/read_aloud_app_model.cc
-@@ -17,7 +17,9 @@
+@@ -16,7 +16,9 @@
  #include "base/task/thread_pool.h"
  #include "base/time/time.h"
  #include "base/values.h"
@@ -1466,7 +1159,7 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_aloud_app_model.cc
  #include "chrome/renderer/accessibility/phrase_segmentation/dependency_tree.h"
  #include "chrome/renderer/accessibility/phrase_segmentation/phrase_segmenter.h"
  #include "chrome/renderer/accessibility/phrase_segmentation/token_boundaries.h"
-@@ -27,6 +29,7 @@
+@@ -26,6 +28,7 @@
  
  namespace {
  
@@ -1474,15 +1167,15 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_aloud_app_model.cc
  // Returns the dependency parser model for this renderer process.
  // All access to this model is asynchronous and safely executed on a background
  // sequenced task runner.
-@@ -36,6 +39,7 @@ base::SequenceBound<DependencyParserModel>& GetDependencyParserModel_() {
-           {base::MayBlock(), base::TaskPriority::BEST_EFFORT}));
+@@ -39,6 +42,7 @@ base::SequenceBound<DependencyParserModel>& GetDependencyParserModel_() {
+   }
    return *instance;
  }
 +#endif
  
  }  // namespace
  
-@@ -153,11 +157,14 @@ void ReadAloudAppModel::PreprocessTextForSpeech(
+@@ -156,11 +160,14 @@ void ReadAloudAppModel::PreprocessTextForSpeech(
    }
  }
  
@@ -1497,7 +1190,7 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_aloud_app_model.cc
  void ReadAloudAppModel::CalculatePhrases(
      a11y::ReadAloudCurrentGranularity& granularity) {
    if (!features::IsReadAnythingReadAloudPhraseHighlightingEnabled()) {
-@@ -214,19 +221,23 @@ void ReadAloudAppModel::CalculatePhrases(
+@@ -217,19 +224,23 @@ void ReadAloudAppModel::CalculatePhrases(
        .Then(base::BindOnce(&ReadAloudAppModel::UpdatePhraseBoundaries,
                             weak_ptr_factory_.GetWeakPtr(), phrase_tokens));
  }
@@ -1523,7 +1216,7 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_aloud_app_model.cc
    // Reset the phrase calculation flag, so that the next phrase calculation can
    // be scheduled, if needed.
    is_calculating_phrases = false;
-@@ -288,6 +299,7 @@ void ReadAloudAppModel::UpdatePhraseBoundaries(std::vector<std::string> tokens,
+@@ -291,6 +302,7 @@ void ReadAloudAppModel::UpdatePhraseBoundaries(std::vector<std::string> tokens,
      current_phrase_calculation_index_ = -1;
      LOG(WARNING) << "All phrases calculated!";
    }
@@ -1568,7 +1261,7 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_aloud_app_model.h 
  
    // Once the phrase segmentation has completed for a given sentence, update the
    // granularity with the phrase boundaries, and calculate phrases for the next
-@@ -390,7 +397,7 @@ class ReadAloudAppModel {
+@@ -391,7 +398,7 @@ class ReadAloudAppModel {
  
    // Whether a phrase calculation for a sentence is currently underway. (We
    // do not initiate a second calculation before the first has completed.)
@@ -1580,7 +1273,7 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_aloud_app_model.h 
 diff --git a/chrome/renderer/accessibility/read_anything/read_anything_app_controller.cc b/chrome/renderer/accessibility/read_anything/read_anything_app_controller.cc
 --- a/chrome/renderer/accessibility/read_anything/read_anything_app_controller.cc
 +++ b/chrome/renderer/accessibility/read_anything/read_anything_app_controller.cc
-@@ -32,7 +32,9 @@
+@@ -31,7 +31,9 @@
  #include "chrome/common/read_anything/read_anything.mojom-shared.h"
  #include "chrome/common/read_anything/read_anything_util.h"
  #include "chrome/renderer/accessibility/ax_tree_distiller.h"
@@ -1589,8 +1282,8 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_anything_app_contr
 +#endif
  #include "chrome/renderer/accessibility/read_anything/read_aloud_traversal_utils.h"
  #include "chrome/renderer/accessibility/read_anything/read_anything_app_model.h"
- #include "chrome/renderer/accessibility/read_anything/read_anything_node_utils.h"
-@@ -2522,6 +2524,7 @@ void ReadAnythingAppController::OnConnected() {
+ #include "chrome/renderer/accessibility/read_anything/read_anything_distiller.h"
+@@ -2378,6 +2380,7 @@ void ReadAnythingAppController::OnConnected() {
    render_frame()->GetBrowserInterfaceBroker().GetInterface(
        std::move(page_handler_factory_receiver));
  
@@ -1598,7 +1291,7 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_anything_app_contr
    // Asynchronously check the availability of the sequence-bound dependency
    // parser model used by phrase-based highlighting.
    if (features::IsReadAnythingReadAloudPhraseHighlightingEnabled()) {
-@@ -2531,6 +2534,7 @@ void ReadAnythingAppController::OnConnected() {
+@@ -2387,6 +2390,7 @@ void ReadAnythingAppController::OnConnected() {
                                   OnDependencyParserModelAvailabilityChecked,
                               weak_ptr_factory_.GetWeakPtr()));
    }
@@ -1606,7 +1299,7 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_anything_app_contr
    SetDistillationState(
        read_anything::mojom::ReadAnythingDistillationState::kNotAttempted);
  }
-@@ -2542,9 +2546,11 @@ void ReadAnythingAppController::OnDependencyParserModelAvailabilityChecked(
+@@ -2398,9 +2402,11 @@ void ReadAnythingAppController::OnDependencyParserModelAvailabilityChecked(
      return;
    }
  
@@ -1618,18 +1311,15 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_anything_app_contr
  }
  
  void ReadAnythingAppController::OnCopy() const {
-@@ -2837,8 +2843,10 @@ std::u16string ReadAnythingAppController::GetCurrentTextContent() {
- }
- 
+@@ -2740,6 +2746,7 @@ std::u16string ReadAnythingAppController::GetCurrentTextContent() {
  void ReadAnythingAppController::PreprocessTextForSpeech() {
-+#if false /*BUILDFLAG(BUILD_WITH_TFLITE_LIB)*/
-   read_aloud_model_.PreprocessTextForSpeech(model_.is_pdf(), model_.IsDocs(),
+   read_aloud_model_.PreprocessTextForSpeech(IsPdf(), model_.IsDocs(),
                                              model_.GetCurrentlyVisibleNodes());
 +#endif
  }
  
  void ReadAnythingAppController::MovePositionToNextGranularity() {
-@@ -3272,15 +3280,19 @@ bool ReadAnythingAppController::IsDocsLoadMoreButtonVisible() const {
+@@ -3174,15 +3181,19 @@ void ReadAnythingAppController::OnUrlInformationSet() {
  
  void ReadAnythingAppController::UpdateDependencyParserModel(
      base::File model_file) {
@@ -1652,7 +1342,7 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_anything_app_contr
 diff --git a/chrome/renderer/accessibility/read_anything/read_anything_app_controller.h b/chrome/renderer/accessibility/read_anything/read_anything_app_controller.h
 --- a/chrome/renderer/accessibility/read_anything/read_anything_app_controller.h
 +++ b/chrome/renderer/accessibility/read_anything/read_anything_app_controller.h
-@@ -411,8 +411,10 @@ class ReadAnythingAppController
+@@ -401,8 +401,10 @@ class ReadAnythingAppController
  
    void OnDependencyParserModelAvailabilityChecked(bool is_available);
  
@@ -1663,31 +1353,10 @@ diff --git a/chrome/renderer/accessibility/read_anything/read_anything_app_contr
  
    // Called when distillation has completed.
    void OnAXTreeDistilled(const ui::AXTreeID& tree_id,
-diff --git a/chrome/test/BUILD.gn b/chrome/test/BUILD.gn
---- a/chrome/test/BUILD.gn
-+++ b/chrome/test/BUILD.gn
-@@ -2560,7 +2560,7 @@ if (!is_android) {
-       "//components/optimization_guide/content/renderer",
-       "//components/optimization_guide/core",
-       "//components/optimization_guide/core:bloomfilter",
--      "//components/optimization_guide/core:manifest_broker_test_support",
-+      #"//components/optimization_guide/core:manifest_broker_test_support",
-       "//components/optimization_guide/core:prediction",
-       "//components/optimization_guide/core:test_support",
-       "//components/optimization_guide/proto:optimization_guide_proto",
-@@ -4479,8 +4479,6 @@ if (!is_android) {
-         "//chrome/browser/ui/exclusive_access:test_support",
-         "//chrome/browser/ui/hats",
-         "//components/safe_browsing/content/browser:safe_browsing_blocking_page",
--        "//components/safe_browsing/content/browser/notification_content_detection",
--        "//components/safe_browsing/content/browser/notification_content_detection:notifications_global_cache_list",
-         "//components/safe_browsing/content/common:file_type_policies_test_support",
-         "//components/safe_browsing/core/browser",
-         "//components/safe_browsing/core/browser:safe_browsing_metrics_collector",
 diff --git a/chrome/utility/BUILD.gn b/chrome/utility/BUILD.gn
 --- a/chrome/utility/BUILD.gn
 +++ b/chrome/utility/BUILD.gn
-@@ -66,7 +66,7 @@ static_library("utility") {
+@@ -67,7 +67,7 @@ static_library("utility") {
      "//printing/buildflags",
      "//services/data_decoder:lib",
      "//services/network:network_service",
@@ -1699,7 +1368,7 @@ diff --git a/chrome/utility/BUILD.gn b/chrome/utility/BUILD.gn
 diff --git a/chrome/utility/services.cc b/chrome/utility/services.cc
 --- a/chrome/utility/services.cc
 +++ b/chrome/utility/services.cc
-@@ -270,13 +270,6 @@ auto RunRedirectionService(
+@@ -284,13 +284,6 @@ auto RunRedirectionService(
  }
  #endif  // BUILDFLAG(ENABLE_MEDIA_REMOTING_REDIRECTION)
  
@@ -1713,18 +1382,18 @@ diff --git a/chrome/utility/services.cc b/chrome/utility/services.cc
  #if BUILDFLAG(ENABLE_BROWSER_SPEECH_SERVICE)
  auto RunSpeechRecognitionService(
      mojo::PendingReceiver<media::mojom::SpeechRecognitionService> receiver) {
-@@ -485,7 +478,6 @@ void RegisterMainThreadServices(mojo::ServiceFactory& services) {
+@@ -508,7 +501,6 @@ void RegisterMainThreadServices(mojo::ServiceFactory& services) {
    services.Add(RunUnzipper);
    services.Add(RunCSVPasswordParser);
    services.Add(ContentBookmarkParser);
 -  services.Add(RunPassageEmbeddingsService);
    services.Add(RunOakSessionService);
+   services.Add(RunOakTlsSessionService);
  
- #if BUILDFLAG(IS_ANDROID)
 diff --git a/components/BUILD.gn b/components/BUILD.gn
 --- a/components/BUILD.gn
 +++ b/components/BUILD.gn
-@@ -647,7 +647,7 @@ test("components_unittests") {
+@@ -657,7 +657,7 @@ test("components_unittests") {
        "//components/one_time_tokens/core/browser:unit_tests",
        "//components/page_info:unit_tests",
        "//components/password_manager/core/browser/actor_login:unit_tests",
@@ -1736,12 +1405,14 @@ diff --git a/components/BUILD.gn b/components/BUILD.gn
 diff --git a/components/autofill/core/browser/BUILD.gn b/components/autofill/core/browser/BUILD.gn
 --- a/components/autofill/core/browser/BUILD.gn
 +++ b/components/autofill/core/browser/BUILD.gn
-@@ -958,16 +958,16 @@ static_library("browser") {
+@@ -1004,18 +1004,18 @@ static_library("browser") {
      "ml_model/autofill_ai/autofill_ai_model_executor.h",
      "ml_model/autofill_ai/autofill_ai_model_executor_impl.cc",
      "ml_model/autofill_ai/autofill_ai_model_executor_impl.h",
 -    "ml_model/field_classification_model_encoder.cc",
 -    "ml_model/field_classification_model_encoder.h",
+-    "ml_model/field_classification_model_encoder_dictionary.cc",
+-    "ml_model/field_classification_model_encoder_dictionary.h",
 -    "ml_model/field_classification_model_executor.cc",
 -    "ml_model/field_classification_model_executor.h",
 -    "ml_model/field_classification_model_handler.cc",
@@ -1752,6 +1423,8 @@ diff --git a/components/autofill/core/browser/BUILD.gn b/components/autofill/cor
 -    "ml_model/model_predictions.h",
 +    # "ml_model/field_classification_model_encoder.cc",
 +    # "ml_model/field_classification_model_encoder.h",
++    # "ml_model/field_classification_model_encoder_dictionary.cc",
++    # "ml_model/field_classification_model_encoder_dictionary.h",
 +    # "ml_model/field_classification_model_executor.cc",
 +    # "ml_model/field_classification_model_executor.h",
 +    # "ml_model/field_classification_model_handler.cc",
@@ -1763,7 +1436,7 @@ diff --git a/components/autofill/core/browser/BUILD.gn b/components/autofill/cor
      "network/autofill_ai/autofill_ai_personal_context_access_manager.h",
      "network/autofill_ai/autofill_ai_personal_context_access_manager_impl.cc",
      "network/autofill_ai/autofill_ai_personal_context_access_manager_impl.h",
-@@ -1420,7 +1420,7 @@ static_library("browser") {
+@@ -1477,7 +1477,7 @@ static_library("browser") {
      ":legal_message_line",
      ":payments_sync_utils",
      "//components/autofill/core/browser/data_model/payments:mojo_bindings",
@@ -1772,7 +1445,7 @@ diff --git a/components/autofill/core/browser/BUILD.gn b/components/autofill/cor
      "//components/autofill/core/browser/payments:card_unmask_challenge_option",
      "//components/autofill/core/browser/proto",
      "//components/autofill/core/browser/proto:autofill_ai_proto",
-@@ -1437,10 +1437,10 @@ static_library("browser") {
+@@ -1494,10 +1494,10 @@ static_library("browser") {
      "//third_party/abseil-cpp:absl",
      "//third_party/libaddressinput",
      "//third_party/libaddressinput:strings_grit",
@@ -1812,7 +1485,7 @@ diff --git a/components/autofill/core/browser/foundations/autofill_manager.cc b/
    GeoIpCountryCode country_code;
    LanguageCode current_page_language;
    std::unique_ptr<BufferingLogManager> log_manager;
-@@ -844,6 +846,7 @@ void AutofillManager::ParseFormsAsyncCommon(
+@@ -827,6 +829,7 @@ void AutofillManager::ParseFormsAsyncCommon(
  void AutofillManager::RunMlModels(
      AsyncContext context,
      base::OnceCallback<void(AsyncContext)> done_callback) {
@@ -1820,7 +1493,7 @@ diff --git a/components/autofill/core/browser/foundations/autofill_manager.cc b/
    // Runs the specified model and calls `response` with the results.
    // Otherwise runs `response` with the empty vector.
    // Called on the UI thread.
-@@ -924,6 +927,9 @@ void AutofillManager::RunMlModels(
+@@ -907,6 +910,9 @@ void AutofillManager::RunMlModels(
                                       // Then finish.
                                       std::move(done_callback)))),
        std::move(context));
@@ -1830,7 +1503,7 @@ diff --git a/components/autofill/core/browser/foundations/autofill_manager.cc b/
  }
  
  void AutofillManager::PopulateCacheForQueryResponse(
-@@ -1116,12 +1122,14 @@ void AutofillManager::UpdateFormCache(
+@@ -1062,12 +1068,14 @@ void AutofillManager::UpdateFormCache(
  
    auto apply_predictions = [](FormStructure& form_structure,
                                const AsyncContext& context, size_t i) {
@@ -1845,7 +1518,7 @@ diff --git a/components/autofill/core/browser/foundations/autofill_manager.cc b/
      if (!context.regex_predictions.empty()) {
        context.regex_predictions[i].ApplyTo(form_structure.fields());
      }
-@@ -1213,6 +1221,7 @@ void AutofillManager::LogCurrentFieldTypes(
+@@ -1159,6 +1167,7 @@ void AutofillManager::LogCurrentFieldTypes(
    }
  }
  
@@ -1853,7 +1526,7 @@ diff --git a/components/autofill/core/browser/foundations/autofill_manager.cc b/
  void AutofillManager::SubscribeToMlModelChanges(
      FieldClassificationModelHandler& handler) {
    switch (handler.optimization_target()) {
-@@ -1236,5 +1245,6 @@ void AutofillManager::SubscribeToMlModelChanges(
+@@ -1182,5 +1191,6 @@ void AutofillManager::SubscribeToMlModelChanges(
        NOTREACHED();
    }
  }
@@ -1871,7 +1544,7 @@ diff --git a/components/autofill/core/browser/foundations/autofill_manager.h b/c
  #include "components/translate/core/browser/translate_driver.h"
  #include "ui/gfx/geometry/rect.h"
  
-@@ -494,7 +495,9 @@ class AutofillManager
+@@ -495,7 +496,9 @@ class AutofillManager
    // After subscribing, FieldClassificationModelHandler::OnModelUpdated() will
    // trigger ReparseKnownForms(). There may be a handler for Autofill and/or
    // Password Manager.
@@ -2055,7 +1728,7 @@ diff --git a/components/omnibox/browser/autocomplete_controller.cc b/components/
  #include "components/omnibox/browser/autocomplete_scoring_signals_annotator.h"
  #include "components/omnibox/browser/bookmark_provider.h"
  #include "components/omnibox/browser/bookmark_scoring_signals_annotator.h"
-@@ -133,11 +135,13 @@ constexpr bool is_android = !!BUILDFLAG(IS_ANDROID);
+@@ -134,11 +136,13 @@ constexpr bool is_android = !!BUILDFLAG(IS_ANDROID);
  
  void RecordMlScoreCoverage(size_t matches_with_non_null_scores,
                             size_t total_scored_matches) {
@@ -2069,7 +1742,7 @@ diff --git a/components/omnibox/browser/autocomplete_controller.cc b/components/
  }
  
  // Records the coverage (i.e. null vs non-null values) for each of the
-@@ -145,6 +149,7 @@ void RecordMlScoreCoverage(size_t matches_with_non_null_scores,
+@@ -146,6 +150,7 @@ void RecordMlScoreCoverage(size_t matches_with_non_null_scores,
  void RecordScoringSignalCoverageForProvider(
      const ScoringSignals& scoring_signals,
      const AutocompleteProvider* provider) {
@@ -2077,7 +1750,7 @@ diff --git a/components/omnibox/browser/autocomplete_controller.cc b/components/
    // Keep consistent:
    // - omnibox_event.proto `ScoringSignals`
    // - omnibox_scoring_signals.proto `OmniboxScoringSignals`
-@@ -227,6 +232,7 @@ void RecordScoringSignalCoverageForProvider(
+@@ -228,6 +233,7 @@ void RecordScoringSignalCoverageForProvider(
              provider_type + "." + pair.first,
          pair.second);
    }
@@ -2088,7 +1761,7 @@ diff --git a/components/omnibox/browser/autocomplete_controller.cc b/components/
 diff --git a/components/omnibox/browser/base_search_provider.cc b/components/omnibox/browser/base_search_provider.cc
 --- a/components/omnibox/browser/base_search_provider.cc
 +++ b/components/omnibox/browser/base_search_provider.cc
-@@ -102,14 +102,14 @@ BaseSearchProvider::BaseSearchProvider(AutocompleteProvider::Type type,
+@@ -121,14 +121,14 @@ BaseSearchProvider::BaseSearchProvider(AutocompleteProvider::Type type,
  bool BaseSearchProvider::ShouldPrefetch(const AutocompleteMatch& match) {
    // TODO (manukh): `GetAdditionalInfoForDebugging()` shouldn't be used for
    //   non-debugging purposes.
@@ -2108,7 +1781,7 @@ diff --git a/components/omnibox/browser/base_search_provider.cc b/components/omn
 diff --git a/components/omnibox/browser/omnibox_field_trial.cc b/components/omnibox/browser/omnibox_field_trial.cc
 --- a/components/omnibox/browser/omnibox_field_trial.cc
 +++ b/components/omnibox/browser/omnibox_field_trial.cc
-@@ -867,7 +867,7 @@ bool AreScoringSignalsAnnotatorsEnabled() {
+@@ -865,7 +865,7 @@ bool AreScoringSignalsAnnotatorsEnabled() {
    return GetMLConfig().enable_scoring_signals_annotators;
  }
  bool IsMlUrlScoringEnabled() {
@@ -2120,7 +1793,7 @@ diff --git a/components/omnibox/browser/omnibox_field_trial.cc b/components/omni
 diff --git a/components/optimization_guide/core/delivery/prediction_model_download_manager.cc b/components/optimization_guide/core/delivery/prediction_model_download_manager.cc
 --- a/components/optimization_guide/core/delivery/prediction_model_download_manager.cc
 +++ b/components/optimization_guide/core/delivery/prediction_model_download_manager.cc
-@@ -63,7 +63,7 @@ bool ShouldSkipModelDownloadVerificationForTesting() {
+@@ -62,7 +62,7 @@ bool ShouldSkipModelDownloadVerificationForTesting() {
  // we require models to come from.
  constexpr std::array<uint8_t, crypto::hash::kSha256Size> kPublisherKeyHash = {
      0x66, 0xa1, 0xd9, 0x3e, 0x4e, 0x5a, 0x66, 0x8a, 0x0f, 0xd3, 0xfa,
@@ -2129,7 +1802,7 @@ diff --git a/components/optimization_guide/core/delivery/prediction_model_downlo
      0x5c, 0x7f, 0xd0, 0x0c, 0xa1, 0x6e, 0xef, 0xdd, 0x63, 0x7a};
  const net::NetworkTrafficAnnotationTag
      kOptimizationGuidePredictionModelsTrafficAnnotation =
-@@ -133,7 +133,7 @@ PredictionModelDownloadManager::PredictionModelDownloadManager(
+@@ -132,7 +132,7 @@ PredictionModelDownloadManager::PredictionModelDownloadManager(
      unzip::UnzipperFactory unzipper_factory,
      scoped_refptr<base::SequencedTaskRunner> background_task_runner)
      : download_service_tracker_(download_service_tracker),
@@ -2138,7 +1811,7 @@ diff --git a/components/optimization_guide/core/delivery/prediction_model_downlo
        api_key_(features::GetOptimizationGuideServiceAPIKey()),
        get_base_model_dir_for_download_callback_(
            get_base_model_dir_for_download_callback),
-@@ -147,6 +147,7 @@ void PredictionModelDownloadManager::StartDownload(
+@@ -146,6 +146,7 @@ void PredictionModelDownloadManager::StartDownload(
      const GURL& download_url,
      proto::OptimizationTarget optimization_target,
      const std::optional<download::SchedulingParams>& scheduling_params) {
@@ -2146,7 +1819,7 @@ diff --git a/components/optimization_guide/core/delivery/prediction_model_downlo
    download::DownloadParams download_params;
    download_params.client =
        download::DownloadClient::OPTIMIZATION_GUIDE_PREDICTION_MODELS;
-@@ -311,6 +312,7 @@ bool PredictionModelDownloadManager::VerifyDownload(
+@@ -310,6 +311,7 @@ bool PredictionModelDownloadManager::VerifyDownload(
      const base::FilePath& download_file_path,
      const base::FilePath& base_model_dir,
      bool delete_file_on_error) {
@@ -2157,7 +1830,7 @@ diff --git a/components/optimization_guide/core/delivery/prediction_model_downlo
 diff --git a/components/optimization_guide/core/delivery/prediction_model_fetcher_impl.cc b/components/optimization_guide/core/delivery/prediction_model_fetcher_impl.cc
 --- a/components/optimization_guide/core/delivery/prediction_model_fetcher_impl.cc
 +++ b/components/optimization_guide/core/delivery/prediction_model_fetcher_impl.cc
-@@ -54,6 +54,7 @@ bool PredictionModelFetcherImpl::FetchOptimizationGuideServiceModels(
+@@ -55,6 +55,7 @@ bool PredictionModelFetcherImpl::FetchOptimizationGuideServiceModels(
      proto::RequestContext request_context,
      const std::string& locale,
      ModelsFetchedCallback models_fetched_callback) {
@@ -2168,7 +1841,7 @@ diff --git a/components/optimization_guide/core/delivery/prediction_model_fetche
 diff --git a/components/optimization_guide/core/hints/hints_fetcher.cc b/components/optimization_guide/core/hints/hints_fetcher.cc
 --- a/components/optimization_guide/core/hints/hints_fetcher.cc
 +++ b/components/optimization_guide/core/hints/hints_fetcher.cc
-@@ -209,6 +209,7 @@ bool HintsFetcher::FetchOptimizationGuideServiceHints(
+@@ -210,6 +210,7 @@ bool HintsFetcher::FetchOptimizationGuideServiceHints(
      bool skip_cache,
      HintsFetchedCallback hints_fetched_callback,
      std::optional<proto::RequestContextMetadata> request_context_metadata) {
@@ -2179,7 +1852,7 @@ diff --git a/components/optimization_guide/core/hints/hints_fetcher.cc b/compone
 diff --git a/components/optimization_guide/core/hints/hints_manager.cc b/components/optimization_guide/core/hints/hints_manager.cc
 --- a/components/optimization_guide/core/hints/hints_manager.cc
 +++ b/components/optimization_guide/core/hints/hints_manager.cc
-@@ -506,6 +506,7 @@ void HintsManager::Shutdown() {
+@@ -511,6 +511,7 @@ void HintsManager::Shutdown() {
  OptimizationGuideDecision
  HintsManager::GetOptimizationGuideDecisionFromOptimizationTypeDecision(
      OptimizationTypeDecision optimization_type_decision) {
@@ -2187,7 +1860,7 @@ diff --git a/components/optimization_guide/core/hints/hints_manager.cc b/compone
    switch (optimization_type_decision) {
      case OptimizationTypeDecision::kAllowedByOptimizationFilter:
      case OptimizationTypeDecision::kAllowedByHint:
-@@ -2124,4 +2125,5 @@ void HintsManager::RemoveFetchedEntriesByHintKeys(
+@@ -2105,4 +2106,5 @@ void HintsManager::RemoveFetchedEntriesByHintKeys(
    hint_cache_->RemoveHintsForHosts(std::move(on_success), hint_keys);
  }
  
@@ -2196,7 +1869,7 @@ diff --git a/components/optimization_guide/core/hints/hints_manager.cc b/compone
 diff --git a/components/optimization_guide/core/model_execution/private_ai_model_execution_fetcher.cc b/components/optimization_guide/core/model_execution/private_ai_model_execution_fetcher.cc
 --- a/components/optimization_guide/core/model_execution/private_ai_model_execution_fetcher.cc
 +++ b/components/optimization_guide/core/model_execution/private_ai_model_execution_fetcher.cc
-@@ -80,6 +80,10 @@ void PrivateAiModelExecutionFetcher::ExecuteModel(
+@@ -84,6 +84,10 @@ void PrivateAiModelExecutionFetcher::ExecuteModel(
      const google::protobuf::MessageLite& request_metadata,
      std::optional<base::TimeDelta> timeout,
      ModelExecuteResponseCallback callback) {
@@ -2222,7 +1895,7 @@ diff --git a/components/optimization_guide/core/optimization_guide_features.cc b
  
  }  // namespace
  
-@@ -290,8 +286,7 @@ size_t MaxHostKeyedHintCacheSize() {
+@@ -283,8 +279,7 @@ size_t MaxHostKeyedHintCacheSize() {
  }
  
  bool ShouldPersistHintsToDisk() {
@@ -2232,7 +1905,7 @@ diff --git a/components/optimization_guide/core/optimization_guide_features.cc b
  }
  
  RequestContextSet GetAllowedContextsForPersonalizedMetadata() {
-@@ -654,4 +649,10 @@ std::optional<base::TimeDelta> GetAIPageContentGetImageBytesTimeout() {
+@@ -492,4 +487,10 @@ std::optional<base::TimeDelta> GetAIPageContentGetImageBytesTimeout() {
    return kGetAIPageContentGetImageBytesTimeoutParam.Get();
  }
  
@@ -2256,17 +1929,7 @@ diff --git a/components/optimization_guide/features.gni b/components/optimizatio
 diff --git a/components/page_content_annotations/content/page_category_classifier_bridge_impl.cc b/components/page_content_annotations/content/page_category_classifier_bridge_impl.cc
 --- a/components/page_content_annotations/content/page_category_classifier_bridge_impl.cc
 +++ b/components/page_content_annotations/content/page_category_classifier_bridge_impl.cc
-@@ -28,7 +28,9 @@ PageCategoryClassifierBridgeImpl::PageCategoryClassifierBridgeImpl(
-       category_classifier_(category_classifier),
-       optimization_guide_logger_(optimization_guide_logger) {
-   scoped_observation_.Observe(&*page_embeddings_service_);
-+#if false /*BUILDFLAG(BUILD_WITH_TFLITE_LIB)*/
-   category_classifier_observation_.Observe(&*category_classifier_);
-+#endif
- }
- 
- PageCategoryClassifierBridgeImpl::~PageCategoryClassifierBridgeImpl() = default;
-@@ -40,6 +42,7 @@ PageCategoryClassifierBridgeImpl::GetUsageMode() const {
+@@ -40,6 +40,7 @@ PageCategoryClassifierBridgeImpl::GetUsageMode() const {
  
  void PageCategoryClassifierBridgeImpl::OnPageEmbeddingsAvailable(
      content::Page& page) {
@@ -2274,41 +1937,29 @@ diff --git a/components/page_content_annotations/content/page_category_classifie
    std::vector<PassageEmbedding> embeddings =
        page_embeddings_service_->GetEmbeddings(page);
  
-@@ -57,6 +60,7 @@ void PageCategoryClassifierBridgeImpl::OnPageEmbeddingsAvailable(
+@@ -57,6 +58,7 @@ void PageCategoryClassifierBridgeImpl::OnPageEmbeddingsAvailable(
        page.GetMainDocument().GetLastCommittedURL(),
        page.GetMainDocument().GetPageUkmSourceId(),
        std::move(title_url_embedding), std::move(passage_embeddings));
 +#endif
  }
  
- void PageCategoryClassifierBridgeImpl::OnCategoriesClassified(
+ }  // namespace page_content_annotations
 diff --git a/components/page_content_annotations/content/page_category_classifier_bridge_impl.h b/components/page_content_annotations/content/page_category_classifier_bridge_impl.h
 --- a/components/page_content_annotations/content/page_category_classifier_bridge_impl.h
 +++ b/components/page_content_annotations/content/page_category_classifier_bridge_impl.h
-@@ -9,6 +9,7 @@
+@@ -7,6 +7,7 @@
  
  #include "base/memory/raw_ref.h"
  #include "base/scoped_observation.h"
 +#include "components/optimization_guide/machine_learning_tflite_buildflags.h"
  #include "components/page_content_annotations/content/page_embeddings_service.h"
- #include "components/page_content_annotations/core/on_device_category_classifier.h"
  #include "components/page_content_annotations/core/page_category_classifier_bridge.h"
-@@ -54,9 +55,11 @@ class PageCategoryClassifierBridgeImpl
-                           PageEmbeddingsService::Observer>
-       scoped_observation_{this};
  
-+#if false /*BUILDFLAG(BUILD_WITH_TFLITE_LIB)*/
-   base::ScopedObservation<OnDeviceCategoryClassifier,
-                           OnDeviceCategoryClassifier::Observer>
-       category_classifier_observation_{this};
-+#endif
- };
- 
- }  // namespace page_content_annotations
 diff --git a/components/page_content_annotations/core/page_content_annotations_features.cc b/components/page_content_annotations/core/page_content_annotations_features.cc
 --- a/components/page_content_annotations/core/page_content_annotations_features.cc
 +++ b/components/page_content_annotations/core/page_content_annotations_features.cc
-@@ -59,6 +59,7 @@ const base::FeatureParam<std::string> kPageContentExtractionTriggeringMode{
+@@ -60,6 +60,7 @@ const base::FeatureParam<std::string> kPageContentExtractionTriggeringMode{
  
  bool IsSupportedLocale(const std::string& locale,
                         const std::string& supported_locales) {
@@ -2324,7 +1975,7 @@ diff --git a/components/page_content_annotations/core/page_content_annotations_f
    if (supported_countries == "*") {
      return true;
    }
-@@ -186,6 +188,7 @@ base::TimeDelta PCAServiceWaitForTitleDelayDuration() {
+@@ -192,6 +194,7 @@ base::TimeDelta PCAServiceWaitForTitleDelayDuration() {
  }
  
  bool ShouldEnablePageContentAnnotations() {
@@ -2332,7 +1983,7 @@ diff --git a/components/page_content_annotations/core/page_content_annotations_f
    // Remote page metadata is permanently enabled without a feature flag, so
    // the service should always be enabled.
    return true;
-@@ -325,6 +328,8 @@ base::TimeDelta GetPageSettledCaptureDelay() {
+@@ -331,6 +334,8 @@ base::TimeDelta GetPageSettledCaptureDelay() {
  bool IsSupportedCountryForFeature(const std::string& country_code,
                                    const base::Feature& feature,
                                    const std::string& default_value) {
@@ -2341,7 +1992,7 @@ diff --git a/components/page_content_annotations/core/page_content_annotations_f
    if (!base::FeatureList::IsEnabled(feature)) {
      return false;
    }
-@@ -339,4 +344,5 @@ bool IsSupportedCountryForFeature(const std::string& country_code,
+@@ -345,4 +350,5 @@ bool IsSupportedCountryForFeature(const std::string& country_code,
    return IsSupportedCountry(country_code, value);
  }
  
@@ -2361,7 +2012,7 @@ diff --git a/components/page_content_annotations/core/page_content_annotations_m
 diff --git a/components/page_content_annotations/core/page_content_annotations_service.cc b/components/page_content_annotations/core/page_content_annotations_service.cc
 --- a/components/page_content_annotations/core/page_content_annotations_service.cc
 +++ b/components/page_content_annotations/core/page_content_annotations_service.cc
-@@ -197,6 +197,7 @@ PageContentAnnotationsService::PageContentAnnotationsService(
+@@ -199,6 +199,7 @@ PageContentAnnotationsService::PageContentAnnotationsService(
      annotation_types_to_execute_.push_back(AnnotationType::kContentVisibility);
    }
  
@@ -2369,7 +2020,7 @@ diff --git a/components/page_content_annotations/core/page_content_annotations_s
    if (features::ShouldExecuteOnDeviceCategoryClassifierOnPageContent(
            application_locale, country_code)) {
      on_device_category_classifier_ =
-@@ -204,6 +205,7 @@ PageContentAnnotationsService::PageContentAnnotationsService(
+@@ -206,6 +207,7 @@ PageContentAnnotationsService::PageContentAnnotationsService(
              optimization_guide_model_provider, embedder_metadata_provider);
      on_device_category_classifier_->AddObserver(this);
    }
@@ -2377,7 +2028,7 @@ diff --git a/components/page_content_annotations/core/page_content_annotations_s
  
    if (optimization_guide_decider_) {
      optimization_guide_decider_->RegisterOptimizationTypes(
-@@ -215,9 +217,11 @@ PageContentAnnotationsService::PageContentAnnotationsService(
+@@ -217,9 +219,11 @@ PageContentAnnotationsService::PageContentAnnotationsService(
  }
  
  PageContentAnnotationsService::~PageContentAnnotationsService() {
@@ -2389,7 +2040,7 @@ diff --git a/components/page_content_annotations/core/page_content_annotations_s
  }
  
  void PageContentAnnotationsService::Shutdown() {
-@@ -287,6 +291,7 @@ void PageContentAnnotationsService::Annotate(const HistoryVisit& visit) {
+@@ -289,6 +293,7 @@ void PageContentAnnotationsService::Annotate(HistoryVisit visit) {
    }
  }
  
@@ -2397,7 +2048,7 @@ diff --git a/components/page_content_annotations/core/page_content_annotations_s
  void PageContentAnnotationsService::OnCategoriesClassified(
      const GURL& url,
      ukm::SourceId source_id,
-@@ -300,6 +305,7 @@ void PageContentAnnotationsService::OnCategoriesClassified(
+@@ -343,6 +348,7 @@ void PageContentAnnotationsService::OnCategoriesClassified(
        AnnotationType::kCategoryClassifier, it->second,
        PageContentAnnotationsResult::CreateCategoryResults(categories));
  }
@@ -2408,7 +2059,7 @@ diff --git a/components/page_content_annotations/core/page_content_annotations_s
 diff --git a/components/page_content_annotations/core/page_content_annotations_service.h b/components/page_content_annotations/core/page_content_annotations_service.h
 --- a/components/page_content_annotations/core/page_content_annotations_service.h
 +++ b/components/page_content_annotations/core/page_content_annotations_service.h
-@@ -123,8 +123,11 @@ enum class PageContentAnnotationsType {
+@@ -126,8 +126,11 @@ enum class PageContentAnnotationsType {
  class PageContentAnnotationsService
      : public KeyedService,
        public history::HistoryServiceObserver,
@@ -2422,7 +2073,7 @@ diff --git a/components/page_content_annotations/core/page_content_annotations_s
   public:
    // Observer interface to listen for PageContentAnnotations for page loads.
    // Annotations will be sent for each page load for the registered annotation
-@@ -232,9 +235,11 @@ class PageContentAnnotationsService
+@@ -236,9 +239,11 @@ class PageContentAnnotationsService
    }
  
    // OnDeviceCategoryClassifier::Observer:
@@ -2433,7 +2084,7 @@ diff --git a/components/page_content_annotations/core/page_content_annotations_s
 +#endif
  
   private:
-   // Callback invoked when a single |visit| has been annotated.
+   // Updates whether the category classifier bridge should be observing based on
 diff --git a/components/permissions/prediction_service/BUILD.gn b/components/permissions/prediction_service/BUILD.gn
 --- a/components/permissions/prediction_service/BUILD.gn
 +++ b/components/permissions/prediction_service/BUILD.gn
@@ -2509,7 +2160,7 @@ diff --git a/components/safe_browsing/content/browser/notification_content_detec
 diff --git a/components/safe_browsing/core/browser/client_side_phishing_model.cc b/components/safe_browsing/core/browser/client_side_phishing_model.cc
 --- a/components/safe_browsing/core/browser/client_side_phishing_model.cc
 +++ b/components/safe_browsing/core/browser/client_side_phishing_model.cc
-@@ -522,7 +522,7 @@ void ClientSidePhishingModel::OnImageEmbeddingModelFileAndEmbeddingListLoaded(
+@@ -588,7 +588,7 @@ void ClientSidePhishingModel::OnImageEmbeddingModelFileAndEmbeddingListLoaded(
          model_metadata.value());
    }
  
@@ -2518,7 +2169,7 @@ diff --git a/components/safe_browsing/core/browser/client_side_phishing_model.cc
    if (image_embedding_model_metadata.has_value()) {
      embedding_model_opt_guide_metadata_image_embedding_version_ =
          image_embedding_model_metadata->image_embedding_model_version();
-@@ -546,6 +546,7 @@ void ClientSidePhishingModel::OnImageEmbeddingModelFileAndEmbeddingListLoaded(
+@@ -612,6 +612,7 @@ void ClientSidePhishingModel::OnImageEmbeddingModelFileAndEmbeddingListLoaded(
                                 embedding_list_version_num);
      }
    }
@@ -2526,7 +2177,7 @@ diff --git a/components/safe_browsing/core/browser/client_side_phishing_model.cc
    // Drop any existing target image embeddings in preparation for a new set.
    target_image_embeddings_.clear();
    // Only load image embeddings when the version of their embedder matches the
-@@ -566,6 +567,8 @@ void ClientSidePhishingModel::OnImageEmbeddingModelFileAndEmbeddingListLoaded(
+@@ -632,6 +633,8 @@ void ClientSidePhishingModel::OnImageEmbeddingModelFileAndEmbeddingListLoaded(
    }
    base::UmaHistogramCounts100000("SBClientPhishing.ImageEmbeddingList.Size",
                                   target_image_embeddings_.size());
@@ -2557,7 +2208,7 @@ diff --git a/components/translate/core/language_detection/BUILD.gn b/components/
 diff --git a/components/viz/service/BUILD.gn b/components/viz/service/BUILD.gn
 --- a/components/viz/service/BUILD.gn
 +++ b/components/viz/service/BUILD.gn
-@@ -322,8 +322,8 @@ viz_component("service") {
+@@ -313,8 +313,8 @@ viz_component("service") {
      "//services/metrics/public/mojom",
      "//services/tracing/public/cpp",
      "//services/viz/privileged/mojom",
@@ -2571,7 +2222,7 @@ diff --git a/components/viz/service/BUILD.gn b/components/viz/service/BUILD.gn
 diff --git a/components/viz/service/gl/gpu_service_impl.cc b/components/viz/service/gl/gpu_service_impl.cc
 --- a/components/viz/service/gl/gpu_service_impl.cc
 +++ b/components/viz/service/gl/gpu_service_impl.cc
-@@ -678,22 +678,9 @@ void GpuServiceImpl::BindWebNNContextProvider(
+@@ -697,27 +697,9 @@ void GpuServiceImpl::BindWebNNContextProvider(
  
    CreateWebNNContextProviderIfNeeded();
  
@@ -2585,17 +2236,22 @@ diff --git a/components/viz/service/gl/gpu_service_impl.cc b/components/viz/serv
 -    return;
 -  }
 -
+-  // Bind the WebNNBrowserHost pipe now, on first WebNN use.
+-  mojo::PendingRemote<webnn::mojom::WebNNBrowserHost> webnn_browser_host;
+-  std::move(bind_webnn_browser_host_)
+-      .Run(webnn_browser_host.InitWithNewPipeAndPassReceiver());
+-
 -  webnn_context_provider_ = webnn::WebNNContextProviderImpl::Create(
 -      gpu_feature_info_, gpu_info_, shared_image_manager(),
 -      gpu_channel_manager_->peak_memory_monitor(),
 -      base::BindOnce(&GpuServiceImpl::LoseAllContexts, weak_ptr_),
--      main_runner(), GetGpuScheduler(), gpu_host_);
+-      main_runner(), GetGpuScheduler(), std::move(webnn_browser_host));
 -}
 +void GpuServiceImpl::CreateWebNNContextProviderIfNeeded() {}
  
  void GpuServiceImpl::BindWebNNServiceIntrospection(
      mojo::PendingReceiver<webnn::mojom::WebNNServiceIntrospection>
-@@ -707,9 +694,6 @@ void GpuServiceImpl::BindWebNNServiceIntrospection(
+@@ -731,9 +713,6 @@ void GpuServiceImpl::BindWebNNServiceIntrospection(
    }
  
    CreateWebNNContextProviderIfNeeded();
@@ -2608,7 +2264,7 @@ diff --git a/components/viz/service/gl/gpu_service_impl.cc b/components/viz/serv
 diff --git a/content/browser/BUILD.gn b/content/browser/BUILD.gn
 --- a/content/browser/BUILD.gn
 +++ b/content/browser/BUILD.gn
-@@ -307,10 +307,10 @@ source_set("browser") {
+@@ -322,10 +322,10 @@ source_set("browser") {
      "//services/viz/public/cpp/gpu",
      "//services/viz/public/mojom",
      "//services/webnn:buildflags",
@@ -2625,7 +2281,7 @@ diff --git a/content/browser/BUILD.gn b/content/browser/BUILD.gn
 diff --git a/content/browser/gpu/gpu_process_host.cc b/content/browser/gpu/gpu_process_host.cc
 --- a/content/browser/gpu/gpu_process_host.cc
 +++ b/content/browser/gpu/gpu_process_host.cc
-@@ -1398,9 +1398,9 @@ bool GpuProcessHost::LaunchGpuProcess() {
+@@ -1392,9 +1392,9 @@ bool GpuProcessHost::LaunchGpuProcess() {
    cmd_line->CopySwitchesFrom(browser_command_line, kSwitchNames);
    cmd_line->CopySwitchesFrom(browser_command_line,
                               switches::kGLSwitchesCopiedFromGpuProcessHost);
@@ -2641,7 +2297,7 @@ diff --git a/content/browser/gpu/gpu_process_host.cc b/content/browser/gpu/gpu_p
 diff --git a/content/browser/service_worker/service_worker_main_resource_loader.cc b/content/browser/service_worker/service_worker_main_resource_loader.cc
 --- a/content/browser/service_worker/service_worker_main_resource_loader.cc
 +++ b/content/browser/service_worker/service_worker_main_resource_loader.cc
-@@ -568,6 +568,7 @@ bool ServiceWorkerMainResourceLoader::StartRaceNetworkRequest(
+@@ -587,6 +587,7 @@ bool ServiceWorkerMainResourceLoader::StartRaceNetworkRequest(
      scoped_refptr<ServiceWorkerContextWrapper> context,
      scoped_refptr<ServiceWorkerVersion> version,
      base::OnceCallback<void()> clone_completed_for_fetch_handler_callback) {
@@ -2652,18 +2308,20 @@ diff --git a/content/browser/service_worker/service_worker_main_resource_loader.
 diff --git a/content/utility/services.cc b/content/utility/services.cc
 --- a/content/utility/services.cc
 +++ b/content/utility/services.cc
-@@ -295,10 +295,6 @@ auto RunMediaFoundationServiceBroker(
-       std::move(receiver), base::BindOnce(&EnsureSandboxedWin));
+@@ -291,12 +291,6 @@ auto RunMediaFoundationServiceBroker(
  }
+ #endif  // BUILDFLAG(IS_WIN)
  
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE)
 -auto RunWebNNCompilerService(
 -    mojo::PendingReceiver<webnn::mojom::WebNNCompilerService> receiver) {
 -  return std::make_unique<webnn::WebNNCompilerServiceImpl>(std::move(receiver));
 -}
- #endif  // BUILDFLAG(IS_WIN)
+-#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE)
  
  #if BUILDFLAG(IS_ANDROID)
-@@ -342,12 +338,6 @@ auto RunVideoCapture(
+ auto RunMediaDrmSupportService(
+@@ -346,12 +340,6 @@ auto RunVideoCapture(
    return service;
  }
  
@@ -2676,26 +2334,19 @@ diff --git a/content/utility/services.cc b/content/utility/services.cc
  #if BUILDFLAG(ENABLE_VR) && !BUILDFLAG(IS_ANDROID)
  auto RunXrDeviceService(
      mojo::PendingReceiver<device::mojom::XRDeviceService> receiver) {
-@@ -412,10 +402,6 @@ void RegisterMainThreadServices(mojo::ServiceFactory& services) {
+@@ -420,12 +408,6 @@ void RegisterMainThreadServices(mojo::ServiceFactory& services) {
    services.Add(RunOOPVideoDecoderFactoryProcessService);
  #endif
  
--  if (optimization_guide::features::CanLaunchOnDeviceModelService()) {
--    services.Add(RunOnDeviceModel);
--  }
+-  services.Add(RunOnDeviceModel);
+-
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE)
+-  services.Add(RunWebNNCompilerService);
+-#endif
 -
  #if BUILDFLAG(IS_WIN) || (BUILDFLAG(GOOGLE_CHROME_BRANDING) && \
                            (BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX)))
    services.Add(RunShapeDetectionService);
-@@ -430,7 +416,7 @@ void RegisterMainThreadServices(mojo::ServiceFactory& services) {
- 
- #if BUILDFLAG(IS_WIN)
-   services.Add(RunMediaFoundationServiceBroker);
--  services.Add(RunWebNNCompilerService);
-+  // services.Add(RunWebNNCompilerService);
- #endif  // BUILDFLAG(IS_WIN)
- 
- #if BUILDFLAG(IS_ANDROID)
 diff --git a/content/utility/webnn/webnn_sandbox_init.cc b/content/utility/webnn/webnn_sandbox_init.cc
 --- a/content/utility/webnn/webnn_sandbox_init.cc
 +++ b/content/utility/webnn/webnn_sandbox_init.cc
@@ -2802,16 +2453,16 @@ diff --git a/services/on_device_model/BUILD.gn b/services/on_device_model/BUILD.
      sources = [
        "on_device_model_mojom_impl.cc",
        "on_device_model_mojom_impl.h",
-@@ -37,7 +39,7 @@ if (use_blink || (is_ios && build_with_internal_optimization_guide)) {
-       "//build:chromecast_buildflags",
+@@ -38,7 +40,7 @@ if (use_blink || (is_ios && build_with_internal_optimization_guide)) {
        "//components/optimization_guide/core:features",
+       "//services/on_device_model/decision",
        "//services/on_device_model/fake",
 -      "//services/on_device_model/ml:ml_no_internal",
 +      # "//services/on_device_model/ml:ml_no_internal",
  
        # TODO(crbug.com/41492700): Remove this once possible. This is a hack due
        # to an implicit dependency via //third_party/utf via language_detection
-@@ -46,7 +48,7 @@ if (use_blink || (is_ios && build_with_internal_optimization_guide)) {
+@@ -47,7 +49,7 @@ if (use_blink || (is_ios && build_with_internal_optimization_guide)) {
        "//third_party/utf",
      ]
      if (!is_fuchsia) {
@@ -2820,7 +2471,7 @@ diff --git a/services/on_device_model/BUILD.gn b/services/on_device_model/BUILD.
      }
      public_deps = [
        "//base",
-@@ -90,7 +92,7 @@ if (use_blink || (is_ios && build_with_internal_optimization_guide)) {
+@@ -91,7 +93,7 @@ if (use_blink || (is_ios && build_with_internal_optimization_guide)) {
        "//base/test:test_support",
        "//mojo/public/cpp/test_support:test_utils",
        "//services/on_device_model/fake",
@@ -2851,7 +2502,7 @@ diff --git a/services/on_device_model/android/BUILD.gn b/services/on_device_mode
      "java/src/org/chromium/on_device_model/SessionResponder.java",
    ]
  
-@@ -139,8 +139,8 @@ android_library("native_java_unittests_java") {
+@@ -137,8 +137,8 @@ android_library("native_java_unittests_java") {
  
  generate_jni("jni_headers") {
    sources = [
@@ -2889,7 +2540,7 @@ diff --git a/services/on_device_model/fake/BUILD.gn b/services/on_device_model/f
 diff --git a/services/on_device_model/fake/fake_chrome_ml_api.cc b/services/on_device_model/fake/fake_chrome_ml_api.cc
 --- a/services/on_device_model/fake/fake_chrome_ml_api.cc
 +++ b/services/on_device_model/fake/fake_chrome_ml_api.cc
-@@ -134,7 +134,9 @@ bool g_calculate_tokens_decoded = false;
+@@ -141,7 +141,9 @@ bool g_calculate_tokens_decoded = false;
  
  }  // namespace
  
@@ -2899,8 +2550,8 @@ diff --git a/services/on_device_model/fake/fake_chrome_ml_api.cc b/services/on_d
  
  void SetMetricsFns(const ChromeMLMetricsFns* fns) {}
  
-@@ -526,7 +528,9 @@ void ASRAddAudioChunk(ChromeMLASRStream stream, ml::AudioBuffer* audio_buffer) {
- void ASRDestroyStream(ChromeMLASRStream stream) {}
+@@ -596,7 +598,9 @@ void ASRDestroyStream(ChromeMLASRStream stream) {
+ }
  
  const ChromeMLAPI g_api = {
 +#if false /*BUILDFLAG(BUILD_WITH_TFLITE_LIB)*/
@@ -2976,7 +2627,7 @@ diff --git a/services/on_device_model/ml/chrome_ml_api.h b/services/on_device_mo
  #include "third_party/dawn/include/dawn/webgpu.h"
  
  // This header defines the public interface to the ChromeML shared library. The
-@@ -466,12 +468,16 @@ struct ChromeMLAPI {
+@@ -488,12 +490,16 @@ struct ChromeMLAPI {
    // Initializes the Dawn proc table. This must be called before any other
    // functions. If there is a mismatch in the version of the Dawn proc table,
    // this function will crash. Please use TryInitDawnProcs below instead.
@@ -3015,7 +2666,7 @@ diff --git a/services/on_device_model/on_device_model.gni b/services/on_device_m
 diff --git a/services/on_device_model/on_device_model_service.cc b/services/on_device_model/on_device_model_service.cc
 --- a/services/on_device_model/on_device_model_service.cc
 +++ b/services/on_device_model/on_device_model_service.cc
-@@ -32,14 +32,7 @@ const base::FeatureParam<bool> kForceFastestInference{
+@@ -33,14 +33,7 @@ const base::FeatureParam<bool> kForceFastestInference{
      "on_device_model_force_fastest_inference", false};
  
  scoped_refptr<Backend> DefaultImpl() {
@@ -3045,8 +2696,8 @@ diff --git a/services/on_device_model/public/cpp/features.cc b/services/on_devic
  BASE_FEATURE(kOnDeviceModelCpuBackend, base::FEATURE_ENABLED_BY_DEFAULT);
 +SET_CROMITE_FEATURE_DISABLED(kOnDeviceModelCpuBackend);
  
- BASE_FEATURE(kOnDeviceModelLitertLmBackend, base::FEATURE_ENABLED_BY_DEFAULT);
- 
+ BASE_FEATURE(kOnDeviceModelConversationBackend,
+              base::FEATURE_DISABLED_BY_DEFAULT);
 diff --git a/services/on_device_model/public/cpp/test_support/BUILD.gn b/services/on_device_model/public/cpp/test_support/BUILD.gn
 --- a/services/on_device_model/public/cpp/test_support/BUILD.gn
 +++ b/services/on_device_model/public/cpp/test_support/BUILD.gn
@@ -3062,7 +2713,7 @@ diff --git a/services/on_device_model/public/cpp/test_support/BUILD.gn b/service
 diff --git a/services/on_device_model/public/mojom/BUILD.gn b/services/on_device_model/public/mojom/BUILD.gn
 --- a/services/on_device_model/public/mojom/BUILD.gn
 +++ b/services/on_device_model/public/mojom/BUILD.gn
-@@ -71,7 +71,7 @@ mojom("mojom") {
+@@ -72,7 +72,7 @@ mojom("mojom") {
          "//services/on_device_model/public/cpp/chrome_ml_types_mojom_traits.cc",
        ]
        traits_public_deps = [
@@ -3111,7 +2762,7 @@ diff --git a/services/passage_embeddings/passage_embeddings_service.cc b/service
 diff --git a/services/webnn/BUILD.gn b/services/webnn/BUILD.gn
 --- a/services/webnn/BUILD.gn
 +++ b/services/webnn/BUILD.gn
-@@ -46,7 +46,7 @@ source_set("webnn_service_base") {
+@@ -47,7 +47,7 @@ source_set("webnn_service_base") {
      "webnn_constant_operand.h",
      "webnn_context_impl.cc",
      "webnn_context_impl.h",
@@ -3120,7 +2771,7 @@ diff --git a/services/webnn/BUILD.gn b/services/webnn/BUILD.gn
      "webnn_context_provider_impl.h",
      "webnn_context_provider_in_renderer.cc",
      "webnn_context_provider_in_renderer.h",
-@@ -83,7 +83,7 @@ source_set("webnn_service_base") {
+@@ -84,7 +84,7 @@ source_set("webnn_service_base") {
      ]
    }
  
@@ -3129,7 +2780,7 @@ diff --git a/services/webnn/BUILD.gn b/services/webnn/BUILD.gn
      deps += [ "//services/webnn/public/cpp:win" ]
    }
  
-@@ -205,7 +205,7 @@ component("webnn_service") {
+@@ -208,7 +208,7 @@ component("webnn_service") {
      }
    }
  
@@ -3138,7 +2789,7 @@ diff --git a/services/webnn/BUILD.gn b/services/webnn/BUILD.gn
      sources += [
        "ort/compiler_context_impl_ort.cc",
        "ort/compiler_context_impl_ort.h",
-@@ -286,7 +286,7 @@ source_set("webnn_test_support") {
+@@ -290,7 +290,7 @@ source_set("webnn_test_support") {
      deps += [ "//services/webnn/public/cpp:in_process_context_provider" ]
    }
  
@@ -3147,25 +2798,25 @@ diff --git a/services/webnn/BUILD.gn b/services/webnn/BUILD.gn
      deps += [
        "//services/webnn/public/cpp:win",
        "//ui/gfx/mojom",
-@@ -312,7 +312,7 @@ source_set("tests") {
+@@ -316,7 +316,7 @@ source_set("tests") {
      ]
    }
  
 -  if (is_win) {
 +  if (is_win && webnn_use_tflite) {
      sources += [
+       "host/execution_provider_initializer_unittest.cc",
        "ort/model_editor_test.cc",
-       "ort/platform_functions_ort_test.cc",
-@@ -335,7 +335,7 @@ source_set("tests") {
+@@ -341,7 +341,7 @@ source_set("tests") {
      "//third_party/fp16",
    ]
  
 -  if (is_win) {
 +  if (is_win && webnn_use_tflite) {
      deps += [
-       "//ui/gl",
-       "//ui/gl/init",
-@@ -555,7 +555,7 @@ if (!is_debug) {
+       ":webnn_switches",
+       "//services/webnn/host",
+@@ -565,7 +565,7 @@ if (!is_debug) {
  
      # ASan inflates stack frames significantly, and the fuzzer deep call chain
      # overflows the default 1MB stack on Windows. Set to 8MB instead.
@@ -3199,7 +2850,7 @@ diff --git a/services/webnn/webnn_context_impl.cc b/services/webnn/webnn_context
    }
  
    if (g_destruction_callback_for_testing) {
-@@ -253,8 +252,7 @@ void WebNNContextImpl::OnDisconnect() {
+@@ -258,8 +257,7 @@ void WebNNContextImpl::OnDisconnect() {
  
    if (!remove_task) {
      remove_task =
@@ -3209,7 +2860,7 @@ diff --git a/services/webnn/webnn_context_impl.cc b/services/webnn/webnn_context
    }
  
    main_task_runner_->PostTask(FROM_HERE, std::move(remove_task));
-@@ -271,13 +269,11 @@ void WebNNContextImpl::DestroyAllContextsAndKillGpuProcess() {
+@@ -276,13 +274,11 @@ void WebNNContextImpl::DestroyAllContextsAndKillGpuProcess() {
    if (!main_task_runner_->RunsTasksInCurrentSequence()) {
      main_task_runner_->PostTask(
          FROM_HERE,
@@ -3225,7 +2876,7 @@ diff --git a/services/webnn/webnn_context_impl.cc b/services/webnn/webnn_context
  }
  #endif  // BUILDFLAG(IS_WIN)
  
-@@ -309,9 +305,7 @@ void WebNNContextImpl::CreateWeightsFile(
+@@ -314,9 +310,7 @@ void WebNNContextImpl::CreateWeightsFile(
    // CreateWeightsFile is only used by the GPU-process path.
    DCHECK(!is_context_provider_in_renderer_);
  
@@ -3239,7 +2890,7 @@ diff --git a/services/webnn/webnn_context_impl.cc b/services/webnn/webnn_context
 diff --git a/services/webnn/webnn_context_provider_impl.cc b/services/webnn/webnn_context_provider_impl.cc
 --- a/services/webnn/webnn_context_provider_impl.cc
 +++ b/services/webnn/webnn_context_provider_impl.cc
-@@ -322,7 +322,7 @@ void WebNNContextProviderImpl::GetAvailableExecutionProvidersDetails(
+@@ -304,7 +304,7 @@ void WebNNContextProviderImpl::GetAvailableExecutionProvidersDetails(
    // platforms and backends. This is because the ORT backend is the only one
    // that has multiple execution providers and where the available execution
    // providers can vary based on the system configuration.
@@ -3248,7 +2899,7 @@ diff --git a/services/webnn/webnn_context_provider_impl.cc b/services/webnn/webn
    std::optional<scoped_refptr<ort::Environment>> environment =
        ort::Environment::GetInstance();
    // If the ORT environment is not initialized, there is no EP information to
-@@ -346,7 +346,7 @@ void WebNNContextProviderImpl::UpdateWebNNServiceIntrospection() {
+@@ -328,7 +328,7 @@ void WebNNContextProviderImpl::UpdateWebNNServiceIntrospection() {
    service_introspection_client_->OnUpdateExistingContextDetails(
        std::move(contexts_details));
  
@@ -3257,16 +2908,16 @@ diff --git a/services/webnn/webnn_context_provider_impl.cc b/services/webnn/webn
    std::optional<scoped_refptr<ort::Environment>> environment =
        ort::Environment::GetInstance();
    // If the list of contexts is empty, then the ORT environment will be
-@@ -495,7 +495,7 @@ void WebNNContextProviderImpl::CreateWebNNContext(
-   const bool should_use_in_process_tflite = ShouldUseInProcessTflite(*options);
- #endif  // BUILDFLAG(WEBNN_USE_TFLITE) || BUILDFLAG(WEBNN_USE_LITERT)
+@@ -466,7 +466,7 @@ void WebNNContextProviderImpl::CreateWebNNContext(
+ 
+   RecordDeviceType(options->device);
  
 -#if BUILDFLAG(IS_WIN)
 +#if BUILDFLAG(IS_WIN) && ((false))
    if (ort::ShouldTryCreateOrtContext()) {
      const base::CommandLine* command_line =
          base::CommandLine::ForCurrentProcess();
-@@ -873,25 +873,6 @@ void WebNNContextProviderImpl::DidEnsureWebNNExecutionProvidersReady(
+@@ -922,25 +922,6 @@ void WebNNContextProviderImpl::DidEnsureWebNNExecutionProvidersReady(
  void WebNNContextProviderImpl::ForceOrtEnvironmentCreationForIntrospection(
      ForceOrtEnvironmentCreationForIntrospectionCallback callback) {
    DCHECK_CALLED_ON_VALID_SEQUENCE(main_sequence_checker_);
@@ -3284,7 +2935,7 @@ diff --git a/services/webnn/webnn_context_provider_impl.cc b/services/webnn/webn
 -        main_thread_task_runner_, std::move(callback),
 -        /*ep_package_info=*/{});
 -  } else {
--    gpu_host_->EnsureWebNNExecutionProvidersReady(base::BindOnce(
+-    webnn_browser_host_->EnsureExecutionProvidersReady(base::BindOnce(
 -        &WebNNContextProviderImpl::
 -            DidEnsureWebNNExecutionProvidersReadyForIntrospection,
 -        AsWeakPtr(), main_thread_task_runner_, std::move(callback)));
@@ -3295,7 +2946,7 @@ diff --git a/services/webnn/webnn_context_provider_impl.cc b/services/webnn/webn
 diff --git a/third_party/blink/renderer/core/html/parser/html_document_parser.cc b/third_party/blink/renderer/core/html/parser/html_document_parser.cc
 --- a/third_party/blink/renderer/core/html/parser/html_document_parser.cc
 +++ b/third_party/blink/renderer/core/html/parser/html_document_parser.cc
-@@ -1808,6 +1808,7 @@ ALWAYS_INLINE bool HTMLDocumentParser::ShouldCheckTimeBudget(
+@@ -1853,6 +1853,7 @@ bool HTMLDocumentParser::ShouldPumpTokenizerNowForFinishAppend() const {
  }
  
  bool HTMLDocumentParser::ShouldSkipPreloadScan() {
@@ -3306,7 +2957,7 @@ diff --git a/third_party/blink/renderer/core/html/parser/html_document_parser.cc
 diff --git a/third_party/blink/renderer/core/speculation_rules/document_speculation_rules.cc b/third_party/blink/renderer/core/speculation_rules/document_speculation_rules.cc
 --- a/third_party/blink/renderer/core/speculation_rules/document_speculation_rules.cc
 +++ b/third_party/blink/renderer/core/speculation_rules/document_speculation_rules.cc
-@@ -857,6 +857,7 @@ void DocumentSpeculationRules::UpdateSpeculationCandidates() {
+@@ -843,6 +843,7 @@ void DocumentSpeculationRules::UpdateSpeculationCandidates() {
      return;
    }
  
@@ -3317,7 +2968,7 @@ diff --git a/third_party/blink/renderer/core/speculation_rules/document_speculat
 diff --git a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/third_party/blink/renderer/platform/runtime_enabled_features.json5
 --- a/third_party/blink/renderer/platform/runtime_enabled_features.json5
 +++ b/third_party/blink/renderer/platform/runtime_enabled_features.json5
-@@ -4818,7 +4818,7 @@
+@@ -5262,7 +5262,7 @@
        //
        // It also has some feature params defined throughout the codebase.
        name: "Prerender2",

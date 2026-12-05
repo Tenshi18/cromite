@@ -34,7 +34,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 diff --git a/third_party/blink/renderer/core/dom/element.cc b/third_party/blink/renderer/core/dom/element.cc
 --- a/third_party/blink/renderer/core/dom/element.cc
 +++ b/third_party/blink/renderer/core/dom/element.cc
-@@ -333,6 +333,15 @@ namespace blink {
+@@ -338,6 +338,15 @@ namespace blink {
  
  namespace {
  
@@ -50,7 +50,7 @@ diff --git a/third_party/blink/renderer/core/dom/element.cc b/third_party/blink/
  class DisplayLockStyleScope {
    STACK_ALLOCATED();
  
-@@ -3368,6 +3377,7 @@ DOMRectList* Element::getClientRects() {
+@@ -3479,6 +3488,7 @@ DOMRectList* Element::getClientRects() {
    for (auto& rect : rects) {
      GetDocument().AdjustRectForScrollAndAbsoluteZoom(rect,
                                                       *element_layout_object);
@@ -58,7 +58,7 @@ diff --git a/third_party/blink/renderer/core/dom/element.cc b/third_party/blink/
    }
    return MakeGarbageCollected<DOMRectList>(rects);
  }
-@@ -3465,7 +3475,11 @@ DOMRect* Element::GetBoundingClientRectForBinding() {
+@@ -3576,7 +3586,11 @@ DOMRect* Element::GetBoundingClientRectForBinding() {
    // TODO(crbug.com/1499981): This should be removed once synchronized scrolling
    // impact is understood.
    SyncScrollAttemptHeuristic::DidAccessScrollOffset();
@@ -74,7 +74,7 @@ diff --git a/third_party/blink/renderer/core/dom/element.cc b/third_party/blink/
 diff --git a/third_party/blink/renderer/core/dom/range.cc b/third_party/blink/renderer/core/dom/range.cc
 --- a/third_party/blink/renderer/core/dom/range.cc
 +++ b/third_party/blink/renderer/core/dom/range.cc
-@@ -73,6 +73,19 @@
+@@ -76,6 +76,19 @@
  
  namespace blink {
  
@@ -94,7 +94,7 @@ diff --git a/third_party/blink/renderer/core/dom/range.cc b/third_party/blink/re
  class RangeUpdateScope {
    STACK_ALLOCATED();
  
-@@ -1689,14 +1702,26 @@ DOMRectList* Range::getClientRects() const {
+@@ -1668,14 +1681,26 @@ DOMRectList* Range::getClientRects() const {
    Vector<gfx::QuadF> quads;
    GetBorderAndTextQuads(quads);
  
@@ -126,7 +126,7 @@ diff --git a/third_party/blink/renderer/core/dom/range.cc b/third_party/blink/re
 diff --git a/third_party/blink/renderer/core/execution_context/execution_context.cc b/third_party/blink/renderer/core/execution_context/execution_context.cc
 --- a/third_party/blink/renderer/core/execution_context/execution_context.cc
 +++ b/third_party/blink/renderer/core/execution_context/execution_context.cc
-@@ -83,7 +83,8 @@ namespace {
+@@ -84,7 +84,8 @@ namespace {
  double GetNoiseFactorForSite(const SecurityOrigin* security_origin,
                               uint64_t axis) {
    if (!RuntimeEnabledFeatures::FingerprintingCanvasMeasureTextNoiseEnabled() &&
@@ -139,7 +139,7 @@ diff --git a/third_party/blink/renderer/core/execution_context/execution_context
 diff --git a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/third_party/blink/renderer/platform/runtime_enabled_features.json5
 --- a/third_party/blink/renderer/platform/runtime_enabled_features.json5
 +++ b/third_party/blink/renderer/platform/runtime_enabled_features.json5
-@@ -4386,6 +4386,12 @@
+@@ -4760,6 +4760,12 @@
      {
        name: "FingerprintingCanvasImageDataNoise",
      },
