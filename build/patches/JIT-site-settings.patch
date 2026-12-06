@@ -13,6 +13,7 @@ note: needs SitePerProcess and StrictOriginIsolation flags enabled
 License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
 Require: Content-settings-infrastructure.patch
 ---
+ .../browser_ui/site_settings/android/BUILD.gn |   5 +
  .../permission_javascript_jit.png             | Bin 0 -> 433 bytes
  .../permission_javascript_jit.png             | Bin 0 -> 377 bytes
  .../permission_javascript_jit.png             | Bin 0 -> 518 bytes
@@ -27,7 +28,7 @@ Require: Content-settings-infrastructure.patch
  content/browser/site_info.cc                  |   7 ++
  content/browser/url_info.cc                   |   6 ++
  content/browser/url_info.h                    |   3 +
- 14 files changed, 153 insertions(+), 2 deletions(-)
+ 15 files changed, 158 insertions(+), 2 deletions(-)
  create mode 100644 components/browser_ui/site_settings/android/java/res/drawable-hdpi/permission_javascript_jit.png
  create mode 100644 components/browser_ui/site_settings/android/java/res/drawable-mdpi/permission_javascript_jit.png
  create mode 100644 components/browser_ui/site_settings/android/java/res/drawable-xhdpi/permission_javascript_jit.png
@@ -37,6 +38,41 @@ Require: Content-settings-infrastructure.patch
  create mode 100644 components/browser_ui/strings/bromite_content_settings/javascript_jit.grdp
  create mode 100644 components/content_settings/core/browser/bromite_content_settings/javascript_jit.inc
 
+diff --git a/components/browser_ui/site_settings/android/BUILD.gn b/components/browser_ui/site_settings/android/BUILD.gn
+--- a/components/browser_ui/site_settings/android/BUILD.gn
++++ b/components/browser_ui/site_settings/android/BUILD.gn
+@@ -235,26 +235,31 @@ robolectric_library("junit") {
+ android_resources("java_resources") {
+   sources = [
+     "java/res/drawable-hdpi/permission_images.png",
++    "java/res/drawable-hdpi/permission_javascript_jit.png",
+     "java/res/drawable-hdpi/permission_popups.png",
+     "java/res/drawable-hdpi/settings_autoplay.png",
+     "java/res/drawable-hdpi/settings_sensors.png",
+     "java/res/drawable-hdpi/web_asset.png",
+     "java/res/drawable-mdpi/permission_images.png",
++    "java/res/drawable-mdpi/permission_javascript_jit.png",
+     "java/res/drawable-mdpi/permission_popups.png",
+     "java/res/drawable-mdpi/settings_autoplay.png",
+     "java/res/drawable-mdpi/settings_sensors.png",
+     "java/res/drawable-mdpi/web_asset.png",
+     "java/res/drawable-xhdpi/permission_images.png",
++    "java/res/drawable-xhdpi/permission_javascript_jit.png",
+     "java/res/drawable-xhdpi/permission_popups.png",
+     "java/res/drawable-xhdpi/settings_autoplay.png",
+     "java/res/drawable-xhdpi/settings_sensors.png",
+     "java/res/drawable-xhdpi/web_asset.png",
+     "java/res/drawable-xxhdpi/permission_images.png",
++    "java/res/drawable-xxhdpi/permission_javascript_jit.png",
+     "java/res/drawable-xxhdpi/permission_popups.png",
+     "java/res/drawable-xxhdpi/settings_autoplay.png",
+     "java/res/drawable-xxhdpi/settings_sensors.png",
+     "java/res/drawable-xxhdpi/web_asset.png",
+     "java/res/drawable-xxxhdpi/permission_images.png",
++    "java/res/drawable-xxxhdpi/permission_javascript_jit.png",
+     "java/res/drawable-xxxhdpi/permission_popups.png",
+     "java/res/drawable-xxxhdpi/settings_autoplay.png",
+     "java/res/drawable-xxxhdpi/settings_sensors.png",
 diff --git a/components/browser_ui/site_settings/android/java/res/drawable-hdpi/permission_javascript_jit.png b/components/browser_ui/site_settings/android/java/res/drawable-hdpi/permission_javascript_jit.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..88f0ec11d6b186923ace473eb426f80341adc5f1
