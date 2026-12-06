@@ -99,7 +99,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  ...hrome_browser_main_extra_parts_profiles.cc |  2 +-
  .../profiles/off_the_record_profile_impl.cc   |  4 +-
  chrome/browser/profiles/profile_destroyer.cc  |  2 +-
- chrome/browser/resources/BUILD.gn             |  2 +-
+ chrome/browser/resources/BUILD.gn             |  7 +-
  .../browser/resources/contextual_tasks/app.ts |  8 +-
  chrome/browser/resources/discards/BUILD.gn    |  2 +-
  .../resources/extensions/detail_view.css      |  6 ++
@@ -254,6 +254,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  ui/resources/ui_resources.grd                 |  4 +-
  ui/webui/resources/BUILD.gn                   |  7 +-
  .../cr_components/app_management/BUILD.gn     |  2 +-
+ .../cr_components/cr_lottie/BUILD.gn          |  2 +-
  .../cr_components/cr_shortcut_input/BUILD.gn  |  2 +-
  .../customize_color_scheme_mode/BUILD.gn      |  2 +-
  .../cr_components/help_bubble/BUILD.gn        |  4 +-
@@ -270,7 +271,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  ui/webui/resources/css/BUILD.gn               |  2 +-
  ui/webui/resources/js/BUILD.gn                |  2 +-
  ui/webui/webui_features.gni                   |  2 +-
- 258 files changed, 744 insertions(+), 394 deletions(-)
+ 259 files changed, 749 insertions(+), 396 deletions(-)
  create mode 100644 chrome/browser/ui/android/strings/cromite_android_chrome_strings_grd/Enable-extensions-Android.grdp
  create mode 100644 chrome/browser/ui/android/strings/cromite_android_chrome_strings_grd/Extensions-Android.grdp
  create mode 100644 cromite_flags/chrome/browser/about_flags_cc/Extensions-Android.inc
@@ -2115,7 +2116,7 @@ diff --git a/chrome/browser/profiles/profile_destroyer.cc b/chrome/browser/profi
 diff --git a/chrome/browser/resources/BUILD.gn b/chrome/browser/resources/BUILD.gn
 --- a/chrome/browser/resources/BUILD.gn
 +++ b/chrome/browser/resources/BUILD.gn
-@@ -148,7 +148,7 @@ group("resources") {
+@@ -148,14 +148,17 @@ group("resources") {
      ]
    }
  
@@ -2124,6 +2125,17 @@ diff --git a/chrome/browser/resources/BUILD.gn b/chrome/browser/resources/BUILD.
      public_deps += [
        "discards:resources",
        "management:resources",
+-      "//chrome/browser/ttc/resources",
+     ]
+   }
+ 
++  if (is_win || is_mac || is_linux || is_chromeos || is_desktop_android) {
++    public_deps += [ "//chrome/browser/ttc/resources" ]
++  }
++
+   if (is_win || is_mac || is_linux || is_chromeos) {
+     public_deps += [ "skills:resources" ]
+   }
 diff --git a/chrome/browser/resources/contextual_tasks/app.ts b/chrome/browser/resources/contextual_tasks/app.ts
 --- a/chrome/browser/resources/contextual_tasks/app.ts
 +++ b/chrome/browser/resources/contextual_tasks/app.ts
@@ -4786,6 +4798,18 @@ diff --git a/ui/webui/resources/cr_components/app_management/BUILD.gn b/ui/webui
  
  mojom("mojo_bindings") {
    sources = [ "app_management.mojom" ]
+diff --git a/ui/webui/resources/cr_components/cr_lottie/BUILD.gn b/ui/webui/resources/cr_components/cr_lottie/BUILD.gn
+--- a/ui/webui/resources/cr_components/cr_lottie/BUILD.gn
++++ b/ui/webui/resources/cr_components/cr_lottie/BUILD.gn
+@@ -5,7 +5,7 @@
+ import("//ui/webui/resources/tools/build_webui.gni")
+ import("//ui/webui/webui_features.gni")
+ 
+-assert((!is_android && !is_ios) || is_desktop_android)
++assert((!is_android && !is_ios) || is_desktop_android_cromite)
+ 
+ build_webui("build") {
+   grd_prefix = "cr_components_cr_lottie"
 diff --git a/ui/webui/resources/cr_components/cr_shortcut_input/BUILD.gn b/ui/webui/resources/cr_components/cr_shortcut_input/BUILD.gn
 --- a/ui/webui/resources/cr_components/cr_shortcut_input/BUILD.gn
 +++ b/ui/webui/resources/cr_components/cr_shortcut_input/BUILD.gn
