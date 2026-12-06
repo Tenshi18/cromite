@@ -33,7 +33,7 @@ License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
  .../browser/PlayServicesVersionInfo.java      |  12 +-
  .../ChromeBackgroundTaskFactory.java          |   3 -
  chrome/android/javatests/BUILD.gn             |   7 -
- chrome/android/junit/BUILD.gn                 |   6 -
+ chrome/android/junit/BUILD.gn                 |   7 -
  chrome/browser/language/android/BUILD.gn      |   3 -
  .../language/AppLanguagePromoDialog.java      |  31 -
  .../language/settings/LanguageSettings.java   |   6 -
@@ -57,6 +57,7 @@ License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
  components/externalauth/android/BUILD.gn      |   3 -
  .../externalauth/ExternalAuthUtils.java       |  34 +-
  .../UserRecoverableErrorHandler.java          |   8 -
+ components/fcm/android/BUILD.gn               |   6 -
  .../gcm_driver/GoogleCloudMessagingV2.java    |   2 +
  components/gcm_driver/gcm_client_impl.cc      |   4 +
  .../gcm_driver/instance_id/android/BUILD.gn   |   3 -
@@ -107,7 +108,7 @@ License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
  .../gms/ChromiumPlayServicesAvailability.java |  17 +-
  third_party/androidx/customizations.gni       |  14 +-
  third_party/cardboard/BUILD.gn                |   4 -
- 83 files changed, 136 insertions(+), 2672 deletions(-)
+ 84 files changed, 136 insertions(+), 2679 deletions(-)
  create mode 100644 components/webauthn/android/java/src/org/chromium/components/webauthn/ConditionalUiState.java
 
 diff --git a/android_webview/expectations/system_webview_bundle.AndroidManifest.expected b/android_webview/expectations/system_webview_bundle.AndroidManifest.expected
@@ -390,6 +391,14 @@ diff --git a/chrome/android/junit/BUILD.gn b/chrome/android/junit/BUILD.gn
        "//base:base_java",
        "//base:base_java_test_support",
        "//base:base_java_test_support_uncommon",
+@@ -1104,7 +1098,6 @@ if (is_android) {
+ 
+     deps = [
+       ":chrome_junit_tests_helper",
+-      "$google_play_services_package:google_play_services_tasks_java",
+       "//third_party/android_deps:chromium_play_services_availability_java",
+       "//third_party/android_deps:playcore_app_update_java",
+     ]
 diff --git a/chrome/browser/language/android/BUILD.gn b/chrome/browser/language/android/BUILD.gn
 --- a/chrome/browser/language/android/BUILD.gn
 +++ b/chrome/browser/language/android/BUILD.gn
@@ -1330,6 +1339,29 @@ diff --git a/components/externalauth/android/java/src/org/chromium/components/ex
              }
              // This can happen if |errorCode| is ConnectionResult.SERVICE_INVALID.
              if (!dialog.isShowing()) {
+diff --git a/components/fcm/android/BUILD.gn b/components/fcm/android/BUILD.gn
+--- a/components/fcm/android/BUILD.gn
++++ b/components/fcm/android/BUILD.gn
+@@ -11,9 +11,6 @@ generate_jni("jni_headers") {
+ 
+ android_library("fcm_java") {
+   deps = [
+-    "$google_play_services_package:google_firebase_firebase_common_java",
+-    "$google_play_services_package:google_firebase_firebase_installations_java",
+-    "$google_play_services_package:google_play_services_tasks_java",
+     "//base:base_java",
+     "//build/android:build_java",
+     "//third_party/androidx:androidx_annotation_annotation_java",
+@@ -34,9 +31,6 @@ robolectric_library("components_fcm_junit_tests") {
+   ]
+   deps = [
+     ":fcm_java",
+-    "$google_play_services_package:google_firebase_firebase_common_java",
+-    "$google_play_services_package:google_firebase_firebase_installations_java",
+-    "$google_play_services_package:google_play_services_tasks_java",
+     "//base:base_java",
+     "//base:base_junit_test_support",
+     "//third_party/jni_zero:jni_zero_java",
 diff --git a/components/gcm_driver/android/java/src/org/chromium/components/gcm_driver/GoogleCloudMessagingV2.java b/components/gcm_driver/android/java/src/org/chromium/components/gcm_driver/GoogleCloudMessagingV2.java
 --- a/components/gcm_driver/android/java/src/org/chromium/components/gcm_driver/GoogleCloudMessagingV2.java
 +++ b/components/gcm_driver/android/java/src/org/chromium/components/gcm_driver/GoogleCloudMessagingV2.java

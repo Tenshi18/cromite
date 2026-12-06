@@ -9,7 +9,7 @@ License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
 ---
  .../chrome/browser/WebSearchDelegate.java     |   2 -
  .../AutofillPaymentMethodsFragment.java       |   2 +-
- chrome/browser/BUILD.gn                       |   4 -
+ chrome/browser/BUILD.gn                       |   6 +-
  .../android/metrics/uma_session_stats.cc      |  11 -
  chrome/browser/browser_process_impl.cc        |   1 -
  chrome/browser/chrome_browser_main.cc         |  10 -
@@ -57,7 +57,7 @@ License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
  .../google_accounts_private_api_util.cc       |   3 +
  .../url_loader_throttle_provider_impl.cc      |  11 -
  chrome/test/BUILD.gn                          |   1 -
- components/domain_reliability/BUILD.gn        |   5 +-
+ components/domain_reliability/BUILD.gn        |   6 +-
  .../domain_reliability/bake_in_configs.py     |   4 +-
  .../domain_reliability/context_manager.cc     |  22 +-
  .../domain_reliability/google_configs.cc      |  73 +---
@@ -79,7 +79,7 @@ License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
  ...gled-chromium-no-special-hosts-domains.inc |   1 +
  net/base/url_util.cc                          |  25 +-
  services/network/network_context.cc           |   2 +-
- 72 files changed, 73 insertions(+), 888 deletions(-)
+ 72 files changed, 74 insertions(+), 890 deletions(-)
  create mode 100644 cromite_flags/content/public/common/content_features_cc/ungoogled-chromium-no-special-hosts-domains.inc
 
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/WebSearchDelegate.java b/chrome/android/java/src/org/chromium/chrome/browser/WebSearchDelegate.java
@@ -141,6 +141,15 @@ diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
      "//chrome/browser/file_system_access",
      "//chrome/browser/file_system_access:impl",
      "//chrome/browser/first_run",
+@@ -2389,7 +2385,7 @@ source_set("browser") {
+     "//chrome/browser/glic/browser_ui/activity_list_bubble:controller_impl",
+     "//chrome/browser/glic/suggestions",
+     "//chrome/browser/glic/suggestions:impl",
+-    "//chrome/browser/google",
++    #"//chrome/browser/google",
+     "//chrome/browser/headless",
+     "//chrome/browser/heavy_ad_intervention",
+     "//chrome/browser/hid",
 diff --git a/chrome/browser/android/metrics/uma_session_stats.cc b/chrome/browser/android/metrics/uma_session_stats.cc
 --- a/chrome/browser/android/metrics/uma_session_stats.cc
 +++ b/chrome/browser/android/metrics/uma_session_stats.cc
@@ -1162,6 +1171,14 @@ diff --git a/components/domain_reliability/BUILD.gn b/components/domain_reliabil
      ":prefs",
      "//base",
      "//net",
+@@ -99,7 +96,6 @@ source_set("unit_tests") {
+   ]
+ 
+   deps = [
+-    ":bake_in_configs",
+     ":domain_reliability",
+     "//base",
+     "//base/test:test_support",
 diff --git a/components/domain_reliability/bake_in_configs.py b/components/domain_reliability/bake_in_configs.py
 --- a/components/domain_reliability/bake_in_configs.py
 +++ b/components/domain_reliability/bake_in_configs.py

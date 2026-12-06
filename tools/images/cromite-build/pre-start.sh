@@ -103,8 +103,11 @@ python3 third_party/depot_tools/download_from_google_storage.py	\
 
 echo -e ${RED} -------- download clang prebuilds ${NC}
 cd $WORKSPACE/chromium/src
-python3 tools/clang/scripts/update.py --package=clang --host-os=win --no-clear=true
-python3 tools/clang/scripts/update.py --package=clang --host-os=linux --no-clear=true
+# 158: --no-clear is gone, and chr-source's `update.py --package=objdump` wipes
+# llvm-build (first-class GCS marker). Re-fetch clang for the .gclient target_os
+# (adds the Android and Windows runtime libraries), then objdump again.
+python3 tools/clang/scripts/update.py
+python3 tools/clang/scripts/update.py --package=objdump
 
 echo -e ${RED} -------- bootstrap python3 for gn ${NC}
 cd $WORKSPACE/chromium/src

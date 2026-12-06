@@ -134,7 +134,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  .../toolbar/java/res/layout/toolbar_phone.xml |  6 ++
  .../ExtensionsToolbarCoordinatorImpl.java     |  1 +
  chrome/browser/ui/browser_window/BUILD.gn     |  2 +-
- chrome/browser/ui/customize_chrome/BUILD.gn   |  3 +-
+ chrome/browser/ui/customize_chrome/BUILD.gn   | 10 ++-
  .../browser/ui/omnibox/omnibox_edit_model.cc  |  4 +
  chrome/browser/ui/prefs/BUILD.gn              |  4 +-
  chrome/browser/ui/prefs/prefs_tab_helper.cc   |  8 +-
@@ -162,7 +162,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  chrome/common/webui_url_constants.h           |  2 +-
  .../sandbox_status_extension_android.cc       |  3 +-
  .../sandbox_status_extension_android.h        |  1 +
- chrome/test/BUILD.gn                          |  6 +-
+ chrome/test/BUILD.gn                          |  4 +-
  chrome/test/data/webui/BUILD.gn               |  2 +-
  .../test/data/webui/contextual_tasks/BUILD.gn |  6 +-
  .../webui/cr_components/searchbox/BUILD.gn    |  2 +-
@@ -271,7 +271,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  ui/webui/resources/css/BUILD.gn               |  2 +-
  ui/webui/resources/js/BUILD.gn                |  2 +-
  ui/webui/webui_features.gni                   |  2 +-
- 259 files changed, 749 insertions(+), 396 deletions(-)
+ 259 files changed, 754 insertions(+), 396 deletions(-)
  create mode 100644 chrome/browser/ui/android/strings/cromite_android_chrome_strings_grd/Enable-extensions-Android.grdp
  create mode 100644 chrome/browser/ui/android/strings/cromite_android_chrome_strings_grd/Extensions-Android.grdp
  create mode 100644 cromite_flags/chrome/browser/about_flags_cc/Extensions-Android.inc
@@ -2784,6 +2784,22 @@ diff --git a/chrome/browser/ui/customize_chrome/BUILD.gn b/chrome/browser/ui/cus
  
  source_set("customize_chrome") {
    sources = [
+@@ -34,9 +35,14 @@ source_set("customize_chrome_base") {
+     # Does not actually depend on //ui/views for is_android.
+     "//chrome/app:branded_strings",
+     "//chrome/browser/ui/side_panel:side_panel_views_dependent",
+-    "//chrome/browser/ui/webui/side_panel/customize_chrome:customize_chrome_ui",
+   ]
+ 
++  # Cromite: this file is also loaded with enable_desktop_android_extensions_cromite,
++  # where the customize_chrome WebUI target does not exist.
++  if (enable_webui_ntp) {
++    deps += [ "//chrome/browser/ui/webui/side_panel/customize_chrome:customize_chrome_ui" ]
++  }
++
+   if (is_android) {
+     sources += [
+       "side_panel_controller_android.cc",
 diff --git a/chrome/browser/ui/omnibox/omnibox_edit_model.cc b/chrome/browser/ui/omnibox/omnibox_edit_model.cc
 --- a/chrome/browser/ui/omnibox/omnibox_edit_model.cc
 +++ b/chrome/browser/ui/omnibox/omnibox_edit_model.cc
@@ -3263,15 +3279,6 @@ diff --git a/chrome/test/BUILD.gn b/chrome/test/BUILD.gn
      deps += [ "//chrome/browser/ui/prefs:browser_tests" ]
    }
  
-@@ -1023,7 +1023,7 @@ if (is_android) {
-       ]
-     }
- 
--    if (enable_desktop_android_extensions) {
-+    if (enable_desktop_android_extensions_cromite) {
-       deps += [
-         "//chrome/browser/extensions:browser_tests",
-         "//chrome/browser/extensions/api/messaging:android_browsertests",
 @@ -2317,7 +2317,7 @@ template("performance_test_suite_template_base") {
      }
      args += [ "--chromium-output-directory=@WrappedPath(.)" ]
