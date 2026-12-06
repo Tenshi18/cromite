@@ -162,7 +162,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  chrome/common/webui_url_constants.h           |  2 +-
  .../sandbox_status_extension_android.cc       |  3 +-
  .../sandbox_status_extension_android.h        |  1 +
- chrome/test/BUILD.gn                          |  8 +-
+ chrome/test/BUILD.gn                          |  6 +-
  chrome/test/data/webui/BUILD.gn               |  2 +-
  .../test/data/webui/contextual_tasks/BUILD.gn |  6 +-
  .../webui/cr_components/searchbox/BUILD.gn    |  2 +-
@@ -270,7 +270,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  ui/webui/resources/css/BUILD.gn               |  2 +-
  ui/webui/resources/js/BUILD.gn                |  2 +-
  ui/webui/webui_features.gni                   |  2 +-
- 258 files changed, 745 insertions(+), 395 deletions(-)
+ 258 files changed, 744 insertions(+), 394 deletions(-)
  create mode 100644 chrome/browser/ui/android/strings/cromite_android_chrome_strings_grd/Enable-extensions-Android.grdp
  create mode 100644 chrome/browser/ui/android/strings/cromite_android_chrome_strings_grd/Extensions-Android.grdp
  create mode 100644 cromite_flags/chrome/browser/about_flags_cc/Extensions-Android.inc
@@ -3251,15 +3251,6 @@ diff --git a/chrome/test/BUILD.gn b/chrome/test/BUILD.gn
      deps += [ "//chrome/browser/ui/prefs:browser_tests" ]
    }
  
-@@ -958,7 +958,7 @@ if (is_android) {
- 
-     # TODO(crbug.com/473636857): Include once all Android builds correctly use
-     # BrowserWindowInterface.
--    if (is_desktop_android) {
-+    if (is_desktop_android_cromite) {
-       deps += [
-         "//chrome/browser/ui/android:browser_tests",
-         "//chrome/browser/ui/browser_window:browser_tests",
 @@ -1023,7 +1023,7 @@ if (is_android) {
        ]
      }
