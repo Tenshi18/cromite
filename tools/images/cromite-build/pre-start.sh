@@ -106,7 +106,10 @@ cd $WORKSPACE/chromium/src
 # 158: --no-clear is gone, and chr-source's `update.py --package=objdump` wipes
 # llvm-build (first-class GCS marker). Re-fetch clang for the .gclient target_os
 # (adds the Android and Windows runtime libraries), then objdump again.
+# update.py did not pick up target_os from .gclient here (stamp ended in
+# ",linux"), so fetch the Android compiler-rt runtimes explicitly.
 python3 tools/clang/scripts/update.py
+python3 -c "import sys; sys.path.insert(0, 'tools/clang/scripts'); import update; update.DownloadAndUnpackClangAndroidRuntime(update.LLVM_BUILD_DIR)"
 python3 tools/clang/scripts/update.py --package=objdump
 
 echo -e ${RED} -------- bootstrap python3 for gn ${NC}

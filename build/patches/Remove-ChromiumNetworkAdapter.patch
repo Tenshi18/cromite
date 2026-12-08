@@ -11,9 +11,9 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  .../browser/feedback/ConnectivityChecker.java | 36 +-----------
  .../chrome/browser/omaha/OmahaBase.java       |  3 +-
  .../util/HttpURLConnectionFactoryImpl.java    |  7 +--
- .../firstrun/VariationsSeedFetcher.java       | 30 +---------
+ .../firstrun/VariationsSeedFetcher.java       | 29 +---------
  .../chromium/net/ChromiumNetworkAdapter.java  | 13 -----
- 6 files changed, 4 insertions(+), 142 deletions(-)
+ 6 files changed, 4 insertions(+), 141 deletions(-)
 
 diff --git a/android_webview/tools/system_webview_shell/apk/src/org/chromium/webview_shell/WebViewBrowserFragment.java b/android_webview/tools/system_webview_shell/apk/src/org/chromium/webview_shell/WebViewBrowserFragment.java
 --- a/android_webview/tools/system_webview_shell/apk/src/org/chromium/webview_shell/WebViewBrowserFragment.java
@@ -175,7 +175,7 @@ diff --git a/components/variations/android/java/src/org/chromium/components/vari
      @VisibleForTesting
      protected List<String> getAvailableInstanceManipulations() {
          List<String> compressions = new ArrayList<String>();
-@@ -615,28 +607,8 @@ public class VariationsSeedFetcher {
+@@ -615,28 +607,9 @@ public class VariationsSeedFetcher {
          HttpURLConnection connection = null;
          try {
              long startTimeMillis = SystemClock.elapsedRealtime();
@@ -194,7 +194,7 @@ diff --git a/components/variations/android/java/src/org/chromium/components/vari
 -            }
              List<String> requestedInstanceManipulations = getAvailableInstanceManipulations();
 -            connection.setRequestProperty("A-IM", String.join(",", requestedInstanceManipulations));
--            boolean usePqOnly = currInfo != null && isHybridSeedSignature(currInfo.signature);
+             boolean usePqOnly = currInfo != null && isHybridSeedSignature(currInfo.signature);
 -            connection.setRequestProperty(
 -                    SEED_KEY_IDS_HEADER,
 -                    usePqOnly ? SEED_KEY_IDS_VALUE_WITHOUT_LEGACY : SEED_KEY_IDS_VALUE);

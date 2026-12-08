@@ -10,8 +10,8 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  .../chromium/chrome/browser/gsa/GSAUtils.java | 49 +++----------------
  .../GoogleBottomBarActionsHandler.java        | 11 +----
  .../chrome/browser/pdf/PdfCoordinator.java    |  2 +-
- .../Disable-GSA-by-default.inc                |  1 +
- 7 files changed, 13 insertions(+), 69 deletions(-)
+ .../Disable-GSA-by-default.inc                |  2 +
+ 7 files changed, 14 insertions(+), 69 deletions(-)
  create mode 100644 cromite_flags/chrome/browser/flags/android/chrome_feature_list_cc/Disable-GSA-by-default.inc
 
 diff --git a/base/android/java/src/org/chromium/base/PackageUtils.java b/base/android/java/src/org/chromium/base/PackageUtils.java
@@ -239,6 +239,7 @@ diff --git a/cromite_flags/chrome/browser/flags/android/chrome_feature_list_cc/D
 new file mode 100644
 --- /dev/null
 +++ b/cromite_flags/chrome/browser/flags/android/chrome_feature_list_cc/Disable-GSA-by-default.inc
-@@ -0,0 +1 @@
-+SET_CROMITE_FEATURE_DISABLED(kExperimentsForAgsa);
+@@ -0,0 +1,2 @@
++// 158: kExperimentsForAgsa no longer exists upstream
++// SET_CROMITE_FEATURE_DISABLED(kExperimentsForAgsa);
 --

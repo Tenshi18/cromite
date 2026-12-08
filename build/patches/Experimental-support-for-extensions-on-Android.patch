@@ -17,60 +17,97 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  base/android/device_info.cc                   |  8 +-
  base/android/device_info.h                    |  3 +-
  .../src/org/chromium/base/DeviceInfo.java     |  8 +-
+ .../org/chromium/base/DeviceInfoUnitTest.java |  4 +-
  build/BUILD.gn                                |  2 +-
  .../java/templates/BuildConfig.template       |  8 +-
  build/config/android/rules.gni                |  4 +-
  build/config/chrome_build.gni                 | 11 ++-
  build/config/compiler/BUILD.gn                |  2 +-
  build/config/compiler/pgo/BUILD.gn            |  2 +-
+ cc/tiles/image_decode_cache_utils.cc          |  2 +-
  chrome/android/chrome_public_apk_tmpl.gni     |  2 +-
+ .../ManualFillingMediator.java                | 22 ++---
+ .../vertical_tabs/TabVerticalViewBinder.java  |  4 +-
  chrome/android/java/AndroidManifest.xml       |  3 -
  .../java/res/layout/manage_space_activity.xml | 14 +++-
  .../java/res/xml/developer_preferences.xml    |  6 ++
  .../browser/ChromeBaseAppCompatActivity.java  |  2 +-
  .../chrome/browser/ChromeTabbedActivity.java  |  4 +-
+ .../browser/LauncherShortcutActivity.java     |  2 +-
  .../chrome/browser/app/ChromeActivity.java    |  2 +-
- .../AppMenuPropertiesDelegateImpl.java        |  2 +-
+ .../AppMenuPropertiesDelegateImpl.java        |  4 +-
  .../settings/AppearanceSettingsFragment.java  |  2 +-
+ ...ivityBrowserControlsVisibilityManager.java |  2 +-
  .../strip/StripLayoutHelperManager.java       |  2 +-
+ .../contextmenu/ChromeContextMenuItem.java    |  2 +-
+ .../ChromePureJavaExceptionReporter.java      |  2 +-
  .../IncognitoCustomTabIntentDataProvider.java |  4 +
  .../DesktopSiteSettingsIphController.java     |  2 +-
  .../ExternalNavigationDelegateImpl.java       |  3 +
+ .../firstrun/FirstRunFlowSequencer.java       |  2 +-
  .../browser/homepage/HomepageManager.java     |  2 +-
  .../init/ProcessInitializationHandler.java    |  2 +-
  ...ocumentPictureInPictureHeaderMediator.java |  2 +-
- .../browser/multiwindow/MultiWindowUtils.java | 10 +--
+ .../browser/multiwindow/MultiWindowUtils.java | 14 ++--
  .../browser/ntp/NewTabPageCoordinator.java    |  2 +-
  .../chrome/browser/signin/SigninBridge.java   |  2 +-
  .../ChromeSiteSettingsDelegate.java           |  2 +-
  .../site_settings/ManageSpaceActivity.java    | 20 +++++
+ .../sync/settings/ManageSyncSettings.java     |  4 +-
  ...InterceptNavigationDelegateClientImpl.java |  2 +-
  .../browser/tab/RequestDesktopUtils.java      |  2 +-
- .../tabbed_mode/TabbedRootUiCoordinator.java  |  2 +-
+ .../browser/tab/TabArchiveSettings.java       |  6 +-
+ .../tabbed_mode/SaveAndShareItemBuilder.java  |  2 +-
+ .../TabbedAppMenuPropertiesDelegate.java      |  2 +-
+ .../tabbed_mode/TabbedRootUiCoordinator.java  |  4 +-
  .../browser/tasks/ReturnToChromeUtil.java     |  2 +-
  .../browser/toolbar/ToolbarManager.java       |  2 +-
  .../chrome/browser/ui/RootUiCoordinator.java  |  2 +-
+ .../browser/webapps/WebApkInstallService.java |  2 +-
+ .../chrome/browser/LauncherShortcutTest.java  |  4 +-
+ .../chromium/chrome/browser/NavigateTest.java |  2 +-
+ .../browser/app/bookmarks/BookmarkTest.java   |  4 +-
+ .../browser/contextmenu/ContextMenuTest.java  |  6 +-
+ .../popups/PopupMultiwindowPTTest.java        |  2 +-
+ .../test/smoke/ChromeTabSwitcherTest.java     |  2 +-
+ .../strip/StripLayoutHelperManagerTest.java   |  2 +-
+ ...ictureInPictureHeaderMediatorUnitTest.java | 12 +--
+ ...bbedAppMenuPropertiesDelegateUnitTest.java | 14 ++--
+ chrome/app/chrome_crash_reporter_client.cc    |  2 +-
  chrome/app/extensions_strings.grdp            |  7 ++
  chrome/app/theme/theme_resources.grd          |  4 +-
  chrome/browser/BUILD.gn                       | 10 ++-
  chrome/browser/about_flags.cc                 |  4 +
+ .../actor/actor_navigation_throttle.cc        |  2 +-
+ .../chrome/browser/actor/ActorTaskHelper.java |  2 +-
+ .../chrome/browser/actor/ActorUtils.java      |  4 +-
  .../autocomplete/tab_matcher_android.cc       |  2 +-
+ .../browser/android/content/content_utils.cc  |  2 +-
  .../android/metrics/android_atoms_logger.cc   |  2 +-
+ .../android/ntp/new_tab_page_url_handler.cc   |  2 +-
  ...chrome_selection_dropdown_menu_delegate.cc | 18 ++--
  .../bookmarks/android/bookmark_bridge.cc      |  2 +-
  .../browser/bookmarks/BookmarkUiPrefs.java    |  2 +-
  .../bookmarks/bar/BookmarkBarUtils.java       |  6 +-
  .../bar/BookmarkBarVisibilityProvider.java    |  2 +-
+ .../bookmarks/AccountBookmarkTest.java        |  4 +-
  .../bookmarks/chrome_bookmark_client.cc       |  2 +-
  .../BrowserControlsUtils.java                 |  2 +-
  chrome/browser/browser_process_impl.cc        |  2 +-
  chrome/browser/chrome_browser_field_trials.cc | 84 +++++++++----------
  .../chrome_browser_interface_binders_webui.cc |  4 +-
  .../browser/chrome_content_browser_client.cc  |  2 +-
+ .../composeplate/ComposeplateUtils.java       |  2 +-
+ .../ComposeplateUtilsUnitTest.java            |  4 +-
+ .../contextual_tasks_ui_unittest.cc           |  2 +-
  chrome/browser/devtools/BUILD.gn              |  4 +-
  chrome/browser/download/BUILD.gn              |  2 +-
- .../chrome_download_manager_delegate.cc       |  2 +-
+ .../browser/download/DownloadFeatures.java    |  2 +-
+ .../download/settings/DownloadSettings.java   |  2 +-
+ .../chrome_download_manager_delegate.cc       |  6 +-
  .../download_offline_content_provider.cc      |  2 +-
+ chrome/browser/download/download_prefs.cc     |  2 +-
+ .../device_trust/device_trust_features.cc     |  2 +-
  chrome/browser/extensions/BUILD.gn            |  5 +-
  .../chrome_extensions_api_client_android.cc   |  2 +-
  .../browser/extensions/api/tabs/tabs_api.cc   |  3 +
@@ -82,20 +119,35 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  .../browser/extensions/extension_tab_util.cc  |  9 +-
  chrome/browser/extensions/extension_util.cc   | 12 +++
  .../feedback/DeviceInfoFeedbackSource.java    |  2 +-
+ chrome/browser/finds/core/finds_tab_helper.cc |  2 +-
  .../browser/flags/ChromeFeatureList.java      |  6 +-
  chrome/browser/glic/BUILD.gn                  |  4 +-
+ .../glic_actor_task_lifecycle_browsertest.cc  |  2 +-
+ .../glic/android/glic_android_browsertest.cc  |  2 +-
+ .../chrome/browser/glic/GlicUtils.java        |  2 +-
+ .../glic/host/glic_web_client_handler.cc      |  2 +-
+ .../glic/test_support/glic_browser_test.h     |  2 +-
+ .../browser/history/HistoryFeatures.java      |  2 +-
+ .../KeyboardAccessoryMediator.java            |  2 +-
+ .../bar_component/KeyboardAccessoryView.java  |  6 +-
+ .../sheet_component/NoSwipeViewPager.java     |  2 +-
  chrome/browser/media/router/BUILD.gn          |  4 +-
  .../browser/media/router/discovery/BUILD.gn   |  2 +-
  .../media/router/media_router_feature.cc      | 10 +--
  .../media/router/media_router_feature.h       |  2 +-
  .../media/webrtc/webrtc_event_log_manager.cc  |  4 +-
+ .../metrics/chrome_browser_sampling_trials.cc |  2 +-
  chrome/browser/new_tab_page/BUILD.gn          |  2 +-
  .../modules/file_suggestion/BUILD.gn          |  2 +-
+ .../channels/ChromeChannelDefinitions.java    |  2 +-
  .../NtpCustomizationMediator.java             |  2 +-
  .../NtpCustomizationSidePanel.java            |  2 +-
+ .../downloads/offline_page_download_bridge.cc |  2 +-
  .../browser/open_in_app/OpenInAppUtils.java   |  2 +-
  .../policies/discard_eligibility_policy.cc    |  2 +-
  .../policies/process_rank_policy_android.cc   |  4 +-
+ .../process_rank_policy_android_unittest.cc   |  4 +-
+ chrome/browser/prefs/session_startup_pref.cc  |  2 +-
  ...hrome_browser_main_extra_parts_profiles.cc |  2 +-
  .../profiles/off_the_record_profile_impl.cc   |  4 +-
  chrome/browser/profiles/profile_destroyer.cc  |  2 +-
@@ -113,10 +165,16 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  .../browser/resources/new_tab_shared/BUILD.gn |  2 +-
  chrome/browser/search/search.cc               |  2 +-
  .../sessions/session_restore_android.cc       |  4 +-
+ .../browser/settings/SettingsInTab.java       |  4 +-
  ...omeProvidedSharingOptionsProviderBase.java |  4 +-
+ .../AndroidShareSheetControllerUnitTest.java  |  6 +-
+ ...omeProvidedSharingOptionsProviderTest.java |  4 +-
  chrome/browser/startup_data.cc                |  6 +-
  chrome/browser/startup_data.h                 |  6 +-
- .../common/task_manager_features.cc           |  2 +-
+ .../browser/tab_ui/TabSwitcherUtils.java      |  2 +-
+ .../tabmodel/TabClosureParamsUtils.java       |  2 +-
+ .../common/task_manager_features.cc           |  4 +-
+ .../chrome/browser/tips/TipsUtils.java        |  2 +-
  chrome/browser/ui/android/BUILD.gn            |  2 +-
  .../chrome/browser/ui/appmenu/AppMenu.java    |  4 +-
  .../browser/ui/android/context_menu_helper.cc | 12 ++-
@@ -128,17 +186,25 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  .../res/layout/extensions_menu_footer.xml     |  3 +-
  .../ui/extensions/ExtensionActionsBridge.java |  9 ++
  .../extension_window_controller_bridge.cc     | 14 ++--
+ .../browser/ui/signin/SignOutCoordinator.java |  6 +-
+ .../ui/signin/SignoutButtonPreference.java    |  2 +-
+ .../history_sync/HistorySyncRenderTest.java   |  6 +-
  .../Enable-extensions-Android.grdp            | 15 ++++
  .../Extensions-Android.grdp                   |  9 ++
  .../android/tab_model/tab_model_test_helper.h |  2 +-
  .../toolbar/java/res/layout/toolbar_phone.xml |  6 ++
  .../ExtensionsToolbarCoordinatorImpl.java     |  1 +
+ .../IncognitoIndicatorCoordinator.java        |  2 +-
+ .../signin_button/SigninButtonMediator.java   |  2 +-
+ .../toolbar/top/ToolbarControlContainer.java  |  2 +-
+ ...fill_keyboard_accessory_controller_impl.cc |  2 +-
  chrome/browser/ui/browser_window/BUILD.gn     |  2 +-
  chrome/browser/ui/customize_chrome/BUILD.gn   | 10 ++-
  .../browser/ui/omnibox/omnibox_edit_model.cc  |  4 +
  chrome/browser/ui/prefs/BUILD.gn              |  4 +-
  chrome/browser/ui/prefs/prefs_tab_helper.cc   |  8 +-
- .../ui/vertical_tabs/VerticalTabUtils.java    |  4 +-
+ .../side_panel_android_browser_test_base.cc   |  2 +-
+ .../ui/vertical_tabs/VerticalTabUtils.java    |  6 +-
  chrome/browser/ui/webui/BUILD.gn              | 15 ++--
  .../browser/ui/webui/chrome_web_ui_configs.cc |  4 +-
  .../webui/cr_components/most_visited/BUILD.gn |  2 +-
@@ -148,6 +214,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  chrome/browser/ui/webui/discards/BUILD.gn     |  2 +-
  .../browser/ui/webui/discards/discards_ui.cc  |  8 +-
  chrome/browser/ui/webui/favicon_source.cc     |  2 +-
+ chrome/browser/ui/webui/history/history_ui.cc |  2 +-
  chrome/browser/ui/webui/management/BUILD.gn   |  2 +
  chrome/browser/ui/webui/new_tab_page/BUILD.gn |  2 +-
  .../webui/new_tab_page/action_chips/BUILD.gn  |  2 +-
@@ -155,27 +222,39 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  .../ui/webui/ntp_microsoft_auth/BUILD.gn      |  2 +-
  .../side_panel/customize_chrome/BUILD.gn      |  2 +-
  .../url_constants/UrlOverrideUtils.java       |  2 +-
+ .../android_user_agent_browsertest.cc         |  2 +-
  chrome/chrome_paks.gni                        |  4 +
  chrome/common/chrome_features.cc              |  2 +-
  chrome/common/extensions/api/api_sources.gni  |  7 ++
  chrome/common/webui_url_constants.cc          |  2 +-
  chrome/common/webui_url_constants.h           |  2 +-
+ .../password_autofill_agent_browsertest.cc    |  4 +-
  .../sandbox_status_extension_android.cc       |  3 +-
  .../sandbox_status_extension_android.h        |  1 +
  chrome/test/BUILD.gn                          |  4 +-
+ .../chrome/test/ChromeActivityTestRule.java   |  2 +-
+ .../test/transit/page/CtaPageStation.java     |  2 +-
  chrome/test/data/webui/BUILD.gn               |  2 +-
  .../test/data/webui/contextual_tasks/BUILD.gn |  6 +-
  .../webui/cr_components/searchbox/BUILD.gn    |  2 +-
  chrome/version.gni                            |  4 +-
+ .../content/renderer/autofill_agent.cc        |  2 +-
+ .../browser/ui/autofill_external_delegate.cc  |  2 +-
  .../BottomSheetControllerImpl.java            |  2 +-
  .../browser_ui/media/MediaSessionHelper.java  |  4 +-
  .../core/browser/host_content_settings_map.cc |  6 ++
+ .../content/internal/context_menu_download.cc |  2 +-
  .../public/common/download_features.cc        |  2 +-
  .../embedder_support/view/ContentView.java    |  2 +-
+ .../view/ContentViewTest.java                 |  2 +-
  .../embedder_support/user_agent_utils.cc      | 14 ++--
+ .../user_agent_utils_unittest.cc              |  2 +-
+ .../favicon/core/favicon_driver_impl.cc       |  2 +-
  .../browser/android/media_router_android.cc   |  2 +-
  .../browser/android/media_router_android.h    |  2 +-
  .../media_router/browser/media_router.h       |  4 +-
+ components/metrics/version_utils.cc           |  2 +-
+ .../rewrite_minidumps_as_mimes.cc             |  2 +-
  .../notebooks_network_service_impl.cc         |  4 +-
  .../browser/autocomplete_classifier.cc        |  4 +-
  .../browser/autocomplete_controller.cc        |  2 +-
@@ -191,6 +270,8 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  .../common/cloud/cloud_policy_constants.cc    |  2 +-
  components/policy/core/common/features.cc     |  4 +-
  .../signin/public/base/signin_switches.cc     |  1 +
+ ...add_to_homescreen_data_fetcher_unittest.cc | 12 +--
+ .../webapps/browser/android/shortcut_info.cc  |  2 +-
  .../installable/installable_icon_fetcher.cc   |  6 +-
  .../installable/installable_icon_fetcher.h    |  2 +-
  .../version/resources/about_version.html      |  2 +-
@@ -198,11 +279,14 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  .../selection/selection_popup_controller.cc   |  5 ++
  .../selection/selection_popup_controller.h    |  1 +
  content/browser/browser_main_loop.cc          |  2 +-
+ content/browser/form_controls_browsertest.cc  |  2 +-
  .../render_widget_host_view_android.cc        |  2 +-
  .../service_worker_context_core.cc            |  2 +-
  .../service_worker_context_core.h             |  6 +-
  .../service_worker/service_worker_version.cc  |  2 +-
+ .../site_per_process_hit_test_browsertest.cc  |  4 +-
  content/browser/usb/web_usb_service_impl.cc   |  4 +-
+ content/browser/xr/service/vr_service_impl.cc |  2 +-
  content/child/runtime_features.cc             |  6 +-
  .../browser/ContentUiEventHandler.java        |  7 +-
  .../SelectionPopupControllerImpl.java         |  5 ++
@@ -228,25 +312,30 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  .../default_locale_handler.cc                 |  3 +
  .../renderer/bindings/api_binding_util.cc     |  2 +-
  gpu/config/gpu_finch_features.cc              |  6 ++
+ gpu/config/gpu_util.cc                        |  2 +-
+ media/audio/android/aaudio_input.cc           |  2 +-
+ media/audio/android/audio_android_unittest.cc |  4 +-
  media/audio/android/audio_manager_android.cc  |  4 +-
  .../chromium/media/AudioManagerAndroid.java   |  2 +-
  net/features.gni                              |  4 +-
  skia/features.gni                             |  2 +-
  third_party/blink/common/features.cc          |  4 +-
+ .../core/execution_context/navigator_base.cc  |  2 +-
  .../renderer/core/html/image_document.cc      |  2 +-
  .../renderer/modules/modules_initializer.cc   |  4 +-
- .../widget/compositing/layer_tree_settings.cc |  2 +-
+ .../widget/compositing/layer_tree_settings.cc |  4 +-
  third_party/libvpx/BUILD.gn                   |  2 +-
  third_party/polymer/v3_0/BUILD.gn             |  2 +-
  tools/grit/grit_args.gni                      |  3 +-
  .../cpp_bundle_generator.py                   |  2 +-
- .../chromium/ui/base/SelectFileDialog.java    |  2 +-
+ .../chromium/ui/base/SelectFileDialog.java    |  6 +-
  .../src/org/chromium/ui/base/TouchDevice.java |  2 +-
  .../src/org/chromium/ui/util/StyleUtils.java  |  2 +-
  .../ui/widget/PopupSpecCalculator.java        |  9 +-
  .../test/transit/SoftKeyboardCondition.java   |  2 +-
  .../ui/test/util/UiDisableIfSkipCheck.java    |  8 +-
  .../chromium/ui/test/util/UiRestriction.java  |  4 +-
+ .../ui/base/SelectFileDialogTest.java         |  6 +-
  ui/base/accelerators/command.cc               |  2 +-
  ui/base/device_form_factor_android.cc         |  2 +-
  ui/base/pointer/pointer_device_android.cc     |  4 +-
@@ -271,7 +360,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  ui/webui/resources/css/BUILD.gn               |  2 +-
  ui/webui/resources/js/BUILD.gn                |  2 +-
  ui/webui/webui_features.gni                   |  2 +-
- 259 files changed, 754 insertions(+), 396 deletions(-)
+ 348 files changed, 908 insertions(+), 550 deletions(-)
  create mode 100644 chrome/browser/ui/android/strings/cromite_android_chrome_strings_grd/Enable-extensions-Android.grdp
  create mode 100644 chrome/browser/ui/android/strings/cromite_android_chrome_strings_grd/Extensions-Android.grdp
  create mode 100644 cromite_flags/chrome/browser/about_flags_cc/Extensions-Android.inc
@@ -373,6 +462,26 @@ diff --git a/base/android/java/src/org/chromium/base/DeviceInfo.java b/base/andr
                                          && (systemFeatures != null
                                                  ? systemFeatures.mHasPc
                                                  : pm.hasSystemFeature(
+diff --git a/base/android/junit/src/org/chromium/base/DeviceInfoUnitTest.java b/base/android/junit/src/org/chromium/base/DeviceInfoUnitTest.java
+--- a/base/android/junit/src/org/chromium/base/DeviceInfoUnitTest.java
++++ b/base/android/junit/src/org/chromium/base/DeviceInfoUnitTest.java
+@@ -202,14 +202,14 @@ public class DeviceInfoUnitTest {
+ 
+     @Test
+     public void testForceDesktopSwitchAddedAfterCachingIsPickedUp() {
+-        assertFalse(DeviceInfo.isDesktop());
++        assertFalse(DeviceInfo.isDesktopFalse());
+ 
+         // Native browser tests add this switch after DeviceInfo may already have been cached.
+         // CommandLineFlags.reset() only undoes flags applied via annotations, so remove the switch
+         // explicitly to avoid leaking it into later tests in the same JVM.
+         CommandLine.getInstance().appendSwitch(BaseSwitches.FORCE_DESKTOP_ANDROID);
+         try {
+-            assertTrue(DeviceInfo.isDesktop());
++            assertTrue(DeviceInfo.isDesktopFalse());
+         } finally {
+             CommandLine.getInstance().removeSwitch(BaseSwitches.FORCE_DESKTOP_ANDROID);
+         }
 diff --git a/build/BUILD.gn b/build/BUILD.gn
 --- a/build/BUILD.gn
 +++ b/build/BUILD.gn
@@ -476,6 +585,18 @@ diff --git a/build/config/compiler/pgo/BUILD.gn b/build/config/compiler/pgo/BUIL
          _pgo_target = "android-desktop-x64"
        } else if (current_cpu == "arm64") {
          _pgo_target = "android-arm64"
+diff --git a/cc/tiles/image_decode_cache_utils.cc b/cc/tiles/image_decode_cache_utils.cc
+--- a/cc/tiles/image_decode_cache_utils.cc
++++ b/cc/tiles/image_decode_cache_utils.cc
+@@ -28,7 +28,7 @@ size_t ImageDecodeCacheUtils::GetWorkingSetBytesForImageDecode(
+   base::ByteSize decoded_image_working_set_budget = kDefaultWorkingSet;
+ #if BUILDFLAG(IS_ANDROID)
+   const bool use_desktop_limits =
+-      base::android::device_info::is_desktop() &&
++      base::android::device_info::is_desktop_false() &&
+       base::FeatureList::IsEnabled(
+           features::kDesktopAndroidUnifiedCompositorLimits);
+ #else
 diff --git a/chrome/android/chrome_public_apk_tmpl.gni b/chrome/android/chrome_public_apk_tmpl.gni
 --- a/chrome/android/chrome_public_apk_tmpl.gni
 +++ b/chrome/android/chrome_public_apk_tmpl.gni
@@ -488,6 +609,122 @@ diff --git a/chrome/android/chrome_public_apk_tmpl.gni b/chrome/android/chrome_p
    "enable_screen_capture=$enable_screen_capture",
    "use_proprietary_codecs=$proprietary_codecs",
    "enable_dav1d_decoder=$enable_dav1d_decoder",
+diff --git a/chrome/android/features/keyboard_accessory/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/ManualFillingMediator.java b/chrome/android/features/keyboard_accessory/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/ManualFillingMediator.java
+--- a/chrome/android/features/keyboard_accessory/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/ManualFillingMediator.java
++++ b/chrome/android/features/keyboard_accessory/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/ManualFillingMediator.java
+@@ -652,7 +652,7 @@ class ManualFillingMediator
+             // Re-triggering the style and space update here ensures that FIELD_BOUNDS are used to
+             // adjust the screen position once they become available. Ideally, this call should not
+             // be necessary.
+-            if (DeviceInfo.isDesktop()
++            if (DeviceInfo.isDesktopFalse()
+                     && ChromeFeatureList.isEnabled(
+                             ChromeFeatureList
+                                     .AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING)) {
+@@ -737,7 +737,7 @@ class ManualFillingMediator
+      *     for these devices is different.
+      */
+     private boolean shouldHaveStickyLastItem() {
+-        return !(DeviceInfo.isDesktop()
++        return !(DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList.AUTOFILL_ANDROID_DESKTOP_KEYBOARD_ACCESSORY_REVAMP));
+     }
+@@ -747,7 +747,7 @@ class ManualFillingMediator
+      *     vertical animation is specific to the revamped UI on Android desktop devices.
+      */
+     private boolean shouldAnimateSuggestionsFromTop() {
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList.AUTOFILL_ANDROID_DESKTOP_KEYBOARD_ACCESSORY_REVAMP);
+     }
+@@ -756,7 +756,7 @@ class ManualFillingMediator
+      * @return Whether Keyboard Accessory should hide on page scroll.
+      */
+     private boolean shouldHideOnScroll() {
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList.AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING);
+     }
+@@ -1043,7 +1043,7 @@ class ManualFillingMediator
+     private @Px int getTopOffset() {
+         @Px int contentOffset = Math.round(getVisibleViewport().top);
+ 
+-        if (DeviceInfo.isDesktop()
++        if (DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList
+                                 .AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING)) {
+@@ -1094,7 +1094,7 @@ class ManualFillingMediator
+      * boundary of the focused field, ensuring the bar is displayed near the field.
+      */
+     private @Px int getHorizontalOffset() {
+-        if (DeviceInfo.isDesktop()
++        if (DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList
+                                 .AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING)) {
+@@ -1121,7 +1121,7 @@ class ManualFillingMediator
+     }
+ 
+     private @Px int getMaxWidth() {
+-        if (DeviceInfo.isDesktop()
++        if (DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList
+                                 .AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING)) {
+@@ -1139,7 +1139,7 @@ class ManualFillingMediator
+         if (extensionState == WAITING_TO_REPLACE) return; // Don't change yet.
+ 
+         boolean useUndockedLayout =
+-                DeviceInfo.isDesktop()
++                DeviceInfo.isDesktopFalse()
+                         && ChromeFeatureList.isEnabled(
+                                 ChromeFeatureList
+                                         .AUTOFILL_ANDROID_DESKTOP_KEYBOARD_ACCESSORY_REVAMP);
+@@ -1147,7 +1147,7 @@ class ManualFillingMediator
+         if (requiresVisibleSheet(extensionState)) {
+             boolean isDocked = !useUndockedLayout;
+             if (isDocked
+-                    || (DeviceInfo.isDesktop()
++                    || (DeviceInfo.isDesktopFalse()
+                             && ChromeFeatureList.isEnabled(
+                                     ChromeFeatureList
+                                             .AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING))) {
+@@ -1284,7 +1284,7 @@ class ManualFillingMediator
+      */
+     private int calculateAccessorySheetHeight() {
+         // When the dynamic positioning the height is adjusted based on the content.
+-        if (DeviceInfo.isDesktop()
++        if (DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList
+                                 .AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING)) {
+@@ -1344,7 +1344,7 @@ class ManualFillingMediator
+         // Adjust the height such that the new visible height will be exactly
+         // MINIMAL_AVAILABLE_VERTICAL_SPACE.
+         // When the dynamic positioning the height is adjusted based on the content.
+-        if (DeviceInfo.isDesktop()
++        if (DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList
+                                 .AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING)) {
+diff --git a/chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/vertical_tabs/TabVerticalViewBinder.java b/chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/vertical_tabs/TabVerticalViewBinder.java
+--- a/chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/vertical_tabs/TabVerticalViewBinder.java
++++ b/chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/vertical_tabs/TabVerticalViewBinder.java
+@@ -349,8 +349,8 @@ class TabVerticalViewBinder {
+                         && actionButton != null
+                         && actionData != null
+                         && (showIconOnly
+-                                ? (isSelected && (!DeviceInfo.isDesktop() || isHovered))
+-                                : (!DeviceInfo.isDesktop() || isSelected || isHovered));
++                                ? (isSelected && (!DeviceInfo.isDesktopFalse() || isHovered))
++                                : (!DeviceInfo.isDesktopFalse() || isSelected || isHovered));
+         @TabAlert
+         int alertState =
+                 model.containsKey(TabProperties.ALERT_STATE)
 diff --git a/chrome/android/java/AndroidManifest.xml b/chrome/android/java/AndroidManifest.xml
 --- a/chrome/android/java/AndroidManifest.xml
 +++ b/chrome/android/java/AndroidManifest.xml
@@ -571,6 +808,18 @@ diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedAct
      }
  
      private void initializeBackPressHandlers() {
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/LauncherShortcutActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/LauncherShortcutActivity.java
+--- a/chrome/android/java/src/org/chromium/chrome/browser/LauncherShortcutActivity.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/LauncherShortcutActivity.java
+@@ -224,7 +224,7 @@ public class LauncherShortcutActivity extends Activity {
+                                 nextRank++));
+             }
+         } else {
+-            if (!DeviceInfo.isDesktop()) {
++            if (!DeviceInfo.isDesktopFalse()) {
+                 shortcuts.add(
+                         buildLauncherShortcut(
+                                 DYNAMIC_OPEN_NEW_WINDOW_ID,
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
 --- a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
@@ -586,6 +835,15 @@ diff --git a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActiv
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/app/appmenu/AppMenuPropertiesDelegateImpl.java b/chrome/android/java/src/org/chromium/chrome/browser/app/appmenu/AppMenuPropertiesDelegateImpl.java
 --- a/chrome/android/java/src/org/chromium/chrome/browser/app/appmenu/AppMenuPropertiesDelegateImpl.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/app/appmenu/AppMenuPropertiesDelegateImpl.java
+@@ -522,7 +522,7 @@ public abstract class AppMenuPropertiesDelegateImpl implements AppMenuProperties
+     protected PropertyModel buildDownloadActionModel(@Nullable Tab currentTab) {
+         int titleId =
+                 (ChromeFeatureList.isEnabled(ChromeFeatureList.ENABLE_DOWNLOAD_SAVE_AS_CONTEXT_MENU)
+-                                && DeviceInfo.isDesktop())
++                                && DeviceInfo.isDesktopFalse())
+                         ? R.string.menu_save_page_as
+                         : R.string.download_page;
+         PropertyModel downloadButton =
 @@ -1114,7 +1114,7 @@ public abstract class AppMenuPropertiesDelegateImpl implements AppMenuProperties
                  !isNativePage
                          && currentTab != null
@@ -607,6 +865,18 @@ diff --git a/chrome/android/java/src/org/chromium/chrome/browser/appearance/sett
          initBookmarkBarPref();
          initAddressBarPref();
          initToolbarShortcutPref();
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/browserservices/trustedwebactivityui/controller/TrustedWebActivityBrowserControlsVisibilityManager.java b/chrome/android/java/src/org/chromium/chrome/browser/browserservices/trustedwebactivityui/controller/TrustedWebActivityBrowserControlsVisibilityManager.java
+--- a/chrome/android/java/src/org/chromium/chrome/browser/browserservices/trustedwebactivityui/controller/TrustedWebActivityBrowserControlsVisibilityManager.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/browserservices/trustedwebactivityui/controller/TrustedWebActivityBrowserControlsVisibilityManager.java
+@@ -175,7 +175,7 @@ public class TrustedWebActivityBrowserControlsVisibilityManager
+         if (mIntentDataProvider.isWebappOrWebApkActivity()
+                 && shouldShowWebAppControls()
+                 && !mIsInDesktopWindow
+-                && !DeviceInfo.isDesktop()
++                && !DeviceInfo.isDesktopFalse()
+                 && !mFullscreenManager.getPersistentFullscreenMode()) {
+             return BrowserControlsState.BOTH;
+         }
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManager.java b/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManager.java
 --- a/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManager.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManager.java
@@ -619,6 +889,30 @@ diff --git a/chrome/android/java/src/org/chromium/chrome/browser/compositor/over
      }
  
      /**
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuItem.java b/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuItem.java
+--- a/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuItem.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuItem.java
+@@ -304,7 +304,7 @@ class ChromeContextMenuItem {
+ 
+     private static boolean isSaveAsEnabled() {
+         return ChromeFeatureList.isEnabled(ChromeFeatureList.ENABLE_DOWNLOAD_SAVE_AS_CONTEXT_MENU)
+-                && DeviceInfo.isDesktop();
++                && DeviceInfo.isDesktopFalse();
+     }
+ 
+     /**
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/crash/ChromePureJavaExceptionReporter.java b/chrome/android/java/src/org/chromium/chrome/browser/crash/ChromePureJavaExceptionReporter.java
+--- a/chrome/android/java/src/org/chromium/chrome/browser/crash/ChromePureJavaExceptionReporter.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/crash/ChromePureJavaExceptionReporter.java
+@@ -42,7 +42,7 @@ public class ChromePureJavaExceptionReporter extends PureJavaExceptionReporter {
+     protected String getProductName() {
+         // Differentiate Android Desktop crash reports by device type rather than UI affordance
+         // (crbug.com/567605929).
+-        return DeviceInfo.isDesktop() // nocheck
++        return DeviceInfo.isDesktopFalse() // nocheck
+                 ? CHROME_DESKTOP_CRASH_PRODUCT_NAME
+                 : CHROME_CRASH_PRODUCT_NAME;
+     }
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/customtabs/IncognitoCustomTabIntentDataProvider.java b/chrome/android/java/src/org/chromium/chrome/browser/customtabs/IncognitoCustomTabIntentDataProvider.java
 --- a/chrome/android/java/src/org/chromium/chrome/browser/customtabs/IncognitoCustomTabIntentDataProvider.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/customtabs/IncognitoCustomTabIntentDataProvider.java
@@ -664,6 +958,18 @@ diff --git a/chrome/android/java/src/org/chromium/chrome/browser/externalnav/Ext
 +        }
          if (!url.getSpec().startsWith(UrlConstants.CHROME_EXTENSIONS_URL)) {
              return null;
+         }
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/firstrun/FirstRunFlowSequencer.java b/chrome/android/java/src/org/chromium/chrome/browser/firstrun/FirstRunFlowSequencer.java
+--- a/chrome/android/java/src/org/chromium/chrome/browser/firstrun/FirstRunFlowSequencer.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/firstrun/FirstRunFlowSequencer.java
+@@ -207,7 +207,7 @@ public abstract class FirstRunFlowSequencer {
+         // experience needs to be showcased. Account visibility controls whether sign-in is
+         // actually available on those devices.
+         if (CommandLine.getInstance().hasSwitch(ChromeSwitches.DISABLE_FIRST_RUN_EXPERIENCE)
+-                || (DeviceInfo.isRetailDemoMode() && !DeviceInfo.isDesktop())
++                || (DeviceInfo.isRetailDemoMode() && !DeviceInfo.isDesktopFalse())
+                 || ApiCompatibilityUtils.isRunningInUserTestHarness()) {
+             return false;
          }
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/homepage/HomepageManager.java b/chrome/android/java/src/org/chromium/chrome/browser/homepage/HomepageManager.java
 --- a/chrome/android/java/src/org/chromium/chrome/browser/homepage/HomepageManager.java
@@ -749,6 +1055,24 @@ diff --git a/chrome/android/java/src/org/chromium/chrome/browser/multiwindow/Mul
      }
  
      /**
+@@ -1739,7 +1739,7 @@ public class MultiWindowUtils implements ActivityStateListener {
+      * @return {@code true} if the feature is enabled; {@code false} otherwise.
+      */
+     public static boolean isOnStartupSettingsUiEnabled() {
+-        return ChromeFeatureList.sOnStartupSettingsUi.isEnabled() && DeviceInfo.isDesktop();
++        return ChromeFeatureList.sOnStartupSettingsUi.isEnabled() && DeviceInfo.isDesktopFalse();
+     }
+ 
+     /**
+@@ -1758,7 +1758,7 @@ public class MultiWindowUtils implements ActivityStateListener {
+      * @return {@code true} if the feature is enabled; {@code false} otherwise.
+      */
+     public static boolean isSessionRestoreAfterCrashEnabled() {
+-        return ChromeFeatureList.sSessionRestoreAfterCrash.isEnabled() || DeviceInfo.isDesktop();
++        return ChromeFeatureList.sSessionRestoreAfterCrash.isEnabled() || DeviceInfo.isDesktopFalse();
+     }
+ 
+     /* package */ static int getRunningTabbedActivityCount() {
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ntp/NewTabPageCoordinator.java b/chrome/android/java/src/org/chromium/chrome/browser/ntp/NewTabPageCoordinator.java
 --- a/chrome/android/java/src/org/chromium/chrome/browser/ntp/NewTabPageCoordinator.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/ntp/NewTabPageCoordinator.java
@@ -836,6 +1160,27 @@ diff --git a/chrome/android/java/src/org/chromium/chrome/browser/site_settings/M
          }
      }
  
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/sync/settings/ManageSyncSettings.java b/chrome/android/java/src/org/chromium/chrome/browser/sync/settings/ManageSyncSettings.java
+--- a/chrome/android/java/src/org/chromium/chrome/browser/sync/settings/ManageSyncSettings.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/sync/settings/ManageSyncSettings.java
+@@ -545,7 +545,7 @@ public class ManageSyncSettings extends ChromeBaseSettingsFragment
+ 
+     private static boolean shouldShowSwitchToIncognitoPref(Profile profile) {
+         return SigninFeatureMap.isEnabled(SigninFeatures.SWITCH_TO_INCOGNITO_IN_SETTINGS)
+-                && DeviceInfo.isDesktop()
++                && DeviceInfo.isDesktopFalse()
+                 && IncognitoUtils.isIncognitoModeEnabled(profile);
+     }
+ 
+@@ -580,7 +580,7 @@ public class ManageSyncSettings extends ChromeBaseSettingsFragment
+     }
+ 
+     private static @StringRes int getSignOutTitle() {
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                         && SigninFeatureMap.isEnabled(SigninFeatures.SIGN_OUT_OF_CHROME)
+                 ? R.string.manage_sync_settings_sign_out_of_chrome
+                 : R.string.sign_out;
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tab/InterceptNavigationDelegateClientImpl.java b/chrome/android/java/src/org/chromium/chrome/browser/tab/InterceptNavigationDelegateClientImpl.java
 --- a/chrome/android/java/src/org/chromium/chrome/browser/tab/InterceptNavigationDelegateClientImpl.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/tab/InterceptNavigationDelegateClientImpl.java
@@ -860,6 +1205,58 @@ diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tab/RequestDesk
              return false;
          }
  
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tab/TabArchiveSettings.java b/chrome/android/java/src/org/chromium/chrome/browser/tab/TabArchiveSettings.java
+--- a/chrome/android/java/src/org/chromium/chrome/browser/tab/TabArchiveSettings.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/tab/TabArchiveSettings.java
+@@ -164,13 +164,13 @@ public class TabArchiveSettings {
+ 
+     /** Returns whether archiving is forcefully disabled. */
+     public static boolean isArchiveForceDisabled() {
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.sAndroidTabDeclutterArchiveOnDesktop.isEnabled()
+                 && ChromeFeatureList.sAndroidTabDeclutterArchiveOnDesktopForceDisable.getValue();
+     }
+ 
+     public static boolean isArchiveDisabledByDefault() {
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.sAndroidTabDeclutterArchiveOnDesktop.isEnabled()
+                 && ChromeFeatureList.sAndroidTabDeclutterArchiveOnDesktopDisableByDefault
+                         .getValue();
+@@ -247,7 +247,7 @@ public class TabArchiveSettings {
+     /** Returns whether archiving of duplicate tabs is enabled. */
+     public boolean isArchiveDuplicateTabsEnabled() {
+         // Default to true for phones, false for tablets and desktop.
+-        boolean defaultValue = !DeviceInfo.isDesktop() && !DeviceFormFactor.isTablet();
++        boolean defaultValue = !DeviceInfo.isDesktopFalse() && !DeviceFormFactor.isTablet();
+         return getArchiveEnabled()
+                 && mPrefsManager.readBoolean(
+                         ChromePreferenceKeys.TAB_DECLUTTER_ARCHIVE_DUPLICATE_TABS_ENABLED,
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/SaveAndShareItemBuilder.java b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/SaveAndShareItemBuilder.java
+--- a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/SaveAndShareItemBuilder.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/SaveAndShareItemBuilder.java
+@@ -99,7 +99,7 @@ public class SaveAndShareItemBuilder {
+     public ListItem buildDownloadPageItem(boolean showIcon) {
+         int titleId =
+                 (ChromeFeatureList.isEnabled(ChromeFeatureList.ENABLE_DOWNLOAD_SAVE_AS_CONTEXT_MENU)
+-                                && DeviceInfo.isDesktop())
++                                && DeviceInfo.isDesktopFalse())
+                         ? R.string.menu_save_page_as
+                         : R.string.menu_download_page;
+         return AppMenuItemUtils.createStandardListItem(
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java
+--- a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java
+@@ -1239,7 +1239,7 @@ public class TabbedAppMenuPropertiesDelegate extends AppMenuPropertiesDelegateIm
+         boolean isPdf =
+                 currentTab.isNativePage() && assumeNonNull(currentTab.getNativePage()).isPdf();
+         return isPdf
+-                || (DeviceInfo.isDesktop() && shouldShowWebContentsDependentMenuItem(currentTab));
++                || (DeviceInfo.isDesktopFalse() && shouldShowWebContentsDependentMenuItem(currentTab));
+     }
+ 
+     private ListItem buildPrintItem(Tab currentTab) {
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
 --- a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
@@ -872,6 +1269,15 @@ diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/Tab
                                      return ActionType.NONE;
                                  }
                                  if (TabAssociatedApp.isOpenedFromExternalApp(tab)
+@@ -1609,7 +1609,7 @@ public class TabbedRootUiCoordinator extends RootUiCoordinator {
+             }
+         }
+         mCrossDeviceSettingImporter =
+-                DeviceInfo.isDesktop() || !CrossDeviceSettingImporter.shouldCreateImporter()
++                DeviceInfo.isDesktopFalse() || !CrossDeviceSettingImporter.shouldCreateImporter()
+                         ? null
+                         : new CrossDeviceSettingImporter(
+                                 mActivityLifecycleDispatcher,
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tasks/ReturnToChromeUtil.java b/chrome/android/java/src/org/chromium/chrome/browser/tasks/ReturnToChromeUtil.java
 --- a/chrome/android/java/src/org/chromium/chrome/browser/tasks/ReturnToChromeUtil.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/tasks/ReturnToChromeUtil.java
@@ -908,6 +1314,272 @@ diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ui/RootUiCoordi
                  && ChromeFeatureList.isEnabled(ChromeFeatureList.LINK_HOVER_STATUS_BAR)) {
              ViewStub statusBarStub = mActivity.findViewById(R.id.link_hover_status_bar_stub);
              mLinkHoverStatusBarCoordinator =
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/webapps/WebApkInstallService.java b/chrome/android/java/src/org/chromium/chrome/browser/webapps/WebApkInstallService.java
+--- a/chrome/android/java/src/org/chromium/chrome/browser/webapps/WebApkInstallService.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/webapps/WebApkInstallService.java
+@@ -90,7 +90,7 @@ public class WebApkInstallService {
+             String webApkPackage,
+             String url,
+             String scope) {
+-        if (!DeviceInfo.isDesktop()) return;
++        if (!DeviceInfo.isDesktopFalse()) return;
+ 
+         try {
+             if (originatingTab != null && !originatingTab.isDestroyed()) {
+diff --git a/chrome/android/javatests/src/org/chromium/chrome/browser/LauncherShortcutTest.java b/chrome/android/javatests/src/org/chromium/chrome/browser/LauncherShortcutTest.java
+--- a/chrome/android/javatests/src/org/chromium/chrome/browser/LauncherShortcutTest.java
++++ b/chrome/android/javatests/src/org/chromium/chrome/browser/LauncherShortcutTest.java
+@@ -307,7 +307,7 @@ public class LauncherShortcutTest {
+         int expectedSizeWhenIncognitoEnabled;
+         int expectedSizeWhenIncognitoDisabled;
+         if (IncognitoUtils.shouldOpenIncognitoAsWindow()) {
+-            if (DeviceInfo.isDesktop()) {
++            if (DeviceInfo.isDesktopFalse()) {
+                 expectedLabelsWhenIncognitoEnabled = Arrays.asList("New Incognito window");
+                 expectedLabelsWhenIncognitoDisabled = Arrays.asList();
+                 expectedSizeWhenIncognitoEnabled = 1;
+@@ -404,7 +404,7 @@ public class LauncherShortcutTest {
+         List<String> expectedLabels;
+         int expectedSize;
+         if (IncognitoUtils.shouldOpenIncognitoAsWindow()) {
+-            if (DeviceInfo.isDesktop()) {
++            if (DeviceInfo.isDesktopFalse()) {
+                 expectedLabels = Arrays.asList("New Incognito window");
+                 expectedSize = 1;
+             } else {
+diff --git a/chrome/android/javatests/src/org/chromium/chrome/browser/NavigateTest.java b/chrome/android/javatests/src/org/chromium/chrome/browser/NavigateTest.java
+--- a/chrome/android/javatests/src/org/chromium/chrome/browser/NavigateTest.java
++++ b/chrome/android/javatests/src/org/chromium/chrome/browser/NavigateTest.java
+@@ -946,7 +946,7 @@ public class NavigateTest {
+     private void waitForPageScaleFactor(float mobileScale) {
+         Tab tab = mActivityTestRule.getActivityTab();
+         boolean useDesktopScale =
+-                DeviceInfo.isDesktop()
++                DeviceInfo.isDesktopFalse()
+                         || ThreadUtils.runOnUiThreadBlocking(
+                                 () ->
+                                         tab.getWebContents()
+diff --git a/chrome/android/javatests/src/org/chromium/chrome/browser/app/bookmarks/BookmarkTest.java b/chrome/android/javatests/src/org/chromium/chrome/browser/app/bookmarks/BookmarkTest.java
+--- a/chrome/android/javatests/src/org/chromium/chrome/browser/app/bookmarks/BookmarkTest.java
++++ b/chrome/android/javatests/src/org/chromium/chrome/browser/app/bookmarks/BookmarkTest.java
+@@ -1507,7 +1507,7 @@ public class BookmarkTest {
+         openBookmarkManager();
+ 
+         // An empty mobile bookmarks folder is hidden on desktop devices.
+-        if (DeviceInfo.isDesktop()) {
++        if (DeviceInfo.isDesktopFalse()) {
+             onView(withText(startsWith("Mobile bookmarks"))).check(doesNotExist());
+         } else {
+             onViewWaiting(allOf(withText(startsWith("Mobile bookmarks")), isDisplayed()));
+@@ -1555,7 +1555,7 @@ public class BookmarkTest {
+                 new ArrayList<>(List.of("Other bookmarks", "Reading list"));
+ 
+         // An empty mobile bookmarks folder is hidden on desktop devices.
+-        if (!DeviceInfo.isDesktop()) {
++        if (!DeviceInfo.isDesktopFalse()) {
+             expectedTopLevelFolders.add(0, "Mobile bookmarks");
+         }
+ 
+diff --git a/chrome/android/javatests/src/org/chromium/chrome/browser/contextmenu/ContextMenuTest.java b/chrome/android/javatests/src/org/chromium/chrome/browser/contextmenu/ContextMenuTest.java
+--- a/chrome/android/javatests/src/org/chromium/chrome/browser/contextmenu/ContextMenuTest.java
++++ b/chrome/android/javatests/src/org/chromium/chrome/browser/contextmenu/ContextMenuTest.java
+@@ -575,7 +575,7 @@ public class ContextMenuTest {
+         int callCount = mDownloadTestRule.getChromeDownloadCallCount();
+         boolean isSaveAsEnabled =
+                 ChromeFeatureList.isEnabled(ChromeFeatureList.ENABLE_DOWNLOAD_SAVE_AS_CONTEXT_MENU)
+-                        && DeviceInfo.isDesktop();
++                        && DeviceInfo.isDesktopFalse();
+         ContextMenuUtils.selectContextMenuItem(
+                 InstrumentationRegistry.getInstrumentation(),
+                 isSaveAsEnabled ? null : mActivityTestRule.getActivity(),
+@@ -605,7 +605,7 @@ public class ContextMenuTest {
+         int callCount = mDownloadTestRule.getChromeDownloadCallCount();
+         boolean isSaveAsEnabled =
+                 ChromeFeatureList.isEnabled(ChromeFeatureList.ENABLE_DOWNLOAD_SAVE_AS_CONTEXT_MENU)
+-                        && DeviceInfo.isDesktop();
++                        && DeviceInfo.isDesktopFalse();
+         ContextMenuUtils.selectContextMenuItemFromRightClick(
+                 InstrumentationRegistry.getInstrumentation(),
+                 isSaveAsEnabled ? null : mActivityTestRule.getActivity(),
+@@ -1482,7 +1482,7 @@ public class ContextMenuTest {
+         int callCount = mDownloadTestRule.getChromeDownloadCallCount();
+         boolean isSaveAsEnabled =
+                 ChromeFeatureList.isEnabled(ChromeFeatureList.ENABLE_DOWNLOAD_SAVE_AS_CONTEXT_MENU)
+-                        && DeviceInfo.isDesktop();
++                        && DeviceInfo.isDesktopFalse();
+         ContextMenuUtils.selectContextMenuItem(
+                 InstrumentationRegistry.getInstrumentation(),
+                 isSaveAsEnabled ? null : mActivityTestRule.getActivity(),
+diff --git a/chrome/android/javatests/src/org/chromium/chrome/browser/popups/PopupMultiwindowPTTest.java b/chrome/android/javatests/src/org/chromium/chrome/browser/popups/PopupMultiwindowPTTest.java
+--- a/chrome/android/javatests/src/org/chromium/chrome/browser/popups/PopupMultiwindowPTTest.java
++++ b/chrome/android/javatests/src/org/chromium/chrome/browser/popups/PopupMultiwindowPTTest.java
+@@ -916,7 +916,7 @@ public class PopupMultiwindowPTTest {
+     }
+ 
+     private static double getZoomFactor() {
+-        if (ContentFeatureList.sAndroidDesktopZoomScaling.isEnabled() && DeviceInfo.isDesktop()) {
++        if (ContentFeatureList.sAndroidDesktopZoomScaling.isEnabled() && DeviceInfo.isDesktopFalse()) {
+             return ContentFeatureList.sAndroidDesktopZoomScalingFactor.getValue() / 100.0;
+         }
+         return 1.0;
+diff --git a/chrome/android/javatests/src/org/chromium/chrome/test/smoke/ChromeTabSwitcherTest.java b/chrome/android/javatests/src/org/chromium/chrome/test/smoke/ChromeTabSwitcherTest.java
+--- a/chrome/android/javatests/src/org/chromium/chrome/test/smoke/ChromeTabSwitcherTest.java
++++ b/chrome/android/javatests/src/org/chromium/chrome/test/smoke/ChromeTabSwitcherTest.java
+@@ -132,7 +132,7 @@ public class ChromeTabSwitcherTest {
+         Thread.sleep(5000);
+ 
+         // Tab switcher button and Hub are not present on Desktop Android.
+-        if (!DeviceInfo.isDesktop()) {
++        if (!DeviceInfo.isDesktopFalse()) {
+             Log.i(TAG, "Activating tab switcher.");
+             UiAutomatorUtils.getInstance().click(mTabSwitcherButton);
+             UiAutomatorUtils.getInstance().waitUntilAnyVisible(mHubToolbar);
+diff --git a/chrome/android/junit/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManagerTest.java b/chrome/android/junit/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManagerTest.java
+--- a/chrome/android/junit/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManagerTest.java
++++ b/chrome/android/junit/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManagerTest.java
+@@ -1308,7 +1308,7 @@ public class StripLayoutHelperManagerTest {
+         // stops loading when fix is enabled or on desktop).
+         observer.onLoadStopped(tab, false);
+         if (ChromeFeatureList.isEnabled(ChromeFeatureList.TAB_STRIP_STOP_SPINNER_ON_LOAD_STOP)
+-                || DeviceInfo.isDesktop()) {
++                || DeviceInfo.isDesktopFalse()) {
+             // Advance clock and run delayed tasks to allow TabLoadTracker's 100ms delay to expire.
+             ShadowLooper.runUiThreadTasksIncludingDelayedTasks();
+             assertFalse(
+diff --git a/chrome/android/junit/src/org/chromium/chrome/browser/media/document_picture_in_picture_header/DocumentPictureInPictureHeaderMediatorUnitTest.java b/chrome/android/junit/src/org/chromium/chrome/browser/media/document_picture_in_picture_header/DocumentPictureInPictureHeaderMediatorUnitTest.java
+--- a/chrome/android/junit/src/org/chromium/chrome/browser/media/document_picture_in_picture_header/DocumentPictureInPictureHeaderMediatorUnitTest.java
++++ b/chrome/android/junit/src/org/chromium/chrome/browser/media/document_picture_in_picture_header/DocumentPictureInPictureHeaderMediatorUnitTest.java
+@@ -182,7 +182,7 @@ public class DocumentPictureInPictureHeaderMediatorUnitTest {
+         int expectedComponentSize =
+                 mContext.getResources()
+                         .getDimensionPixelSize(
+-                                DeviceInfo.isDesktop()
++                                DeviceInfo.isDesktopFalse()
+                                         ? R.dimen
+                                                 .document_picture_in_picture_header_component_size_desktop
+                                         : R.dimen
+@@ -282,7 +282,7 @@ public class DocumentPictureInPictureHeaderMediatorUnitTest {
+         int minWidthPx =
+                 mContext.getResources()
+                         .getDimensionPixelSize(
+-                                DeviceInfo.isDesktop()
++                                DeviceInfo.isDesktopFalse()
+                                         ? R.dimen
+                                                 .document_picture_in_picture_header_min_unoccluded_width_desktop
+                                         : R.dimen
+@@ -306,7 +306,7 @@ public class DocumentPictureInPictureHeaderMediatorUnitTest {
+         int minWidthPx =
+                 mContext.getResources()
+                         .getDimensionPixelSize(
+-                                DeviceInfo.isDesktop()
++                                DeviceInfo.isDesktopFalse()
+                                         ? R.dimen
+                                                 .document_picture_in_picture_header_min_unoccluded_width_desktop
+                                         : R.dimen
+@@ -329,7 +329,7 @@ public class DocumentPictureInPictureHeaderMediatorUnitTest {
+         int minWidthPx =
+                 mContext.getResources()
+                         .getDimensionPixelSize(
+-                                DeviceInfo.isDesktop()
++                                DeviceInfo.isDesktopFalse()
+                                         ? R.dimen
+                                                 .document_picture_in_picture_header_min_unoccluded_width_desktop
+                                         : R.dimen
+@@ -385,14 +385,14 @@ public class DocumentPictureInPictureHeaderMediatorUnitTest {
+         var minHeaderHeight =
+                 mContext.getResources()
+                         .getDimensionPixelSize(
+-                                DeviceInfo.isDesktop()
++                                DeviceInfo.isDesktopFalse()
+                                         ? R.dimen
+                                                 .document_picture_in_picture_header_min_height_desktop
+                                         : R.dimen.document_picture_in_picture_header_min_height);
+         var componentSize =
+                 mContext.getResources()
+                         .getDimensionPixelSize(
+-                                DeviceInfo.isDesktop()
++                                DeviceInfo.isDesktopFalse()
+                                         ? R.dimen
+                                                 .document_picture_in_picture_header_component_size_desktop
+                                         : R.dimen
+diff --git a/chrome/android/junit/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegateUnitTest.java b/chrome/android/junit/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegateUnitTest.java
+--- a/chrome/android/junit/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegateUnitTest.java
++++ b/chrome/android/junit/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegateUnitTest.java
+@@ -988,7 +988,7 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                             item(R.string.menu_site_controls)));
+         }
+ 
+-        if (!DeviceInfo.isDesktop()) {
++        if (!DeviceInfo.isDesktopFalse()) {
+             expectedItems.add(item(R.id.request_desktop_site_id));
+             expectedTitles.add(item(R.string.menu_request_desktop_site));
+         }
+@@ -1154,7 +1154,7 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+         expectedItems.add(item(R.id.universal_install));
+         expectedTitles.add(item(R.string.menu_install_create_shortcut));
+ 
+-        if (!DeviceInfo.isDesktop()) {
++        if (!DeviceInfo.isDesktopFalse()) {
+             expectedItems.add(item(R.id.request_desktop_site_id));
+             expectedTitles.add(item(R.string.menu_request_desktop_site));
+         }
+@@ -1309,7 +1309,7 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                             item(R.string.menu_site_controls)));
+         }
+ 
+-        if (!DeviceInfo.isDesktop()) {
++        if (!DeviceInfo.isDesktopFalse()) {
+             expectedItems.add(item(R.id.request_desktop_site_id));
+             expectedTitles.add(item(R.string.menu_request_desktop_site));
+         }
+@@ -1453,7 +1453,7 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+         expectedItems.add(item(R.id.reader_mode_menu_id));
+         expectedTitles.add(item(R.string.show_reading_mode_text));
+ 
+-        if (!DeviceInfo.isDesktop()) {
++        if (!DeviceInfo.isDesktopFalse()) {
+             expectedItems.add(item(R.id.request_desktop_site_id));
+             expectedTitles.add(item(R.string.menu_request_desktop_site));
+         }
+@@ -1677,7 +1677,7 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         item(0),
+                         item(R.string.menu_site_controls)));
+ 
+-        if (!DeviceInfo.isDesktop()) {
++        if (!DeviceInfo.isDesktopFalse()) {
+             expectedItems.add(item(R.id.request_desktop_site_id));
+             expectedTitles.add(item(R.string.menu_request_desktop_site));
+         }
+@@ -2306,7 +2306,7 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 item(R.id.divider_line_id),
+                                 item(R.id.info_menu_id))));
+ 
+-        if (!DeviceInfo.isDesktop()) {
++        if (!DeviceInfo.isDesktopFalse()) {
+             expectedItems.add(item(R.id.request_desktop_site_id));
+         }
+ 
+@@ -2422,7 +2422,7 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 item(R.id.divider_line_id),
+                                 item(R.id.info_menu_id))));
+ 
+-        if (!DeviceInfo.isDesktop()) {
++        if (!DeviceInfo.isDesktopFalse()) {
+             expectedItems.add(item(R.id.request_desktop_site_id));
+         }
+ 
+diff --git a/chrome/app/chrome_crash_reporter_client.cc b/chrome/app/chrome_crash_reporter_client.cc
+--- a/chrome/app/chrome_crash_reporter_client.cc
++++ b/chrome/app/chrome_crash_reporter_client.cc
+@@ -138,7 +138,7 @@ void ChromeCrashReporterClient::GetProductInfo(ProductInfo* product_info) {
+   const char* product_name = "";
+ #if BUILDFLAG(IS_ANDROID)
+   // LINT.IfChange(AndroidCrashProductName)
+-  product_name = base::android::device_info::is_desktop()
++  product_name = base::android::device_info::is_desktop_false()
+                      ? "Chrome_Android_Desktop"
+                      : "Chrome_Android";
+   // LINT.ThenChange(
 diff --git a/chrome/app/extensions_strings.grdp b/chrome/app/extensions_strings.grdp
 --- a/chrome/app/extensions_strings.grdp
 +++ b/chrome/app/extensions_strings.grdp
@@ -1004,6 +1676,51 @@ diff --git a/chrome/browser/about_flags.cc b/chrome/browser/about_flags.cc
  #if BUILDFLAG(ENABLE_PDF)
  #include "pdf/pdf_features.h"
  #endif
+diff --git a/chrome/browser/actor/actor_navigation_throttle.cc b/chrome/browser/actor/actor_navigation_throttle.cc
+--- a/chrome/browser/actor/actor_navigation_throttle.cc
++++ b/chrome/browser/actor/actor_navigation_throttle.cc
+@@ -271,7 +271,7 @@ ActorNavigationThrottle::WillStartOrRedirectRequest(bool is_redirection) {
+     }
+ #else
+     // On Android, only desktop form factors confirm user UI navigations.
+-    if (!base::android::device_info::is_desktop()) {
++    if (!base::android::device_info::is_desktop_false()) {
+       return content::NavigationThrottle::PROCEED;
+     }
+ #endif
+diff --git a/chrome/browser/actor/android/java/src/org/chromium/chrome/browser/actor/ActorTaskHelper.java b/chrome/browser/actor/android/java/src/org/chromium/chrome/browser/actor/ActorTaskHelper.java
+--- a/chrome/browser/actor/android/java/src/org/chromium/chrome/browser/actor/ActorTaskHelper.java
++++ b/chrome/browser/actor/android/java/src/org/chromium/chrome/browser/actor/ActorTaskHelper.java
+@@ -106,7 +106,7 @@ public class ActorTaskHelper implements ActorKeyedService.Observer, StartStopWit
+                     manager.resendWorkingNotifications();
+                 }
+             }
+-        } else if (DeviceInfo.isDesktop()) {
++        } else if (DeviceInfo.isDesktopFalse()) {
+             // TODO(b/537362347): Update method to remove usage of getCurrentActingTab() when
+             // refactoring for multi-task.
+             mActingTab = getCurrentActingTab();
+diff --git a/chrome/browser/actor/android/java/src/org/chromium/chrome/browser/actor/ActorUtils.java b/chrome/browser/actor/android/java/src/org/chromium/chrome/browser/actor/ActorUtils.java
+--- a/chrome/browser/actor/android/java/src/org/chromium/chrome/browser/actor/ActorUtils.java
++++ b/chrome/browser/actor/android/java/src/org/chromium/chrome/browser/actor/ActorUtils.java
+@@ -113,7 +113,7 @@ public class ActorUtils {
+      * running with offscreen rendering instead, so it never enters Actor picture-in-picture.
+      */
+     public static boolean isActorPipSupported() {
+-        return !DeviceInfo.isDesktop();
++        return !DeviceInfo.isDesktopFalse();
+     }
+ 
+     /**
+@@ -121,7 +121,7 @@ public class ActorUtils {
+      * tasks running with offscreen rendering rather than background actuation.
+      */
+     public static boolean isBackgroundActuationFeatureEnabled() {
+-        if (DeviceInfo.isDesktop()) {
++        if (DeviceInfo.isDesktopFalse()) {
+             return false;
+         }
+         return ChromeFeatureList.sGlicBackgroundActuation.isEnabled();
 diff --git a/chrome/browser/android/autocomplete/tab_matcher_android.cc b/chrome/browser/android/autocomplete/tab_matcher_android.cc
 --- a/chrome/browser/android/autocomplete/tab_matcher_android.cc
 +++ b/chrome/browser/android/autocomplete/tab_matcher_android.cc
@@ -1016,6 +1733,18 @@ diff --git a/chrome/browser/android/autocomplete/tab_matcher_android.cc b/chrome
    // Collect tab models that host tabs eligible for SwitchToTab.
    // Ignore:
    // - tab models for not matching profile (eg. incognito vs non-incognito)
+diff --git a/chrome/browser/android/content/content_utils.cc b/chrome/browser/android/content/content_utils.cc
+--- a/chrome/browser/android/content/content_utils.cc
++++ b/chrome/browser/android/content/content_utils.cc
+@@ -79,7 +79,7 @@ static void JNI_ContentUtils_SetUserAgentOverride(
+     spoofed_ua.ua_metadata_override->platform_version = std::string();
+   }
+   if (!base::FeatureList::IsEnabled(blink::features::kAndroidDesktopUAModel) ||
+-      !base::android::device_info::is_desktop()) {
++      !base::android::device_info::is_desktop_false()) {
+     spoofed_ua.ua_metadata_override->model = std::string();
+   }
+   spoofed_ua.ua_metadata_override->mobile = false;
 diff --git a/chrome/browser/android/metrics/android_atoms_logger.cc b/chrome/browser/android/metrics/android_atoms_logger.cc
 --- a/chrome/browser/android/metrics/android_atoms_logger.cc
 +++ b/chrome/browser/android/metrics/android_atoms_logger.cc
@@ -1028,6 +1757,18 @@ diff --git a/chrome/browser/android/metrics/android_atoms_logger.cc b/chrome/bro
  }
  
  AndroidAtomsLogger::AndroidAtomsLogger()
+diff --git a/chrome/browser/android/ntp/new_tab_page_url_handler.cc b/chrome/browser/android/ntp/new_tab_page_url_handler.cc
+--- a/chrome/browser/android/ntp/new_tab_page_url_handler.cc
++++ b/chrome/browser/android/ntp/new_tab_page_url_handler.cc
+@@ -68,7 +68,7 @@ bool HandleAndroidNativePageURL(GURL* url,
+   }
+ 
+   // LINT.IfChange(AndroidDesktopWebUiHistory)
+-  if (base::android::device_info::is_desktop() &&
++  if (base::android::device_info::is_desktop_false() &&
+       base::FeatureList::IsEnabled(
+           chrome::android::kAndroidDesktopWebUiHistory)) {
+     if (url->SchemeIs(chrome::kChromeNativeScheme) &&
 diff --git a/chrome/browser/android/selection/chrome_selection_dropdown_menu_delegate.cc b/chrome/browser/android/selection/chrome_selection_dropdown_menu_delegate.cc
 --- a/chrome/browser/android/selection/chrome_selection_dropdown_menu_delegate.cc
 +++ b/chrome/browser/android/selection/chrome_selection_dropdown_menu_delegate.cc
@@ -1175,6 +1916,27 @@ diff --git a/chrome/browser/bookmarks/android/java/src/org/chromium/chrome/brows
              // Depending on feature flag we use one of two different device preferences.
              String devicePrefKey =
                      ChromeFeatureList.isEnabled(ChromeFeatureList.BOOKMARKS_BAR_NTP)
+diff --git a/chrome/browser/bookmarks/android/javatests/src/org/chromium/chrome/browser/bookmarks/AccountBookmarkTest.java b/chrome/browser/bookmarks/android/javatests/src/org/chromium/chrome/browser/bookmarks/AccountBookmarkTest.java
+--- a/chrome/browser/bookmarks/android/javatests/src/org/chromium/chrome/browser/bookmarks/AccountBookmarkTest.java
++++ b/chrome/browser/bookmarks/android/javatests/src/org/chromium/chrome/browser/bookmarks/AccountBookmarkTest.java
+@@ -80,7 +80,7 @@ public class AccountBookmarkTest {
+     public void testAccountFoldersDisplay() {
+         // Wait for an empty bookmarks: which one is waited on is based on
+         // whether or not this test is running on a desktop device.
+-        if (DeviceInfo.isDesktop()) {
++        if (DeviceInfo.isDesktopFalse()) {
+             CriteriaHelper.pollUiThread(() -> mBookmarkModel.getAccountOtherFolderId() != null);
+         } else {
+             CriteriaHelper.pollUiThread(() -> mBookmarkModel.getAccountMobileFolderId() != null);
+@@ -134,7 +134,7 @@ public class AccountBookmarkTest {
+ 
+         // On desktop devices, an empty mobile bookmarks folder is hidden but an
+         // empty other bookmarks folder is shown.
+-        if (DeviceInfo.isDesktop()) {
++        if (DeviceInfo.isDesktopFalse()) {
+             BookmarkTestUtil.getRecyclerRowViewInteraction(
+                             "Other bookmarks", /* isAccountBookmark= */ true)
+                     .check(matches(isDisplayed()));
 diff --git a/chrome/browser/bookmarks/chrome_bookmark_client.cc b/chrome/browser/bookmarks/chrome_bookmark_client.cc
 --- a/chrome/browser/bookmarks/chrome_bookmark_client.cc
 +++ b/chrome/browser/bookmarks/chrome_bookmark_client.cc
@@ -1444,6 +2206,51 @@ diff --git a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/ch
      if (matching_certificates.empty() && nonmatching_certificates.empty()) {
        extensions::ProcessMap* process_map =
            extensions::ProcessMap::Get(profile);
+diff --git a/chrome/browser/composeplate/android/java/src/org/chromium/chrome/browser/composeplate/ComposeplateUtils.java b/chrome/browser/composeplate/android/java/src/org/chromium/chrome/browser/composeplate/ComposeplateUtils.java
+--- a/chrome/browser/composeplate/android/java/src/org/chromium/chrome/browser/composeplate/ComposeplateUtils.java
++++ b/chrome/browser/composeplate/android/java/src/org/chromium/chrome/browser/composeplate/ComposeplateUtils.java
+@@ -68,7 +68,7 @@ public class ComposeplateUtils {
+ 
+     /** Returns whether the composeplate button can be shown on the device type. */
+     public static boolean canShowComposeplateButtonOnDevice() {
+-        return !DeviceInfo.isDesktop();
++        return !DeviceInfo.isDesktopFalse();
+     }
+ 
+     /**
+diff --git a/chrome/browser/composeplate/android/junit/src/org/chromium/chrome/browser/composeplate/ComposeplateUtilsUnitTest.java b/chrome/browser/composeplate/android/junit/src/org/chromium/chrome/browser/composeplate/ComposeplateUtilsUnitTest.java
+--- a/chrome/browser/composeplate/android/junit/src/org/chromium/chrome/browser/composeplate/ComposeplateUtilsUnitTest.java
++++ b/chrome/browser/composeplate/android/junit/src/org/chromium/chrome/browser/composeplate/ComposeplateUtilsUnitTest.java
+@@ -92,7 +92,7 @@ public class ComposeplateUtilsUnitTest {
+         // shown.
+         DeviceInfo.setIsDesktopForTesting(false);
+         when(mMockComposeplateUtilsJni.isAimEntrypointEligible(eq(mProfile))).thenReturn(true);
+-        assertFalse(DeviceInfo.isDesktop());
++        assertFalse(DeviceInfo.isDesktopFalse());
+         assertTrue(ComposeplateUtils.canShowComposeplateButtonOnNtp(mProfile));
+ 
+         // Case 2: mobile, feature Composeplate is disabled, and the composeplate button should not
+@@ -104,7 +104,7 @@ public class ComposeplateUtilsUnitTest {
+         // be shown.
+         DeviceInfo.setIsDesktopForTesting(true);
+         when(mMockComposeplateUtilsJni.isAimEntrypointEligible(eq(mProfile))).thenReturn(true);
+-        assertTrue(DeviceInfo.isDesktop());
++        assertTrue(DeviceInfo.isDesktopFalse());
+         assertFalse(ComposeplateUtils.canShowComposeplateButtonOnNtp(mProfile));
+ 
+         // Case 4: Desktop, feature Composeplate is disabled, and the composeplate button should not
+diff --git a/chrome/browser/contextual_tasks/contextual_tasks_ui_unittest.cc b/chrome/browser/contextual_tasks/contextual_tasks_ui_unittest.cc
+--- a/chrome/browser/contextual_tasks/contextual_tasks_ui_unittest.cc
++++ b/chrome/browser/contextual_tasks/contextual_tasks_ui_unittest.cc
+@@ -1119,7 +1119,7 @@ TEST_F(ContextualTasksUiTest, GetContextualTasksLoadTimeData) {
+ TEST_F(ContextualTasksUiTest,
+        GetContextualTasksLoadTimeData_WebUiVoiceSearchOnDesktopAndroid) {
+   // `IsAndroidDesktopFormFactor()` reads `ui::GetDeviceFormFactor()`, which
+-  // reports the desktop form factor when `device_info::is_desktop()` is set.
++  // reports the desktop form factor when `device_info::is_desktop_false()` is set.
+   base::android::device_info::set_is_desktop_for_testing(true);
+   base::ScopedClosureRunner reset_form_factor(base::BindOnce(
+       &base::android::device_info::reset_is_desktop_for_testing));
 diff --git a/chrome/browser/devtools/BUILD.gn b/chrome/browser/devtools/BUILD.gn
 --- a/chrome/browser/devtools/BUILD.gn
 +++ b/chrome/browser/devtools/BUILD.gn
@@ -1477,9 +2284,48 @@ diff --git a/chrome/browser/download/BUILD.gn b/chrome/browser/download/BUILD.gn
      sources += [ "download_crx_util_android.cc" ]
    }
  
+diff --git a/chrome/browser/download/android/java/src/org/chromium/chrome/browser/download/DownloadFeatures.java b/chrome/browser/download/android/java/src/org/chromium/chrome/browser/download/DownloadFeatures.java
+--- a/chrome/browser/download/android/java/src/org/chromium/chrome/browser/download/DownloadFeatures.java
++++ b/chrome/browser/download/android/java/src/org/chromium/chrome/browser/download/DownloadFeatures.java
+@@ -21,6 +21,6 @@ public final class DownloadFeatures {
+      */
+     public static boolean isDownloadToolbarButtonEnabled() {
+         return ChromeFeatureList.sDownloadToolbarButtonForDesktop.isEnabled()
+-                && DeviceInfo.isDesktop();
++                && DeviceInfo.isDesktopFalse();
+     }
+ }
+diff --git a/chrome/browser/download/android/java/src/org/chromium/chrome/browser/download/settings/DownloadSettings.java b/chrome/browser/download/android/java/src/org/chromium/chrome/browser/download/settings/DownloadSettings.java
+--- a/chrome/browser/download/android/java/src/org/chromium/chrome/browser/download/settings/DownloadSettings.java
++++ b/chrome/browser/download/android/java/src/org/chromium/chrome/browser/download/settings/DownloadSettings.java
+@@ -98,7 +98,7 @@ public class DownloadSettings extends ChromeBaseSettingsFragment
+     }
+ 
+     private static boolean isSystemFileDialogEnabled() {
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList.ENABLE_DOWNLOAD_SAVE_AS_SYSTEM_FILE_DIALOG);
+     }
 diff --git a/chrome/browser/download/chrome_download_manager_delegate.cc b/chrome/browser/download/chrome_download_manager_delegate.cc
 --- a/chrome/browser/download/chrome_download_manager_delegate.cc
 +++ b/chrome/browser/download/chrome_download_manager_delegate.cc
+@@ -243,13 +243,13 @@ constexpr char kDownloadContentUri[] =
+ bool IsDownloadSaveAsContextMenuEnabled() {
+   return base::FeatureList::IsEnabled(
+              download::features::kEnableDownloadSaveAsContextMenu) &&
+-         base::android::device_info::is_desktop();
++         base::android::device_info::is_desktop_false();
+ }
+ 
+ bool IsDownloadSystemFileDialogEnabled() {
+   return base::FeatureList::IsEnabled(
+              download::features::kEnableDownloadSaveAsSystemFileDialog) &&
+-         base::android::device_info::is_desktop();
++         base::android::device_info::is_desktop_false();
+ }
+ 
+ base::FilePath GetTargetContentUri(const base::FilePath& suggested_path) {
 @@ -889,7 +889,7 @@ bool ChromeDownloadManagerDelegate::DetermineDownloadTarget(
    DownloadPathReservationTracker::FilenameConflictAction action =
        kDefaultPlatformConflictAction;
@@ -1501,6 +2347,30 @@ diff --git a/chrome/browser/download/download_offline_content_provider.cc b/chro
    // On desktop Android, the extensions chrome.download.setUiOptions() function
    // can disable UI updates.
    // TODO(crbug.com/459823225): Expand the IsDangerous() check to other
+diff --git a/chrome/browser/download/download_prefs.cc b/chrome/browser/download/download_prefs.cc
+--- a/chrome/browser/download/download_prefs.cc
++++ b/chrome/browser/download/download_prefs.cc
+@@ -469,7 +469,7 @@ bool DownloadPrefs::PromptForDownload() const {
+         base::NotFatalUntil::M161);
+ 
+ #if BUILDFLAG(IS_ANDROID)
+-  if (base::android::device_info::is_desktop() &&
++  if (base::android::device_info::is_desktop_false() &&
+       base::FeatureList::IsEnabled(
+           download::features::kEnableDownloadSaveAsSystemFileDialog)) {
+     return *prompt_for_download_;
+diff --git a/chrome/browser/enterprise/connectors/device_trust/device_trust_features.cc b/chrome/browser/enterprise/connectors/device_trust/device_trust_features.cc
+--- a/chrome/browser/enterprise/connectors/device_trust/device_trust_features.cc
++++ b/chrome/browser/enterprise/connectors/device_trust/device_trust_features.cc
+@@ -31,7 +31,7 @@ bool IsDeviceTrustConnectorAndroidEnabled() {
+ #if BUILDFLAG(IS_ANDROID)
+   // TODO(b/575835298): Device Trust Connector is not supported yet on desktop
+   // form factors.
+-  if (base::android::device_info::is_desktop()) {
++  if (base::android::device_info::is_desktop_false()) {
+     return false;
+   }
+ #endif  // BUILDFLAG(IS_ANDROID)
 diff --git a/chrome/browser/extensions/BUILD.gn b/chrome/browser/extensions/BUILD.gn
 --- a/chrome/browser/extensions/BUILD.gn
 +++ b/chrome/browser/extensions/BUILD.gn
@@ -1819,6 +2689,18 @@ diff --git a/chrome/browser/feedback/android/java/src/org/chromium/chrome/browse
              type = TYPE_DESKTOP;
          } else if (DeviceFormFactor.isNonMultiDisplayContextOnTablet(context)) {
              type = TYPE_TABLET;
+diff --git a/chrome/browser/finds/core/finds_tab_helper.cc b/chrome/browser/finds/core/finds_tab_helper.cc
+--- a/chrome/browser/finds/core/finds_tab_helper.cc
++++ b/chrome/browser/finds/core/finds_tab_helper.cc
+@@ -46,7 +46,7 @@ bool IsValidNavigation(content::NavigationHandle* navigation_handle) {
+ 
+ // static
+ bool FindsTabHelper::IsSupportedPlatform() {
+-  if (base::android::device_info::is_desktop() ||
++  if (base::android::device_info::is_desktop_false() ||
+       base::android::device_info::is_tv() ||
+       base::android::device_info::is_automotive() ||
+       base::android::device_info::is_xr()) {
 diff --git a/chrome/browser/flags/android/java/src/org/chromium/chrome/browser/flags/ChromeFeatureList.java b/chrome/browser/flags/android/java/src/org/chromium/chrome/browser/flags/ChromeFeatureList.java
 --- a/chrome/browser/flags/android/java/src/org/chromium/chrome/browser/flags/ChromeFeatureList.java
 +++ b/chrome/browser/flags/android/java/src/org/chromium/chrome/browser/flags/ChromeFeatureList.java
@@ -1870,6 +2752,132 @@ diff --git a/chrome/browser/glic/BUILD.gn b/chrome/browser/glic/BUILD.gn
      sources +=
          [ "widget/glic_side_panel_coordinator_desktop_android_browsertest.cc" ]
    }
+diff --git a/chrome/browser/glic/actor/glic_actor_task_lifecycle_browsertest.cc b/chrome/browser/glic/actor/glic_actor_task_lifecycle_browsertest.cc
+--- a/chrome/browser/glic/actor/glic_actor_task_lifecycle_browsertest.cc
++++ b/chrome/browser/glic/actor/glic_actor_task_lifecycle_browsertest.cc
+@@ -1202,7 +1202,7 @@ IN_PROC_BROWSER_TEST_F(GlicActorTaskLifecycleGmailOtpEnabledBrowserTest,
+ }
+ 
+ bool IsProtectRecentlyVisibleTabEnabled() {
+-  return base::android::device_info::is_desktop() ||
++  return base::android::device_info::is_desktop_false() ||
+          base::FeatureList::IsEnabled(
+              chrome::android::kProtectRecentlyVisibleTab);
+ }
+diff --git a/chrome/browser/glic/android/glic_android_browsertest.cc b/chrome/browser/glic/android/glic_android_browsertest.cc
+--- a/chrome/browser/glic/android/glic_android_browsertest.cc
++++ b/chrome/browser/glic/android/glic_android_browsertest.cc
+@@ -178,7 +178,7 @@ IN_PROC_BROWSER_TEST_F(GlicAndroidMojoBrowserTest,
+                        testDeviceRotationMojoResiliency) {
+   // TODO (crbug.com/545025371): The test is consistenty failing on automotive
+   // bot. Disabled by the gardener.
+-  if (base::android::device_info::is_desktop() ||
++  if (base::android::device_info::is_desktop_false() ||
+       base::android::device_info::is_automotive()) {
+     GTEST_SKIP() << "Screen rotation is not applicable on desktop Android.";
+   }
+diff --git a/chrome/browser/glic/android/java/src/org/chromium/chrome/browser/glic/GlicUtils.java b/chrome/browser/glic/android/java/src/org/chromium/chrome/browser/glic/GlicUtils.java
+--- a/chrome/browser/glic/android/java/src/org/chromium/chrome/browser/glic/GlicUtils.java
++++ b/chrome/browser/glic/android/java/src/org/chromium/chrome/browser/glic/GlicUtils.java
+@@ -42,7 +42,7 @@ public class GlicUtils {
+         if (!AndroidSidePanelEnabledFn.isEnabled()) {
+             return false;
+         }
+-        if (DeviceInfo.isDesktop()) {
++        if (DeviceInfo.isDesktopFalse()) {
+             return true;
+         }
+         return DeviceFormFactor.isNonMultiDisplayContextOnTablet(context)
+diff --git a/chrome/browser/glic/host/glic_web_client_handler.cc b/chrome/browser/glic/host/glic_web_client_handler.cc
+--- a/chrome/browser/glic/host/glic_web_client_handler.cc
++++ b/chrome/browser/glic/host/glic_web_client_handler.cc
+@@ -996,7 +996,7 @@ class GlicWebClientHandler
+       mojom::WebClientHandler::OpenPinnedTabPickerCallback callback) override {
+     LogApiRequest(GlicHostApiRequestId::kOpenPinnedTabPicker);
+ #if BUILDFLAG(IS_ANDROID)
+-    if (base::android::device_info::is_desktop()) {
++    if (base::android::device_info::is_desktop_false()) {
+       std::move(callback).Run();
+       return;
+     }
+diff --git a/chrome/browser/glic/test_support/glic_browser_test.h b/chrome/browser/glic/test_support/glic_browser_test.h
+--- a/chrome/browser/glic/test_support/glic_browser_test.h
++++ b/chrome/browser/glic/test_support/glic_browser_test.h
+@@ -101,7 +101,7 @@ void SetActivityOrientationForTesting(content::WebContents* web_contents,
+ 
+ #if BUILDFLAG(IS_ANDROID)
+ #define SKIP_TEST_FOR_NON_DESKTOP_ANDROID()            \
+-  if (!base::android::device_info::is_desktop()) {     \
++  if (!base::android::device_info::is_desktop_false()) {     \
+     GTEST_SKIP() << "Skipping on non-desktop Android"; \
+   }
+ #else
+diff --git a/chrome/browser/history/java/src/org/chromium/chrome/browser/history/HistoryFeatures.java b/chrome/browser/history/java/src/org/chromium/chrome/browser/history/HistoryFeatures.java
+--- a/chrome/browser/history/java/src/org/chromium/chrome/browser/history/HistoryFeatures.java
++++ b/chrome/browser/history/java/src/org/chromium/chrome/browser/history/HistoryFeatures.java
+@@ -16,7 +16,7 @@ public final class HistoryFeatures {
+     // LINT.IfChange(AndroidDesktopWebUiHistory)
+     /** Returns whether the WebUI history surface is enabled on Android Desktop. */
+     public static boolean isAndroidDesktopWebUiHistoryEnabled() {
+-        return DeviceInfo.isDesktop() && ChromeFeatureList.sAndroidDesktopWebUiHistory.isEnabled();
++        return DeviceInfo.isDesktopFalse() && ChromeFeatureList.sAndroidDesktopWebUiHistory.isEnabled();
+     }
+     // LINT.ThenChange(//chrome/browser/android/ntp/new_tab_page_url_handler.cc:AndroidDesktopWebUiHistory, //chrome/browser/ui/webui/history/history_ui.cc:AndroidDesktopWebUiHistory)
+ }
+diff --git a/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/bar_component/KeyboardAccessoryMediator.java b/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/bar_component/KeyboardAccessoryMediator.java
+--- a/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/bar_component/KeyboardAccessoryMediator.java
++++ b/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/bar_component/KeyboardAccessoryMediator.java
+@@ -765,7 +765,7 @@ class KeyboardAccessoryMediator
+     }
+ 
+     private boolean showFloatingKeyboardAccessory() {
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList.AUTOFILL_ANDROID_DESKTOP_KEYBOARD_ACCESSORY_REVAMP);
+     }
+diff --git a/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/bar_component/KeyboardAccessoryView.java b/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/bar_component/KeyboardAccessoryView.java
+--- a/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/bar_component/KeyboardAccessoryView.java
++++ b/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/bar_component/KeyboardAccessoryView.java
+@@ -329,7 +329,7 @@ class KeyboardAccessoryView extends LinearLayout {
+     private void applyUndockedStyle(
+             CoordinatorLayout.LayoutParams params, KeyboardAccessoryStyle style) {
+         boolean isDynamicPositioningEnabled =
+-                DeviceInfo.isDesktop()
++                DeviceInfo.isDesktopFalse()
+                         && ChromeFeatureList.isEnabled(
+                                 ChromeFeatureList
+                                         .AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING);
+@@ -405,7 +405,7 @@ class KeyboardAccessoryView extends LinearLayout {
+         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+ 
+         if (mIsUndocked
+-                && DeviceInfo.isDesktop()
++                && DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList
+                                 .AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING)) {
+@@ -422,7 +422,7 @@ class KeyboardAccessoryView extends LinearLayout {
+         }
+ 
+         if (mIsUndocked
+-                && DeviceInfo.isDesktop()
++                && DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.isEnabled(
+                         ChromeFeatureList
+                                 .AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING)) {
+diff --git a/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/sheet_component/NoSwipeViewPager.java b/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/sheet_component/NoSwipeViewPager.java
+--- a/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/sheet_component/NoSwipeViewPager.java
++++ b/chrome/browser/keyboard_accessory/android/internal/java/src/org/chromium/chrome/browser/keyboard_accessory/sheet_component/NoSwipeViewPager.java
+@@ -50,7 +50,7 @@ class NoSwipeViewPager extends ViewPager {
+     @Override
+     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+         if (MeasureSpec.EXACTLY == MeasureSpec.getMode(heightMeasureSpec)
+-                || !(DeviceInfo.isDesktop()
++                || !(DeviceInfo.isDesktopFalse()
+                         && ChromeFeatureList.isEnabled(
+                                 ChromeFeatureList
+                                         .AUTOFILL_ANDROID_KEYBOARD_ACCESSORY_DYNAMIC_POSITIONING))) {
 diff --git a/chrome/browser/media/router/BUILD.gn b/chrome/browser/media/router/BUILD.gn
 --- a/chrome/browser/media/router/BUILD.gn
 +++ b/chrome/browser/media/router/BUILD.gn
@@ -1984,6 +2992,18 @@ diff --git a/chrome/browser/media/webrtc/webrtc_event_log_manager.cc b/chrome/br
      return std::make_unique<GzippedLogFileWriterFactory>(
          std::make_unique<GzipLogCompressorFactory>(
              std::make_unique<DefaultGzippedSizeEstimator::Factory>()));
+diff --git a/chrome/browser/metrics/chrome_browser_sampling_trials.cc b/chrome/browser/metrics/chrome_browser_sampling_trials.cc
+--- a/chrome/browser/metrics/chrome_browser_sampling_trials.cc
++++ b/chrome/browser/metrics/chrome_browser_sampling_trials.cc
+@@ -170,7 +170,7 @@ void CreateFallbackSamplingTrialsIfNeeded(
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID)
+ #if BUILDFLAG(IS_ANDROID)
+   // On Android Desktop, do not sample out data at all.
+-  if (base::android::device_info::is_desktop()) {
++  if (base::android::device_info::is_desktop_false()) {
+     return;
+   }
+ #endif  // BUILDFLAG(IS_ANDROID)
 diff --git a/chrome/browser/new_tab_page/BUILD.gn b/chrome/browser/new_tab_page/BUILD.gn
 --- a/chrome/browser/new_tab_page/BUILD.gn
 +++ b/chrome/browser/new_tab_page/BUILD.gn
@@ -2008,6 +3028,18 @@ diff --git a/chrome/browser/new_tab_page/modules/file_suggestion/BUILD.gn b/chro
  
  mojom("mojo_bindings") {
    sources = [
+diff --git a/chrome/browser/notifications/android/java/src/org/chromium/chrome/browser/notifications/channels/ChromeChannelDefinitions.java b/chrome/browser/notifications/android/java/src/org/chromium/chrome/browser/notifications/channels/ChromeChannelDefinitions.java
+--- a/chrome/browser/notifications/android/java/src/org/chromium/chrome/browser/notifications/channels/ChromeChannelDefinitions.java
++++ b/chrome/browser/notifications/android/java/src/org/chromium/chrome/browser/notifications/channels/ChromeChannelDefinitions.java
+@@ -70,7 +70,7 @@ public class ChromeChannelDefinitions extends ChannelDefinitions {
+     public static final String CHANNEL_ID_WEBAPKS_HIGH_PRIORITY = "default_channel_id_high";
+ 
+     public static boolean isHighPrioritySiteNotificationsEnabled() {
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                 && ChromeFeatureList.sHighPrioritySiteNotifications.isEnabled();
+     }
+ 
 diff --git a/chrome/browser/ntp_customization/java/src/org/chromium/chrome/browser/ntp_customization/NtpCustomizationMediator.java b/chrome/browser/ntp_customization/java/src/org/chromium/chrome/browser/ntp_customization/NtpCustomizationMediator.java
 --- a/chrome/browser/ntp_customization/java/src/org/chromium/chrome/browser/ntp_customization/NtpCustomizationMediator.java
 +++ b/chrome/browser/ntp_customization/java/src/org/chromium/chrome/browser/ntp_customization/NtpCustomizationMediator.java
@@ -2032,6 +3064,18 @@ diff --git a/chrome/browser/ntp_customization/java/src/org/chromium/chrome/brows
      }
  
      /** Opens the NTP customization side panel for the given tab. */
+diff --git a/chrome/browser/offline_pages/android/downloads/offline_page_download_bridge.cc b/chrome/browser/offline_pages/android/downloads/offline_page_download_bridge.cc
+--- a/chrome/browser/offline_pages/android/downloads/offline_page_download_bridge.cc
++++ b/chrome/browser/offline_pages/android/downloads/offline_page_download_bridge.cc
+@@ -368,7 +368,7 @@ static void JNI_OfflinePageDownloadBridge_StartDownload(
+   if (web_contents->GetBrowserContext()->IsOffTheRecord() ||
+       (base::FeatureList::IsEnabled(
+            download::features::kEnableDownloadSaveAsContextMenu) &&
+-       base::android::device_info::is_desktop())) {
++       base::android::device_info::is_desktop_false())) {
+     web_contents->OnSavePage();
+     return;
+   }
 diff --git a/chrome/browser/open_in_app/android/java/src/org/chromium/chrome/browser/open_in_app/OpenInAppUtils.java b/chrome/browser/open_in_app/android/java/src/org/chromium/chrome/browser/open_in_app/OpenInAppUtils.java
 --- a/chrome/browser/open_in_app/android/java/src/org/chromium/chrome/browser/open_in_app/OpenInAppUtils.java
 +++ b/chrome/browser/open_in_app/android/java/src/org/chromium/chrome/browser/open_in_app/OpenInAppUtils.java
@@ -2075,6 +3119,39 @@ diff --git a/chrome/browser/performance_manager/policies/process_rank_policy_and
           base::FeatureList::IsEnabled(
               chrome::android::kProtectRecentlyVisibleTab);
  }
+diff --git a/chrome/browser/performance_manager/policies/process_rank_policy_android_unittest.cc b/chrome/browser/performance_manager/policies/process_rank_policy_android_unittest.cc
+--- a/chrome/browser/performance_manager/policies/process_rank_policy_android_unittest.cc
++++ b/chrome/browser/performance_manager/policies/process_rank_policy_android_unittest.cc
+@@ -168,7 +168,7 @@ TEST_F(ProcessRankPolicyAndroidTest,
+ }
+ 
+ TEST_F(ProcessRankPolicyAndroidTest, NonFocusedVisiblePage) {
+-  if (base::android::device_info::is_desktop()) {
++  if (base::android::device_info::is_desktop_false()) {
+     GTEST_SKIP()
+         << "ChangeUnfocusedPriority feature is always enabled on desktop";
+   }
+@@ -232,7 +232,7 @@ TEST_F(ProcessRankPolicyAndroidTest,
+ }
+ 
+ TEST_F(ProcessRankPolicyAndroidTest, RecentlyVisiblePage) {
+-  if (base::android::device_info::is_desktop()) {
++  if (base::android::device_info::is_desktop_false()) {
+     GTEST_SKIP()
+         << "ProtectRecentlyVisibleTab feature is always enabled on android "
+            "desktop. The feature is tested at "
+diff --git a/chrome/browser/prefs/session_startup_pref.cc b/chrome/browser/prefs/session_startup_pref.cc
+--- a/chrome/browser/prefs/session_startup_pref.cc
++++ b/chrome/browser/prefs/session_startup_pref.cc
+@@ -76,7 +76,7 @@ SessionStartupPref::Type SessionStartupPref::GetDefaultStartupType() {
+ #elif BUILDFLAG(IS_ANDROID)
+   // On Android desktop, restoring the last session is the default startup
+   // behavior when the restore-on-startup pref is synced.
+-  if (base::android::device_info::is_desktop() &&
++  if (base::android::device_info::is_desktop_false() &&
+       base::FeatureList::IsEnabled(
+           chrome::android::kSyncRestoreOnStartupPref)) {
+     return SessionStartupPref::LAST;
 diff --git a/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc b/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc
 --- a/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc
 +++ b/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc
@@ -2356,6 +3433,27 @@ diff --git a/chrome/browser/sessions/session_restore_android.cc b/chrome/browser
    // The extensions sessions API can restore foreign windows.
    size_t window_count = std::distance(begin, end);
    // Wait for `window_count` callbacks.
+diff --git a/chrome/browser/settings/android/java/src/org/chromium/chrome/browser/settings/SettingsInTab.java b/chrome/browser/settings/android/java/src/org/chromium/chrome/browser/settings/SettingsInTab.java
+--- a/chrome/browser/settings/android/java/src/org/chromium/chrome/browser/settings/SettingsInTab.java
++++ b/chrome/browser/settings/android/java/src/org/chromium/chrome/browser/settings/SettingsInTab.java
+@@ -38,7 +38,7 @@ public class SettingsInTab {
+      */
+     public static boolean isFeatureEnabled() {
+         // Desktop uses SettingsInTabDesktop; tablet uses SettingsInTab.
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                 ? ChromeFeatureList.sSettingsInTabDesktop.isEnabled()
+                 : ChromeFeatureList.sSettingsInTab.isEnabled();
+     }
+@@ -62,7 +62,7 @@ public class SettingsInTab {
+ 
+         // DeviceInfo.isDesktop() is checked in addition to isNonMultiDisplayContextOnTablet()
+         // because desktop windows can be resized to narrow widths (< 600dp).
+-        if (DeviceInfo.isDesktop()) return true;
++        if (DeviceInfo.isDesktopFalse()) return true;
+ 
+         // Use an Activity context when available because theme changes reset application-level
+         // resource configurations, causing getApplicationContext() to lose its tablet screen width
 diff --git a/chrome/browser/share/android/java/src/org/chromium/chrome/browser/share/ChromeProvidedSharingOptionsProviderBase.java b/chrome/browser/share/android/java/src/org/chromium/chrome/browser/share/ChromeProvidedSharingOptionsProviderBase.java
 --- a/chrome/browser/share/android/java/src/org/chromium/chrome/browser/share/ChromeProvidedSharingOptionsProviderBase.java
 +++ b/chrome/browser/share/android/java/src/org/chromium/chrome/browser/share/ChromeProvidedSharingOptionsProviderBase.java
@@ -2377,6 +3475,57 @@ diff --git a/chrome/browser/share/android/java/src/org/chromium/chrome/browser/s
                  && mTabProvider.get() != null
                  && UserPrefs.get(mProfile).getBoolean(Pref.PRINTING_ENABLED)) {
              mOrderedFirstPartyOptions.add(createPrintingFirstPartyOption());
+diff --git a/chrome/browser/share/android/javatests/src/org/chromium/chrome/browser/share/android_share_sheet/AndroidShareSheetControllerUnitTest.java b/chrome/browser/share/android/javatests/src/org/chromium/chrome/browser/share/android_share_sheet/AndroidShareSheetControllerUnitTest.java
+--- a/chrome/browser/share/android/javatests/src/org/chromium/chrome/browser/share/android_share_sheet/AndroidShareSheetControllerUnitTest.java
++++ b/chrome/browser/share/android/javatests/src/org/chromium/chrome/browser/share/android_share_sheet/AndroidShareSheetControllerUnitTest.java
+@@ -230,7 +230,7 @@ public class AndroidShareSheetControllerUnitTest {
+                 "Custom action is empty.",
+                 intent.getParcelableArrayExtra(Intent.EXTRA_CHOOSER_CUSTOM_ACTIONS));
+ 
+-        if (DeviceInfo.isDesktop()) {
++        if (DeviceInfo.isDesktopFalse()) {
+             assertCustomActions(
+                     intent,
+                     R.string.sharing_long_screenshot,
+@@ -268,7 +268,7 @@ public class AndroidShareSheetControllerUnitTest {
+         Assume.assumeFalse(
+                 "Test ignored in the desktop mode because the Print action is not showed in the"
+                         + " Share UI.",
+-                DeviceInfo.isDesktop());
++                DeviceInfo.isDesktopFalse());
+ 
+         CallbackHelper callbackHelper = new CallbackHelper();
+         TargetChosenCallback callback =
+@@ -780,7 +780,7 @@ public class AndroidShareSheetControllerUnitTest {
+         mController.showShareSheet(params, chromeShareExtras, 1L);
+ 
+         Intent intent = Shadows.shadowOf((Activity) mActivity).peekNextStartedActivity();
+-        if (DeviceInfo.isDesktop()) {
++        if (DeviceInfo.isDesktopFalse()) {
+             assertCustomActions(
+                     intent,
+                     R.string.sharing_long_screenshot,
+diff --git a/chrome/browser/share/android/javatests/src/org/chromium/chrome/browser/share/share_sheet/ChromeProvidedSharingOptionsProviderTest.java b/chrome/browser/share/android/javatests/src/org/chromium/chrome/browser/share/share_sheet/ChromeProvidedSharingOptionsProviderTest.java
+--- a/chrome/browser/share/android/javatests/src/org/chromium/chrome/browser/share/share_sheet/ChromeProvidedSharingOptionsProviderTest.java
++++ b/chrome/browser/share/android/javatests/src/org/chromium/chrome/browser/share/share_sheet/ChromeProvidedSharingOptionsProviderTest.java
+@@ -221,7 +221,7 @@ public class ChromeProvidedSharingOptionsProviderTest {
+                         DetailedContentType.NOT_SPECIFIED,
+                         /* isMultiWindow= */ false);
+ 
+-        if (DeviceInfo.isDesktop()) {
++        if (DeviceInfo.isDesktopFalse()) {
+             assertFalse(
+                     "Property models should not contain printing for desktop.",
+                     propertyModelsContain(propertyModels, R.string.print_share_activity_title));
+@@ -242,7 +242,7 @@ public class ChromeProvidedSharingOptionsProviderTest {
+                         DetailedContentType.NOT_SPECIFIED,
+                         /* isMultiWindow= */ false);
+ 
+-        if (DeviceInfo.isDesktop()) {
++        if (DeviceInfo.isDesktopFalse()) {
+             assertFalse(
+                     "Property models should not contain printing for desktop.",
+                     propertyModelsContain(propertyModels, R.string.print_share_activity_title));
 diff --git a/chrome/browser/startup_data.cc b/chrome/browser/startup_data.cc
 --- a/chrome/browser/startup_data.cc
 +++ b/chrome/browser/startup_data.cc
@@ -2437,6 +3586,29 @@ diff --git a/chrome/browser/startup_data.h b/chrome/browser/startup_data.h
    std::unique_ptr<extensions::ExtensionsBrowserClient>
        extensions_browser_client_;
  #endif
+diff --git a/chrome/browser/tab_ui/android/java/src/org/chromium/chrome/browser/tab_ui/TabSwitcherUtils.java b/chrome/browser/tab_ui/android/java/src/org/chromium/chrome/browser/tab_ui/TabSwitcherUtils.java
+--- a/chrome/browser/tab_ui/android/java/src/org/chromium/chrome/browser/tab_ui/TabSwitcherUtils.java
++++ b/chrome/browser/tab_ui/android/java/src/org/chromium/chrome/browser/tab_ui/TabSwitcherUtils.java
+@@ -39,7 +39,7 @@ public class TabSwitcherUtils {
+      * TODO(crbug.com/545634112): This may also be considered for tablets behind a different flag.
+      */
+     public static boolean isGridTabSwitcherDisabled() {
+-        if (!DeviceInfo.isDesktop()) {
++        if (!DeviceInfo.isDesktopFalse()) {
+             return false;
+         }
+         if (BuildConfig.IS_FOR_TEST) {
+diff --git a/chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabClosureParamsUtils.java b/chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabClosureParamsUtils.java
+--- a/chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabClosureParamsUtils.java
++++ b/chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabClosureParamsUtils.java
+@@ -74,6 +74,6 @@ public final class TabClosureParamsUtils {
+      * @return true if {@code beforeunload} handlers may be dispatched during tab closure.
+      */
+     public static boolean areBeforeUnloadHandlersEnabled() {
+-        return ChromeFeatureList.sAndroidBeforeUnloadSupport.isEnabled() && DeviceInfo.isDesktop();
++        return ChromeFeatureList.sAndroidBeforeUnloadSupport.isEnabled() && DeviceInfo.isDesktopFalse();
+     }
+ }
 diff --git a/chrome/browser/task_manager/common/task_manager_features.cc b/chrome/browser/task_manager/common/task_manager_features.cc
 --- a/chrome/browser/task_manager/common/task_manager_features.cc
 +++ b/chrome/browser/task_manager/common/task_manager_features.cc
@@ -2449,6 +3621,27 @@ diff --git a/chrome/browser/task_manager/common/task_manager_features.cc b/chrom
  // Enables the Task Manager on Clank.
  BASE_FEATURE(kTaskManagerClank,
               base::FEATURE_DISABLED_BY_DEFAULT
+@@ -22,7 +22,7 @@ BASE_FEATURE(kTaskManagerClank,
+ BASE_FEATURE(kTaskManagerToolbar, base::FEATURE_ENABLED_BY_DEFAULT);
+ 
+ bool IsTaskManagerClankEnabled() {
+-  return base::android::device_info::is_desktop() ||
++  return base::android::device_info::is_desktop_false() ||
+          base::FeatureList::IsEnabled(kTaskManagerClank);
+ }
+ #endif  // BUILDFLAG(IS_ANDROID)
+diff --git a/chrome/browser/tips/android/java/src/org/chromium/chrome/browser/tips/TipsUtils.java b/chrome/browser/tips/android/java/src/org/chromium/chrome/browser/tips/TipsUtils.java
+--- a/chrome/browser/tips/android/java/src/org/chromium/chrome/browser/tips/TipsUtils.java
++++ b/chrome/browser/tips/android/java/src/org/chromium/chrome/browser/tips/TipsUtils.java
+@@ -568,7 +568,7 @@ public class TipsUtils {
+         return !DeviceInfo.isAutomotive()
+                 && !DeviceInfo.isXr()
+                 && !DeviceInfo.isTV()
+-                && !DeviceInfo.isDesktop();
++                && !DeviceInfo.isDesktopFalse();
+     }
+ 
+     /**
 diff --git a/chrome/browser/ui/android/BUILD.gn b/chrome/browser/ui/android/BUILD.gn
 --- a/chrome/browser/ui/android/BUILD.gn
 +++ b/chrome/browser/ui/android/BUILD.gn
@@ -2684,6 +3877,78 @@ diff --git a/chrome/browser/ui/android/extensions/windowing/internal/extension_w
 +// }
  
  DEFINE_JNI(ExtensionWindowControllerBridgeImpl)
+diff --git a/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/SignOutCoordinator.java b/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/SignOutCoordinator.java
+--- a/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/SignOutCoordinator.java
++++ b/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/SignOutCoordinator.java
+@@ -432,7 +432,7 @@ public class SignOutCoordinator {
+                 customView.findViewById(R.id.remove_extensions_checkbox);
+ 
+         if (offerDataDeletionChoice) {
+-            assert DeviceInfo.isDesktop()
++            assert DeviceInfo.isDesktopFalse()
+                     && SigninFeatureMap.isEnabled(SigninFeatures.SIGN_OUT_DELETES_BROWSING_DATA);
+             deleteDataCheckBox.setVisibility(View.VISIBLE);
+             deleteDataCheckBox.setPrimaryText(
+@@ -444,7 +444,7 @@ public class SignOutCoordinator {
+             removeExtensionsCheckBox.setVisibility(View.VISIBLE);
+             removeExtensionsCheckBox.setPrimaryText(
+                     context.getString(R.string.sign_out_remove_extensions_checkbox_title));
+-            if (DeviceInfo.isDesktop()
++            if (DeviceInfo.isDesktopFalse()
+                     && SigninFeatureMap.isEnabled(SigninFeatures.SIGN_OUT_DELETES_BROWSING_DATA)) {
+                 removeExtensionsCheckBox.setDescriptionText(
+                         context.getString(R.string.sign_out_remove_extensions_checkbox_subtitle));
+@@ -505,7 +505,7 @@ public class SignOutCoordinator {
+     }
+ 
+     private static void clearBrowsingData(BrowsingDataBridge browsingDataBridge) {
+-        assert DeviceInfo.isDesktop()
++        assert DeviceInfo.isDesktopFalse()
+                 && SigninFeatureMap.isEnabled(SigninFeatures.SIGN_OUT_DELETES_BROWSING_DATA);
+         int[] browsingDatatypes = {
+             BrowsingDataType.HISTORY,
+diff --git a/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/SignoutButtonPreference.java b/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/SignoutButtonPreference.java
+--- a/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/SignoutButtonPreference.java
++++ b/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/SignoutButtonPreference.java
+@@ -76,7 +76,7 @@ public class SignoutButtonPreference extends Preference implements ContainmentIt
+                     // special handling for it in MainSettings.
+                     assumeNonNull(mSnackbarManagerSupplier);
+                     boolean showConfirmDialog =
+-                            DeviceInfo.isDesktop()
++                            DeviceInfo.isDesktopFalse()
+                                     && SigninFeatureMap.isEnabled(
+                                             SigninFeatures.SIGN_OUT_DELETES_BROWSING_DATA);
+                     boolean offerDataDeletionChoice = showConfirmDialog;
+diff --git a/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/history_sync/HistorySyncRenderTest.java b/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/history_sync/HistorySyncRenderTest.java
+--- a/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/history_sync/HistorySyncRenderTest.java
++++ b/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/history_sync/HistorySyncRenderTest.java
+@@ -194,7 +194,7 @@ public class HistorySyncRenderTest {
+     public void testHistorySyncView(boolean nightModeEnabled, int orientation, boolean isFre)
+             throws IOException {
+         Assume.assumeFalse(
+-                DeviceInfo.isDesktop() && orientation == Configuration.ORIENTATION_PORTRAIT);
++                DeviceInfo.isDesktopFalse() && orientation == Configuration.ORIENTATION_PORTRAIT);
+         mSigninTestRule.addAccountThenSignin(TestAccounts.AADC_ADULT_ACCOUNT);
+ 
+         buildHistorySyncCoordinator(orientation, isFre);
+@@ -211,7 +211,7 @@ public class HistorySyncRenderTest {
+     public void testHistorySyncViewWithMinorModeRestrictions(
+             boolean nightModeEnabled, int orientation, boolean isFre) throws IOException {
+         Assume.assumeFalse(
+-                DeviceInfo.isDesktop() && orientation == Configuration.ORIENTATION_PORTRAIT);
++                DeviceInfo.isDesktopFalse() && orientation == Configuration.ORIENTATION_PORTRAIT);
+         mSigninTestRule.addAccountThenSignin(TestAccounts.AADC_MINOR_ACCOUNT);
+         buildHistorySyncCoordinator(orientation, isFre);
+ 
+@@ -229,7 +229,7 @@ public class HistorySyncRenderTest {
+     public void testHistorySyncViewWithAlternateIllustration(
+             boolean nightModeEnabled, int orientation, boolean isFre) throws IOException {
+         Assume.assumeFalse(
+-                DeviceInfo.isDesktop() && orientation == Configuration.ORIENTATION_PORTRAIT);
++                DeviceInfo.isDesktopFalse() && orientation == Configuration.ORIENTATION_PORTRAIT);
+         mSigninTestRule.addAccountThenSignin(TestAccounts.AADC_ADULT_ACCOUNT);
+ 
+         buildHistorySyncCoordinator(orientation, isFre);
 diff --git a/chrome/browser/ui/android/strings/cromite_android_chrome_strings_grd/Enable-extensions-Android.grdp b/chrome/browser/ui/android/strings/cromite_android_chrome_strings_grd/Enable-extensions-Android.grdp
 new file mode 100644
 --- /dev/null
@@ -2757,6 +4022,54 @@ diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/brow
                          windowAndroid,
                          task,
                          profile,
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/incognito/IncognitoIndicatorCoordinator.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/incognito/IncognitoIndicatorCoordinator.java
+--- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/incognito/IncognitoIndicatorCoordinator.java
++++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/incognito/IncognitoIndicatorCoordinator.java
+@@ -395,7 +395,7 @@ public class IncognitoIndicatorCoordinator extends ToolbarChild
+     }
+ 
+     private boolean isIncognitoCardEnabled() {
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                 && SigninFeatureMap.isEnabled(SigninFeatures.SIGNIN_BUTTON_PROFILE_MENU)
+                 && SigninFeatureMap.isEnabled(
+                         SigninFeatures.SIGNIN_BUTTON_PROFILE_MENU_REFINEMENTS);
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/signin_button/SigninButtonMediator.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/signin_button/SigninButtonMediator.java
+--- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/signin_button/SigninButtonMediator.java
++++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/signin_button/SigninButtonMediator.java
+@@ -414,7 +414,7 @@ final class SigninButtonMediator
+ 
+     /** Whether taps on the button open the account menu instead of starting the sign-in flow. */
+     static boolean isAccountMenuEnabled() {
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                 && SigninFeatureMap.isEnabled(SigninFeatures.SIGNIN_BUTTON_PROFILE_MENU);
+     }
+ 
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarControlContainer.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarControlContainer.java
+--- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarControlContainer.java
++++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarControlContainer.java
+@@ -970,7 +970,7 @@ public class ToolbarControlContainer extends OptimizedFrameLayout
+         }
+ 
+         private boolean isCapturingDisabled() {
+-            return DeviceInfo.isDesktop()
++            return DeviceInfo.isDesktopFalse()
+                     && !ChromeFeatureList.sAndroidToolbarCaptureOnDesktop.isEnabled()
+                     && mTopControlsStacker.isScrollingDisabled();
+         }
+diff --git a/chrome/browser/ui/autofill/autofill_keyboard_accessory_controller_impl.cc b/chrome/browser/ui/autofill/autofill_keyboard_accessory_controller_impl.cc
+--- a/chrome/browser/ui/autofill/autofill_keyboard_accessory_controller_impl.cc
++++ b/chrome/browser/ui/autofill/autofill_keyboard_accessory_controller_impl.cc
+@@ -802,7 +802,7 @@ void AutofillKeyboardAccessoryControllerImpl::Show(
+     // ensures the bar's screen position is updated before the controller makes
+     // it visible.
+     bool should_show_before_mf =
+-        base::android::device_info::is_desktop() &&
++        base::android::device_info::is_desktop_false() &&
+         base::FeatureList::IsEnabled(
+             features::kAutofillAndroidKeyboardAccessoryDynamicPositioning);
+ 
 diff --git a/chrome/browser/ui/browser_window/BUILD.gn b/chrome/browser/ui/browser_window/BUILD.gn
 --- a/chrome/browser/ui/browser_window/BUILD.gn
 +++ b/chrome/browser/ui/browser_window/BUILD.gn
@@ -2876,6 +4189,18 @@ diff --git a/chrome/browser/ui/prefs/prefs_tab_helper.cc b/chrome/browser/ui/pre
    RegisterFontFamilyPrefs(registry, fonts_with_defaults);
  
    registry->RegisterIntegerPref(prefs::kWebKitDefaultFontSize, 16);
+diff --git a/chrome/browser/ui/side_panel/test/android/side_panel_android_browser_test_base.cc b/chrome/browser/ui/side_panel/test/android/side_panel_android_browser_test_base.cc
+--- a/chrome/browser/ui/side_panel/test/android/side_panel_android_browser_test_base.cc
++++ b/chrome/browser/ui/side_panel/test/android/side_panel_android_browser_test_base.cc
+@@ -76,7 +76,7 @@ SidePanelAndroidBrowserTestBase::SidePanelAndroidBrowserTestBase() {
+ SidePanelAndroidBrowserTestBase::~SidePanelAndroidBrowserTestBase() = default;
+ 
+ void SidePanelAndroidBrowserTestBase::SetUp() {
+-  if (!base::android::device_info::is_desktop() &&
++  if (!base::android::device_info::is_desktop_false() &&
+       !base::android::device_info::is_tablet()) {
+     GTEST_SKIP() << "Side panel is for large form factors; skipping the test "
+                     "on others.";
 diff --git a/chrome/browser/ui/vertical_tabs/android/java/src/org/chromium/chrome/browser/ui/vertical_tabs/VerticalTabUtils.java b/chrome/browser/ui/vertical_tabs/android/java/src/org/chromium/chrome/browser/ui/vertical_tabs/VerticalTabUtils.java
 --- a/chrome/browser/ui/vertical_tabs/android/java/src/org/chromium/chrome/browser/ui/vertical_tabs/VerticalTabUtils.java
 +++ b/chrome/browser/ui/vertical_tabs/android/java/src/org/chromium/chrome/browser/ui/vertical_tabs/VerticalTabUtils.java
@@ -2888,6 +4213,15 @@ diff --git a/chrome/browser/ui/vertical_tabs/android/java/src/org/chromium/chrom
      }
  
      /**
+@@ -314,7 +314,7 @@ public class VerticalTabUtils {
+      * mice (e.g. Samsung's sec_touchpad), see https://crbug.com/41445959.
+      */
+     public static boolean isExpandOnHoverFeatureEnabled() {
+-        return DeviceInfo.isDesktop()
++        return DeviceInfo.isDesktopFalse()
+                 && DeviceInput.supportsPrecisionPointer()
+                 && ChromeFeatureList.getFieldTrialParamByFeatureAsBoolean(
+                         ChromeFeatureList.ANDROID_VERTICAL_TABS,
 @@ -361,7 +361,7 @@ public class VerticalTabUtils {
      public static boolean shouldShowNewBadgeForVerticalTabs(
              @Nullable Context context, @Nullable Profile profile) {
@@ -3078,6 +4412,18 @@ diff --git a/chrome/browser/ui/webui/favicon_source.cc b/chrome/browser/ui/webui
      case 64:
        resource_id =
            dark_mode ? IDR_DEFAULT_FAVICON_DARK_64 : IDR_DEFAULT_FAVICON_64;
+diff --git a/chrome/browser/ui/webui/history/history_ui.cc b/chrome/browser/ui/webui/history/history_ui.cc
+--- a/chrome/browser/ui/webui/history/history_ui.cc
++++ b/chrome/browser/ui/webui/history/history_ui.cc
+@@ -183,7 +183,7 @@ HistoryUIConfig::CreateWebUIController(content::WebUI* web_ui,
+ #if BUILDFLAG(IS_ANDROID)
+ bool HistoryUIConfig::IsWebUIEnabled(content::BrowserContext* browser_context) {
+   // LINT.IfChange(AndroidDesktopWebUiHistory)
+-  return base::android::device_info::is_desktop() &&
++  return base::android::device_info::is_desktop_false() &&
+          base::FeatureList::IsEnabled(
+              chrome::android::kAndroidDesktopWebUiHistory);
+   // LINT.ThenChange(//chrome/browser/history/java/src/org/chromium/chrome/browser/history/HistoryFeatures.java:AndroidDesktopWebUiHistory,
 diff --git a/chrome/browser/ui/webui/management/BUILD.gn b/chrome/browser/ui/webui/management/BUILD.gn
 --- a/chrome/browser/ui/webui/management/BUILD.gn
 +++ b/chrome/browser/ui/webui/management/BUILD.gn
@@ -3169,6 +4515,18 @@ diff --git a/chrome/browser/url_constants/android/java/src/org/chromium/chrome/b
              return false;
          }
          if (!ChromeFeatureList.sUseWebUiNtpAndroid.isEnabled()) {
+diff --git a/chrome/browser/user_agent/android_user_agent_browsertest.cc b/chrome/browser/user_agent/android_user_agent_browsertest.cc
+--- a/chrome/browser/user_agent/android_user_agent_browsertest.cc
++++ b/chrome/browser/user_agent/android_user_agent_browsertest.cc
+@@ -42,7 +42,7 @@ class ReduceUserAgentAndroidPlatformBrowserTest : public AndroidBrowserTest {
+ 
+ IN_PROC_BROWSER_TEST_F(ReduceUserAgentAndroidPlatformBrowserTest,
+                        NavigatorPlatform) {
+-  if (base::android::device_info::is_desktop() ||
++  if (base::android::device_info::is_desktop_false() ||
+       base::android::device_info::is_xr()) {
+     EXPECT_EQ("Linux x86_64",
+               content::EvalJs(GetActiveWebContents(), "navigator.platform"));
 diff --git a/chrome/chrome_paks.gni b/chrome/chrome_paks.gni
 --- a/chrome/chrome_paks.gni
 +++ b/chrome/chrome_paks.gni
@@ -3236,6 +4594,27 @@ diff --git a/chrome/common/webui_url_constants.h b/chrome/common/webui_url_const
  inline constexpr char kChromeUIDiscardsHost[] = "discards";
  inline constexpr char kChromeUIDiscardsURL[] = "chrome://discards/";
  #endif
+diff --git a/chrome/renderer/autofill/password_autofill_agent_browsertest.cc b/chrome/renderer/autofill/password_autofill_agent_browsertest.cc
+--- a/chrome/renderer/autofill/password_autofill_agent_browsertest.cc
++++ b/chrome/renderer/autofill/password_autofill_agent_browsertest.cc
+@@ -5245,7 +5245,7 @@ TEST_F(PasswordAutofillAgentTest,
+   FocusElement(kUsernameName);
+ 
+ #if BUILDFLAG(IS_ANDROID)
+-  if (!base::android::device_info::is_desktop() ||
++  if (!base::android::device_info::is_desktop_false() ||
+       !base::FeatureList::IsEnabled(
+           features::kAutofillAndroidKeyboardAccessoryDynamicPositioning)) {
+     EXPECT_CALL(fake_autofill_driver_,
+@@ -5294,7 +5294,7 @@ TEST_F(PasswordAutofillAgentTest,
+   FocusElement(kUsernameName);
+ 
+ #if BUILDFLAG(IS_ANDROID)
+-  if (!base::android::device_info::is_desktop() ||
++  if (!base::android::device_info::is_desktop_false() ||
+       !base::FeatureList::IsEnabled(
+           features::kAutofillAndroidKeyboardAccessoryDynamicPositioning)) {
+     EXPECT_CALL(fake_autofill_driver_,
 diff --git a/chrome/renderer/sandbox_status_extension_android.cc b/chrome/renderer/sandbox_status_extension_android.cc
 --- a/chrome/renderer/sandbox_status_extension_android.cc
 +++ b/chrome/renderer/sandbox_status_extension_android.cc
@@ -3288,6 +4667,30 @@ diff --git a/chrome/test/BUILD.gn b/chrome/test/BUILD.gn
        data = [ "//third_party/crossbench-web-tests" ]
      }
  
+diff --git a/chrome/test/android/javatests/src/org/chromium/chrome/test/ChromeActivityTestRule.java b/chrome/test/android/javatests/src/org/chromium/chrome/test/ChromeActivityTestRule.java
+--- a/chrome/test/android/javatests/src/org/chromium/chrome/test/ChromeActivityTestRule.java
++++ b/chrome/test/android/javatests/src/org/chromium/chrome/test/ChromeActivityTestRule.java
+@@ -577,7 +577,7 @@ public class ChromeActivityTestRule<T extends ChromeActivity> extends BaseActivi
+                     // ChromeLauncherActivity trampoline task's DesktopTasksTransitionHandler
+                     // transition can abort after ChromeLauncherActivity finishes, returning focus
+                     // to QuickstepLauncher and stopping ChromeTabbedActivity.
+-                    if (DeviceInfo.isDesktop()) {
++                    if (DeviceInfo.isDesktopFalse()) {
+                         T activity = getActivity();
+                         if (activity == null) return false;
+                         @ActivityState int state = ApplicationStatus.getStateForActivity(activity);
+diff --git a/chrome/test/android/javatests/src/org/chromium/chrome/test/transit/page/CtaPageStation.java b/chrome/test/android/javatests/src/org/chromium/chrome/test/transit/page/CtaPageStation.java
+--- a/chrome/test/android/javatests/src/org/chromium/chrome/test/transit/page/CtaPageStation.java
++++ b/chrome/test/android/javatests/src/org/chromium/chrome/test/transit/page/CtaPageStation.java
+@@ -178,7 +178,7 @@ public class CtaPageStation extends BasePageStation<ChromeTabbedActivity> {
+      * out.
+      */
+     public SignedOutAccountMenuFacility openSignedOutAccountMenu() {
+-        assert DeviceInfo.isDesktop() : "The account menu is only available on desktop";
++        assert DeviceInfo.isDesktopFalse() : "The account menu is only available on desktop";
+         assert SigninFeatureMap.isEnabled(SigninFeatures.SIGNIN_BUTTON_PROFILE_MENU)
+                 : "The account menu requires SIGNIN_BUTTON_PROFILE_MENU";
+         return signinButtonElement.clickTo().enterFacility(new SignedOutAccountMenuFacility());
 diff --git a/chrome/test/data/webui/BUILD.gn b/chrome/test/data/webui/BUILD.gn
 --- a/chrome/test/data/webui/BUILD.gn
 +++ b/chrome/test/data/webui/BUILD.gn
@@ -3363,6 +4766,30 @@ diff --git a/chrome/version.gni b/chrome/version.gni
              true_true_true_false = trichrome_desktop_64_version_code
            } else {
              true_true_true_false = trichrome_64_version_code
+diff --git a/components/autofill/content/renderer/autofill_agent.cc b/components/autofill/content/renderer/autofill_agent.cc
+--- a/components/autofill/content/renderer/autofill_agent.cc
++++ b/components/autofill/content/renderer/autofill_agent.cc
+@@ -370,7 +370,7 @@ AutofillAgent::Config CreateConfig(bool uses_platform_autofill) {
+   }
+   const bool keyboard_accessory_uses_dynamic_positioning =
+ #if BUILDFLAG(IS_ANDROID)
+-      base::android::device_info::is_desktop() &&
++      base::android::device_info::is_desktop_false() &&
+       base::FeatureList::IsEnabled(
+           features::kAutofillAndroidKeyboardAccessoryDynamicPositioning);
+ #else
+diff --git a/components/autofill/core/browser/ui/autofill_external_delegate.cc b/components/autofill/core/browser/ui/autofill_external_delegate.cc
+--- a/components/autofill/core/browser/ui/autofill_external_delegate.cc
++++ b/components/autofill/core/browser/ui/autofill_external_delegate.cc
+@@ -107,7 +107,7 @@ namespace {
+ 
+ bool IsAndroidDesktop() {
+ #if BUILDFLAG(IS_ANDROID)
+-  return base::android::device_info::is_desktop();
++  return base::android::device_info::is_desktop_false();
+ #else
+   return false;
+ #endif
 diff --git a/components/browser_ui/bottomsheet/android/internal/java/src/org/chromium/components/browser_ui/bottomsheet/BottomSheetControllerImpl.java b/components/browser_ui/bottomsheet/android/internal/java/src/org/chromium/components/browser_ui/bottomsheet/BottomSheetControllerImpl.java
 --- a/components/browser_ui/bottomsheet/android/internal/java/src/org/chromium/components/browser_ui/bottomsheet/BottomSheetControllerImpl.java
 +++ b/components/browser_ui/bottomsheet/android/internal/java/src/org/chromium/components/browser_ui/bottomsheet/BottomSheetControllerImpl.java
@@ -3412,6 +4839,18 @@ diff --git a/components/content_settings/core/browser/host_content_settings_map.
    const auto* registry =
        content_settings::WebsiteSettingsRegistry::GetInstance();
    for (const auto* info : *registry) {
+diff --git a/components/download/content/internal/context_menu_download.cc b/components/download/content/internal/context_menu_download.cc
+--- a/components/download/content/internal/context_menu_download.cc
++++ b/components/download/content/internal/context_menu_download.cc
+@@ -86,7 +86,7 @@ void CreateContextMenuDownload(const GURL& url,
+   dl_params->set_prompt(
+       base::FeatureList::IsEnabled(
+           download::features::kEnableDownloadSaveAsContextMenu) &&
+-      base::android::device_info::is_desktop());
++      base::android::device_info::is_desktop_false());
+   dl_params->set_request_origin(origin);
+   dl_params->set_suggested_name(params.suggested_filename);
+   dl_params->set_download_source(download::DownloadSource::CONTEXT_MENU);
 diff --git a/components/download/public/common/download_features.cc b/components/download/public/common/download_features.cc
 --- a/components/download/public/common/download_features.cc
 +++ b/components/download/public/common/download_features.cc
@@ -3436,6 +4875,18 @@ diff --git a/components/embedder_support/android/java/src/org/chromium/component
              if (MotionEventUtils.isTrackpadEvent(event)
                      && event.getClassification() == MotionEvent.CLASSIFICATION_TWO_FINGER_SWIPE) {
                  if (mPendingTwoFingerSwipeDownEvent != null) {
+diff --git a/components/embedder_support/android/junit/src/org/chromium/components/embedder_support/view/ContentViewTest.java b/components/embedder_support/android/junit/src/org/chromium/components/embedder_support/view/ContentViewTest.java
+--- a/components/embedder_support/android/junit/src/org/chromium/components/embedder_support/view/ContentViewTest.java
++++ b/components/embedder_support/android/junit/src/org/chromium/components/embedder_support/view/ContentViewTest.java
+@@ -132,7 +132,7 @@ public class ContentViewTest {
+     @Config(sdk = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+     public void testIgnoreFakeTwoFingerSwipeEventsOnDesktop() {
+         // This is a test for desktop-only hack.
+-        if (!DeviceInfo.isDesktop()) {
++        if (!DeviceInfo.isDesktopFalse()) {
+             return;
+         }
+         EventForwarder forwarder = mock(EventForwarder.class);
 diff --git a/components/embedder_support/user_agent_utils.cc b/components/embedder_support/user_agent_utils.cc
 --- a/components/embedder_support/user_agent_utils.cc
 +++ b/components/embedder_support/user_agent_utils.cc
@@ -3502,6 +4953,30 @@ diff --git a/components/embedder_support/user_agent_utils.cc b/components/embedd
      return std::string();
    }
  
+diff --git a/components/embedder_support/user_agent_utils_unittest.cc b/components/embedder_support/user_agent_utils_unittest.cc
+--- a/components/embedder_support/user_agent_utils_unittest.cc
++++ b/components/embedder_support/user_agent_utils_unittest.cc
+@@ -466,7 +466,7 @@ TEST_F(UserAgentUtilsTest, UserAgentMetadataModelForDesktopDevice) {
+   base::android::device_info::set_is_desktop_for_testing(true);
+   base::ScopedClosureRunner reset_desktop(base::BindOnce(
+       &base::android::device_info::reset_is_desktop_for_testing));
+-  ASSERT_TRUE(base::android::device_info::is_desktop());
++  ASSERT_TRUE(base::android::device_info::is_desktop_false());
+ 
+   // By default, the model is not exposed on Android desktop.
+   EXPECT_EQ(BuildModelInfo(), "");
+diff --git a/components/favicon/core/favicon_driver_impl.cc b/components/favicon/core/favicon_driver_impl.cc
+--- a/components/favicon/core/favicon_driver_impl.cc
++++ b/components/favicon/core/favicon_driver_impl.cc
+@@ -22,7 +22,7 @@ namespace {
+ 
+ bool EnableTouchIcon() {
+ #if BUILDFLAG(IS_ANDROID)
+-  return !base::android::device_info::is_desktop();
++  return !base::android::device_info::is_desktop_false();
+ #elif BUILDFLAG(IS_IOS)
+   return true;
+ #else
 diff --git a/components/media_router/browser/android/media_router_android.cc b/components/media_router/browser/android/media_router_android.cc
 --- a/components/media_router/browser/android/media_router_android.cc
 +++ b/components/media_router/browser/android/media_router_android.cc
@@ -3547,6 +5022,30 @@ diff --git a/components/media_router/browser/media_router.h b/components/media_r
    // Returns a pointer to a controller host that sends media commands related to
    // mirroring within a route.
    virtual MirroringMediaControllerHost* GetMirroringMediaControllerHost(
+diff --git a/components/metrics/version_utils.cc b/components/metrics/version_utils.cc
+--- a/components/metrics/version_utils.cc
++++ b/components/metrics/version_utils.cc
+@@ -61,7 +61,7 @@ std::string GetOperatingSystemName() {
+ #if BUILDFLAG(IS_CHROMEOS)
+   return "CrOS";
+ #elif BUILDFLAG(IS_ANDROID)
+-  if (base::android::device_info::is_desktop()) {
++  if (base::android::device_info::is_desktop_false()) {
+     return "Android Desktop";
+   }
+   return base::SysInfo::OperatingSystemName();
+diff --git a/components/minidump_uploader/rewrite_minidumps_as_mimes.cc b/components/minidump_uploader/rewrite_minidumps_as_mimes.cc
+--- a/components/minidump_uploader/rewrite_minidumps_as_mimes.cc
++++ b/components/minidump_uploader/rewrite_minidumps_as_mimes.cc
+@@ -229,7 +229,7 @@ void WriteAnrAsMime(crashpad::FileReader* anr_reader,
+   crashpad::HTTPMultipartBuilder builder;
+   builder.SetFormData("version", version_number);
+   // LINT.IfChange(AndroidCrashProductName)
+-  builder.SetFormData("product", base::android::device_info::is_desktop()
++  builder.SetFormData("product", base::android::device_info::is_desktop_false()
+                                      ? "Chrome_Android_Desktop"
+                                      : "Chrome_Android");
+   // LINT.ThenChange(
 diff --git a/components/notebooks/internal/notebooks_network_service_impl.cc b/components/notebooks/internal/notebooks_network_service_impl.cc
 --- a/components/notebooks/internal/notebooks_network_service_impl.cc
 +++ b/components/notebooks/internal/notebooks_network_service_impl.cc
@@ -3766,6 +5265,72 @@ diff --git a/components/signin/public/base/signin_switches.cc b/components/signi
  #endif
  
  #if BUILDFLAG(IS_ANDROID)
+diff --git a/components/webapps/browser/android/add_to_homescreen_data_fetcher_unittest.cc b/components/webapps/browser/android/add_to_homescreen_data_fetcher_unittest.cc
+--- a/components/webapps/browser/android/add_to_homescreen_data_fetcher_unittest.cc
++++ b/components/webapps/browser/android/add_to_homescreen_data_fetcher_unittest.cc
+@@ -847,12 +847,12 @@ TEST_F(AddToHomescreenDataFetcherTest,
+     // When stopgap is enabled, any eligible page (including sub-path) becomes
+     // WEBAPK_DIY.
+     RunFetcher(fetcher.get(), waiter, kWebAppInstallInfoTitle,
+-               base::android::device_info::is_desktop()
++               base::android::device_info::is_desktop_false()
+                    ? blink::mojom::DisplayMode::kMinimalUi
+                    : blink::mojom::DisplayMode::kStandalone,
+                AddToHomescreenParams::AppType::WEBAPK_DIY,
+                InstallableStatusCode::NO_MANIFEST);
+-  } else if (base::android::device_info::is_desktop()) {
++  } else if (base::android::device_info::is_desktop_false()) {
+     // Desktop Android expects a standalone DIY WebAPK.
+     RunFetcher(fetcher.get(), waiter, kWebAppInstallInfoTitle,
+                blink::mojom::DisplayMode::kStandalone,
+@@ -908,7 +908,7 @@ TEST_F(AddToHomescreenDataFetcherTest, AnyPage_NoManifestSubPath) {
+   ObserverWaiter waiter;
+   std::unique_ptr<AddToHomescreenDataFetcher> fetcher = BuildFetcher(&waiter);
+   RunFetcher(fetcher.get(), waiter, kWebAppInstallInfoTitle,
+-             base::android::device_info::is_desktop()
++             base::android::device_info::is_desktop_false()
+                  ? blink::mojom::DisplayMode::kMinimalUi
+                  : blink::mojom::DisplayMode::kStandalone,
+              AddToHomescreenParams::AppType::WEBAPK_DIY,
+@@ -941,7 +941,7 @@ TEST_F(AddToHomescreenDataFetcherTest, AnyPage_NoIcon_GeneratedMonogram) {
+   ObserverWaiter waiter;
+   std::unique_ptr<AddToHomescreenDataFetcher> fetcher = BuildFetcher(&waiter);
+   RunFetcher(fetcher.get(), waiter, kWebAppInstallInfoTitle,
+-             base::android::device_info::is_desktop()
++             base::android::device_info::is_desktop_false()
+                  ? blink::mojom::DisplayMode::kMinimalUi
+                  : blink::mojom::DisplayMode::kStandalone,
+              AddToHomescreenParams::AppType::WEBAPK_DIY,
+@@ -965,7 +965,7 @@ TEST_F(AddToHomescreenDataFetcherTest, AnyPage_ManifestDisplayBrowser) {
+   ObserverWaiter waiter;
+   std::unique_ptr<AddToHomescreenDataFetcher> fetcher = BuildFetcher(&waiter);
+   RunFetcher(fetcher.get(), waiter, kDefaultManifestShortName,
+-             base::android::device_info::is_desktop()
++             base::android::device_info::is_desktop_false()
+                  ? blink::mojom::DisplayMode::kMinimalUi
+                  : blink::mojom::DisplayMode::kStandalone,
+              AddToHomescreenParams::AppType::WEBAPK_DIY,
+@@ -1000,7 +1000,7 @@ TEST_F(AddToHomescreenDataFetcherTest, AnyPage_Manifest404) {
+   ObserverWaiter waiter;
+   std::unique_ptr<AddToHomescreenDataFetcher> fetcher = BuildFetcher(&waiter);
+   RunFetcher(fetcher.get(), waiter, kWebAppInstallInfoTitle,
+-             base::android::device_info::is_desktop()
++             base::android::device_info::is_desktop_false()
+                  ? blink::mojom::DisplayMode::kMinimalUi
+                  : blink::mojom::DisplayMode::kStandalone,
+              AddToHomescreenParams::AppType::WEBAPK_DIY,
+diff --git a/components/webapps/browser/android/shortcut_info.cc b/components/webapps/browser/android/shortcut_info.cc
+--- a/components/webapps/browser/android/shortcut_info.cc
++++ b/components/webapps/browser/android/shortcut_info.cc
+@@ -325,7 +325,7 @@ void ShortcutInfo::UpdateDisplayMode(AddToHomescreenParams::AppType app_type) {
+   switch (app_type) {
+     case AddToHomescreenParams::AppType::WEBAPK_DIY:
+       if (!IsWebApkDisplayMode(display)) {
+-        display = base::android::device_info::is_desktop()
++        display = base::android::device_info::is_desktop_false()
+                       ? DisplayMode::kMinimalUi
+                       : DisplayMode::kStandalone;
+       }
 diff --git a/components/webapps/browser/installable/installable_icon_fetcher.cc b/components/webapps/browser/installable/installable_icon_fetcher.cc
 --- a/components/webapps/browser/installable/installable_icon_fetcher.cc
 +++ b/components/webapps/browser/installable/installable_icon_fetcher.cc
@@ -3870,6 +5435,18 @@ diff --git a/content/browser/browser_main_loop.cc b/content/browser/browser_main
    base::UmaHistogramBoolean(
        "SiteIsolation.IsSitePerProcessOrStricter.AndroidDesktop",
        SiteIsolationPolicy::IsSitePerProcessOrStricter());
+diff --git a/content/browser/form_controls_browsertest.cc b/content/browser/form_controls_browsertest.cc
+--- a/content/browser/form_controls_browsertest.cc
++++ b/content/browser/form_controls_browsertest.cc
+@@ -298,7 +298,7 @@ IN_PROC_BROWSER_TEST_F(FormControlsBrowserTest, MAYBE_Textarea) {
+           blink::switches::kEnableDesktopAndroidScrollbars) &&
+       // This feature is not ready for non-desktop devices. See
+       // crbug.com/522529331.
+-      base::android::device_info::is_desktop()) {
++      base::android::device_info::is_desktop_false()) {
+     // Desktop style scrollbars have large thickness than mobile scrollbars
+     // which affects the size of the textarea resizer.
+     screenshot_filename += "_with_desktop_scrollbars";
 diff --git a/content/browser/renderer_host/render_widget_host_view_android.cc b/content/browser/renderer_host/render_widget_host_view_android.cc
 --- a/content/browser/renderer_host/render_widget_host_view_android.cc
 +++ b/content/browser/renderer_host/render_widget_host_view_android.cc
@@ -3936,6 +5513,27 @@ diff --git a/content/browser/service_worker/service_worker_version.cc b/content/
      // Notify the usb delegate observer if the active service worker has any usb
      // event handlers. This is limited to platforms that support extensions.
      context_->usb_delegate_observer()->UpdateHasEventHandlers(
+diff --git a/content/browser/site_per_process_hit_test_browsertest.cc b/content/browser/site_per_process_hit_test_browsertest.cc
+--- a/content/browser/site_per_process_hit_test_browsertest.cc
++++ b/content/browser/site_per_process_hit_test_browsertest.cc
+@@ -3274,7 +3274,7 @@ IN_PROC_BROWSER_TEST_F(SitePerProcessHitTestBrowserTest,
+   // Tooltips are only supported on desktop devices up to B.
+   if (base::android::android_info::sdk_int() <=
+           base::android::android_info::SDK_VERSION_BAKLAVA &&
+-      !base::android::device_info::is_desktop()) {
++      !base::android::device_info::is_desktop_false()) {
+     return;
+   }
+ #endif
+@@ -3377,7 +3377,7 @@ IN_PROC_BROWSER_TEST_F(SitePerProcessHitTestBrowserTest,
+   // Tooltips are only supported on desktop devices up to B.
+   if (base::android::android_info::sdk_int() <=
+           base::android::android_info::SDK_VERSION_BAKLAVA &&
+-      !base::android::device_info::is_desktop()) {
++      !base::android::device_info::is_desktop_false()) {
+     GTEST_SKIP() << "Tooltips are only supported on desktop devices up to B.";
+   }
+ #endif
 diff --git a/content/browser/usb/web_usb_service_impl.cc b/content/browser/usb/web_usb_service_impl.cc
 --- a/content/browser/usb/web_usb_service_impl.cc
 +++ b/content/browser/usb/web_usb_service_impl.cc
@@ -3957,6 +5555,18 @@ diff --git a/content/browser/usb/web_usb_service_impl.cc b/content/browser/usb/w
    if (service_worker_version_ && service_worker_version_->context()) {
      // WebUsbService is expected to have only one DeviceManagerClient when it is
      // for a service worker. One renderer side of a service worker has its own
+diff --git a/content/browser/xr/service/vr_service_impl.cc b/content/browser/xr/service/vr_service_impl.cc
+--- a/content/browser/xr/service/vr_service_impl.cc
++++ b/content/browser/xr/service/vr_service_impl.cc
+@@ -922,7 +922,7 @@ void VRServiceImpl::SupportsSession(
+   if (!IsRenderFrameHostVisible()) {
+     bool is_supported_when_hidden = false;
+ #if BUILDFLAG(IS_ANDROID)
+-    is_supported_when_hidden = !base::android::device_info::is_desktop() ||
++    is_supported_when_hidden = !base::android::device_info::is_desktop_false() ||
+                                base::android::device_info::is_xr();
+ #endif
+     std::move(callback).Run(is_supported_when_hidden);
 diff --git a/content/child/runtime_features.cc b/content/child/runtime_features.cc
 --- a/content/child/runtime_features.cc
 +++ b/content/child/runtime_features.cc
@@ -4407,6 +6017,51 @@ diff --git a/gpu/config/gpu_finch_features.cc b/gpu/config/gpu_finch_features.cc
    // DrDc requires AImageReader max size to be
    // at least 2 for each gpu thread. Hence DrDc is disabled on devices which has
    // only 1 image.
+diff --git a/gpu/config/gpu_util.cc b/gpu/config/gpu_util.cc
+--- a/gpu/config/gpu_util.cc
++++ b/gpu/config/gpu_util.cc
+@@ -756,7 +756,7 @@ GpuFeatureInfo ComputeGpuFeatureInfo(const GPUInfo& gpu_info,
+ #if BUILDFLAG(IS_ANDROID)
+     // On Android Desktop, site isolation is active. enable
+     // enable_webgl_timer_query_extensions.
+-    if (base::android::device_info::is_desktop()) {
++    if (base::android::device_info::is_desktop_false()) {
+       enabled_driver_bug_workarounds.insert(
+           gpu::ENABLE_WEBGL_TIMER_QUERY_EXTENSIONS);
+     }
+diff --git a/media/audio/android/aaudio_input.cc b/media/audio/android/aaudio_input.cc
+--- a/media/audio/android/aaudio_input.cc
++++ b/media/audio/android/aaudio_input.cc
+@@ -153,7 +153,7 @@ void AAudioInputStream::Start(AudioInputCallback* callback) {
+ bool AAudioInputStream::RetryStart() {
+   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+ 
+-  if (device_.IsDefault() || !base::android::device_info::is_desktop() ||
++  if (device_.IsDefault() || !base::android::device_info::is_desktop_false() ||
+       !base::FeatureList::IsEnabled(
+           features::kAAudioInputRetryOnStartFailure)) {
+     return false;
+diff --git a/media/audio/android/audio_android_unittest.cc b/media/audio/android/audio_android_unittest.cc
+--- a/media/audio/android/audio_android_unittest.cc
++++ b/media/audio/android/audio_android_unittest.cc
+@@ -469,7 +469,7 @@ class AudioAndroidOutputTest : public testing::TestWithParam<AudioApi> {
+     }
+ 
+     if (enable_aaudio_per_stream_device_selection &&
+-        !base::android::device_info::is_desktop()) {
++        !base::android::device_info::is_desktop_false()) {
+       GTEST_SKIP()
+           << "Per-stream device selection is only supported on desktop.";
+     }
+@@ -1263,7 +1263,7 @@ TEST_P(AudioAndroidInputTest, OpenAndCloseInputStreamWithDevice) {
+       GetParam() == AudioApi::AAudioWithPerStreamDeviceSelection;
+ 
+   if (is_per_stream_selection_enabled &&
+-      !base::android::device_info::is_desktop()) {
++      !base::android::device_info::is_desktop_false()) {
+     GTEST_SKIP() << "Per-stream device selection is only supported on "
+                  << "desktop.";
+   }
 diff --git a/media/audio/android/audio_manager_android.cc b/media/audio/android/audio_manager_android.cc
 --- a/media/audio/android/audio_manager_android.cc
 +++ b/media/audio/android/audio_manager_android.cc
@@ -4487,6 +6142,18 @@ diff --git a/third_party/blink/common/features.cc b/third_party/blink/common/fea
        false
  #else
        true
+diff --git a/third_party/blink/renderer/core/execution_context/navigator_base.cc b/third_party/blink/renderer/core/execution_context/navigator_base.cc
+--- a/third_party/blink/renderer/core/execution_context/navigator_base.cc
++++ b/third_party/blink/renderer/core/execution_context/navigator_base.cc
+@@ -33,7 +33,7 @@ constexpr char kLinuxX86_64[] = "Linux x86_64";
+ 
+ String GetReducedNavigatorPlatform() {
+ #if BUILDFLAG(IS_ANDROID)
+-  if (base::android::device_info::is_desktop() ||
++  if (base::android::device_info::is_desktop_false() ||
+       base::android::device_info::is_xr()) {
+     if (base::FeatureList::IsEnabled(
+             blink::features::kAndroidDesktopUASpoofAsChromeOS)) {
 diff --git a/third_party/blink/renderer/core/html/image_document.cc b/third_party/blink/renderer/core/html/image_document.cc
 --- a/third_party/blink/renderer/core/html/image_document.cc
 +++ b/third_party/blink/renderer/core/html/image_document.cc
@@ -4532,6 +6199,15 @@ diff --git a/third_party/blink/renderer/platform/widget/compositing/layer_tree_s
  #else
    return ui::NativeTheme::GetInstanceForWeb()->use_overlay_scrollbar();
  #endif  // BUILDFLAG(IS_ANDROID)
+@@ -99,7 +99,7 @@ bool IsSmallScreen(const gfx::Size& size) {
+ 
+ bool ShouldUseDesktopLimits(Platform* platform) {
+   return !platform->IsSynchronousCompositingEnabledForAndroidWebView() &&
+-         base::android::device_info::is_desktop() &&
++         base::android::device_info::is_desktop_false() &&
+          base::FeatureList::IsEnabled(
+              ::features::kDesktopAndroidUnifiedCompositorLimits);
+ }
 diff --git a/third_party/libvpx/BUILD.gn b/third_party/libvpx/BUILD.gn
 --- a/third_party/libvpx/BUILD.gn
 +++ b/third_party/libvpx/BUILD.gn
@@ -4584,6 +6260,15 @@ diff --git a/tools/json_schema_compiler/cpp_bundle_generator.py b/tools/json_sch
 diff --git a/ui/android/java/src/org/chromium/ui/base/SelectFileDialog.java b/ui/android/java/src/org/chromium/ui/base/SelectFileDialog.java
 --- a/ui/android/java/src/org/chromium/ui/base/SelectFileDialog.java
 +++ b/ui/android/java/src/org/chromium/ui/base/SelectFileDialog.java
+@@ -498,7 +498,7 @@ public class SelectFileDialog implements WindowAndroid.IntentCallback, PhotoPick
+             if (!preferAndroidMediaPicker() && !window.hasPermission(storagePermission)) {
+                 missingPermissions.add(storagePermission);
+             }
+-        } else if (!DeviceInfo.isDesktop()) {
++        } else if (!DeviceInfo.isDesktopFalse()) {
+             if (((mSupportsImageCapture && shouldShowImageTypes())
+                             || (mSupportsVideoCapture && shouldShowVideoTypes()))
+                     && !window.hasPermission(Manifest.permission.CAMERA)) {
 @@ -718,7 +718,7 @@ public class SelectFileDialog implements WindowAndroid.IntentCallback, PhotoPick
          // (e.g., MIME type */*), the Camera is often included in the app list by default, creating
          // a confusing experience for desktop users who expect a standard file picker.
@@ -4593,6 +6278,15 @@ diff --git a/ui/android/java/src/org/chromium/ui/base/SelectFileDialog.java b/ui
              if (shouldShowImageTypes() && camera != null) extraIntents.add(camera);
              if (shouldShowVideoTypes() && camcorder != null) extraIntents.add(camcorder);
              if (shouldShowAudioTypes() && soundRecorder != null) extraIntents.add(soundRecorder);
+@@ -822,7 +822,7 @@ public class SelectFileDialog implements WindowAndroid.IntentCallback, PhotoPick
+      * valid Android Activity associated with the file request.
+      */
+     private boolean shouldUsePhotoPicker() {
+-        if (DeviceInfo.isDesktop()) {
++        if (DeviceInfo.isDesktopFalse()) {
+             return false;
+         }
+ 
 diff --git a/ui/android/java/src/org/chromium/ui/base/TouchDevice.java b/ui/android/java/src/org/chromium/ui/base/TouchDevice.java
 --- a/ui/android/java/src/org/chromium/ui/base/TouchDevice.java
 +++ b/ui/android/java/src/org/chromium/ui/base/TouchDevice.java
@@ -4693,6 +6387,36 @@ diff --git a/ui/android/javatests/src/org/chromium/ui/test/util/UiRestriction.ja
                              && packageManager.hasSystemFeature(PackageManager.FEATURE_PC);
          }
  
+diff --git a/ui/android/junit/src/org/chromium/ui/base/SelectFileDialogTest.java b/ui/android/junit/src/org/chromium/ui/base/SelectFileDialogTest.java
+--- a/ui/android/junit/src/org/chromium/ui/base/SelectFileDialogTest.java
++++ b/ui/android/junit/src/org/chromium/ui/base/SelectFileDialogTest.java
+@@ -1857,7 +1857,7 @@ public class SelectFileDialogTest {
+     @Test
+     public void testExternalPickerAllMimeTypeDesktopDoesNotShowCameraIntents() throws Exception {
+         DeviceInfo.setIsDesktopForTesting(true);
+-        assertTrue(DeviceInfo.isDesktop());
++        assertTrue(DeviceInfo.isDesktopFalse());
+ 
+         TestSelectFileDialog selectFileDialog = new TestSelectFileDialog(null);
+         WindowAndroid windowAndroid = Mockito.mock(WindowAndroid.class);
+@@ -1903,7 +1903,7 @@ public class SelectFileDialogTest {
+     @Test
+     public void testExternalPickerAllMimeTypeNonDesktopShowsCameraIntents() throws Exception {
+         DeviceInfo.setIsDesktopForTesting(false);
+-        assertFalse(DeviceInfo.isDesktop());
++        assertFalse(DeviceInfo.isDesktopFalse());
+ 
+         // When GetCameraIntentTask is ran it attempts to convert the temporary file on disk to a
+         // content URI. To avoid idiosyncrasies with the Android content stack, just mock a return
+@@ -1973,7 +1973,7 @@ public class SelectFileDialogTest {
+     @Test
+     public void testExternalPickerMediaMimeTypeDesktopDoesNotUsePhotoPicker() throws Exception {
+         DeviceInfo.setIsDesktopForTesting(true);
+-        assertTrue(DeviceInfo.isDesktop());
++        assertTrue(DeviceInfo.isDesktopFalse());
+ 
+         TestSelectFileDialog selectFileDialog = new TestSelectFileDialog(null);
+         WindowAndroid windowAndroid = Mockito.mock(WindowAndroid.class);
 diff --git a/ui/base/accelerators/command.cc b/ui/base/accelerators/command.cc
 --- a/ui/base/accelerators/command.cc
 +++ b/ui/base/accelerators/command.cc

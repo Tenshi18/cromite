@@ -62,7 +62,7 @@ License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
  .../domain_reliability/context_manager.cc     |  22 +-
  .../domain_reliability/google_configs.cc      |  73 +---
  .../domain_reliability/google_configs.h       |   8 +-
- components/domain_reliability/monitor.cc      |   7 -
+ components/domain_reliability/monitor.cc      |   8 -
  components/domain_reliability/uploader.cc     |   2 +-
  components/google/core/common/google_util.cc  | 346 +-----------------
  components/google/core/common/google_util.h   |  15 +-
@@ -79,7 +79,7 @@ License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
  ...gled-chromium-no-special-hosts-domains.inc |   1 +
  net/base/url_util.cc                          |  25 +-
  services/network/network_context.cc           |   2 +-
- 72 files changed, 74 insertions(+), 890 deletions(-)
+ 72 files changed, 74 insertions(+), 891 deletions(-)
  create mode 100644 cromite_flags/content/public/common/content_features_cc/ungoogled-chromium-no-special-hosts-domains.inc
 
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/WebSearchDelegate.java b/chrome/android/java/src/org/chromium/chrome/browser/WebSearchDelegate.java
@@ -1353,7 +1353,15 @@ diff --git a/components/domain_reliability/google_configs.h b/components/domain_
 diff --git a/components/domain_reliability/monitor.cc b/components/domain_reliability/monitor.cc
 --- a/components/domain_reliability/monitor.cc
 +++ b/components/domain_reliability/monitor.cc
-@@ -99,13 +99,6 @@ void DomainReliabilityMonitor::Shutdown() {
+@@ -16,7 +16,6 @@
+ #include "base/feature_list.h"
+ #include "base/functional/bind.h"
+ #include "base/notreached.h"
+-#include "components/domain_reliability/baked_in_configs.h"
+ #include "components/domain_reliability/google_configs.h"
+ #include "components/domain_reliability/quic_error_mapping.h"
+ #include "net/base/isolation_info.h"
+@@ -99,13 +98,6 @@ void DomainReliabilityMonitor::Shutdown() {
  }
  
  void DomainReliabilityMonitor::AddBakedInConfigs() {
